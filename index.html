@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة أكاديمية النخبة التعليمية المتكاملة</title>
+    <!-- خط Cairo للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-sessions-area, #printable-sessions-area * { visibility: visible; }
+            #printable-sessions-area { position: absolute; left: 0; top: 0; width: 100%; background: white; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ============================================================ -->
+    <!-- 1. شاشة تسجيل الدخول الموحدة (معلم / محاسب / محاسب عام / مدير) -->
+    <!-- ============================================================ -->
+    <div id="login-screen" class="fixed inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-indigo-500/30 my-auto">
+            <div class="bg-gradient-to-l from-indigo-800 via-indigo-700 to-blue-700 p-6 text-white text-center">
+                <div class="w-16 h-16 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-3 backdrop-blur-sm text-3xl text-amber-300 shadow-inner border border-white/20">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold">أكاديمية النخبة التعليمية</h1>
+                <p class="text-xs text-indigo-100 mt-1">المنظومة السحابية الموحدة للإدارة وبوابة المعلمين</p>
+                <div id="gate-sync-status" class="mt-3 inline-flex items-center gap-1.5 text-[11px] bg-amber-500/20 text-amber-200 border border-amber-400/30 px-3 py-1 rounded-full font-bold">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                    <span>جاري الاتصال بقاعدة البيانات السحابية...</span>
+                </div>
+            </div>
+
+            <form onsubmit="handleUnifiedLogin(event)" class="p-6 space-y-5">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 mb-2">اختر صفة الدخول:</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="login-role" value="teacher" checked onchange="toggleLoginFields()" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 transition text-center h-full flex flex-col justify-center">
+                                <i class="fa-solid fa-chalkboard-user text-indigo-600 mb-1 block text-base"></i>
+                                <span class="block text-[11px] font-extrabold text-slate-800">معلم</span>
+                                <span class="block text-[9px] text-slate-500">تسجيل حصصي</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="login-role" value="accountant" onchange="toggleLoginFields()" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-sky-600 peer-checked:bg-sky-50 transition text-center h-full flex flex-col justify-center">
+                                <i class="fa-solid fa-calculator text-sky-600 mb-1 block text-base"></i>
+                                <span class="block text-[11px] font-extrabold text-slate-800">محاسب فرعي</span>
+                                <span class="block text-[9px] text-slate-500">إدخال ومتابعة</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="login-role" value="admin" onchange="toggleLoginFields()" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 transition text-center h-full flex flex-col justify-center">
+                                <i class="fa-solid fa-user-tie text-amber-500 mb-1 block text-base"></i>
+                                <span class="block text-[11px] font-extrabold text-slate-800">محاسب عام</span>
+                                <span class="block text-[9px] text-slate-500">مراجعة وتدقيق</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="login-role" value="owner" onchange="toggleLoginFields()" class="peer sr-only">
+                            <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-rose-600 peer-checked:bg-rose-50 transition text-center h-full flex flex-col justify-center">
+                                <i class="fa-solid fa-crown text-rose-600 mb-1 block text-base"></i>
+                                <span class="block text-[11px] font-extrabold text-slate-800">المدير العام</span>
+                                <span class="block text-[9px] text-slate-500">التحكم الكامل</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- حقول دخول المعلم -->
+                <div id="teacher-login-box" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ابحث واختر اسمك من قائمة المعلمين *</label>
+                        <div class="relative mb-2">
+                            <input type="text" id="login-teacher-search" oninput="filterLoginTeachersDropdown()" placeholder="اكتب اسمك للبحث السريع..." class="w-full px-3.5 py-2 pr-9 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500">
+                            <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-400 text-xs"></i>
+                        </div>
+                        <select id="login-teacher-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">-- اختر اسمك من القائمة --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">كود المعلم (رقم هاتفك المسجل في الأكاديمية) *</label>
+                        <div class="relative">
+                            <input type="password" id="login-teacher-code" placeholder="أدخل رقم الهاتف المسجل..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-wider outline-none focus:ring-2 focus:ring-indigo-500">
+                            <i class="fa-solid fa-key absolute left-3.5 top-3 text-slate-400"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1">حسابك محمي بكودك الشخصي؛ لا يمكنك رؤية أو تعديل بيانات أي معلم آخر.</p>
+                    </div>
+                </div>
+
+                <!-- حقول دخول الإدارة والمحاسبين -->
+                <div id="staff-login-box" class="hidden space-y-4">
+                    <div id="accountant-name-wrapper">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اختر اسم المحاسب المعتمد *</label>
+                        <select id="login-accountant-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-bold bg-white">
+                            <option value="">-- اختر اسمك من قائمة المحاسبين --</option>
+                        </select>
+                    </div>
+
+                    <div id="admin-name-preview-wrapper" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+                        <span class="block text-amber-700 font-semibold">المحاسب العام المعين حالياً:</span>
+                        <strong id="login-admin-current-name" class="text-sm font-extrabold block mt-0.5">المراجع وكبير المحاسبين</strong>
+                    </div>
+
+                    <div id="owner-name-preview-wrapper" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-900">
+                        <span class="block text-rose-700 font-semibold">الإدارة العليا للأكاديمية:</span>
+                        <strong id="login-owner-current-name" class="text-sm font-extrabold block mt-0.5">المدير العام للأكاديمية</strong>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور *</label>
+                        <div class="relative">
+                            <input type="password" id="login-password" placeholder="أدخل كلمة المرور..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-bold tracking-widest">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-3 text-slate-400"></i>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-1.5">
+                            الفرعي: <strong class="font-mono text-sky-700">1234</strong> | المحاسب العام: <strong class="font-mono text-amber-700">admin123</strong> | المدير العام: <strong class="font-mono text-rose-700">owner2026</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i> دخول ومزامنة البيانات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 2. شريط التنقل العلوي                                        -->
+    <!-- ============================================================ -->
+    <header class="bg-gradient-to-l from-indigo-800 via-indigo-700 to-blue-700 text-white shadow-lg sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm">
+                        <i class="fa-solid fa-graduation-cap text-2xl text-amber-300"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-wide">أكاديمية النخبة التعليمية</h1>
+                            <span id="sync-status-badge" class="bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-[10px] px-2.5 py-0.5 rounded-full flex items-center gap-1 font-bold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> متصل سحابياً
+                            </span>
+                        </div>
+                        <p id="current-user-banner" class="text-xs text-indigo-100 mt-0.5 font-semibold">جاري التحقق من الجلسة...</p>
+                    </div>
+                </div>
+
+                <button onclick="handleLogout()" class="lg:hidden bg-rose-500/20 hover:bg-rose-500/40 border border-rose-300/30 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-power-off"></i> خروج
+                </button>
+            </div>
+
+            <!-- أزرار التبديل للإدارة والمحاسبين (تختفي تماماً عند دخول المعلم) -->
+            <div class="flex flex-wrap items-center justify-center gap-2 w-full lg:w-auto">
+                <nav id="admin-nav-tabs" class="hidden flex-wrap justify-center gap-1.5 bg-indigo-950/40 p-1.5 rounded-xl backdrop-blur-sm">
+                    <button onclick="switchTab('sessions-report')" id="tab-sessions-report" class="tab-btn px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white text-indigo-700 shadow">
+                        <i class="fa-solid fa-calendar-check ml-1"></i> متابعة حصص المعلمين
+                    </button>
+                    <button onclick="switchTab('queries')" id="tab-queries" class="tab-btn px-3 py-2 rounded-lg text-xs font-bold transition-all text-white hover:bg-white/10">
+                        <i class="fa-solid fa-magnifying-glass-chart ml-1"></i> التقارير المالية
+                    </button>
+                    <button onclick="switchTab('teachers')" id="tab-teachers" class="tab-btn px-3 py-2 rounded-lg text-xs font-bold transition-all text-white hover:bg-white/10">
+                        <i class="fa-solid fa-chalkboard-user ml-1"></i> المعلمين والمجموعات
+                    </button>
+                    <button onclick="switchTab('students')" id="tab-students" class="tab-btn px-3 py-2 rounded-lg text-xs font-bold transition-all text-white hover:bg-white/10">
+                        <i class="fa-solid fa-user-graduate ml-1"></i> تسجيل الطلاب
+                    </button>
+                    <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn hidden px-3 py-2 rounded-lg text-xs font-bold transition-all text-rose-300 hover:bg-white/10">
+                        <i class="fa-solid fa-shield-halved ml-1"></i> لوحة المدير العام
+                    </button>
+                </nav>
+
+                <button onclick="handleLogout()" class="hidden lg:flex bg-rose-500/20 hover:bg-rose-500/40 border border-rose-300/30 text-white px-3.5 py-2 rounded-xl text-xs font-bold items-center gap-1.5 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- منطقة الإشعارات والتنبيهات -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ============================================================ -->
+    <!-- 3. المحتوى الرئيسي                                           -->
+    <!-- ============================================================ -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ======================================================== -->
+        <!-- واجهة المعلم الخاصة (يرى نفسه ومجموعاته وحصصه فقط)        -->
+        <!-- ======================================================== -->
+        <section id="section-my-teacher-portal" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- نموذج تسجيل الحصة -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-l from-indigo-50 to-white px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-check-to-slot text-lg"></i>
+                            </span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">تسجيل إتمام حصة جديدة</h2>
+                                <p class="text-[11px] text-slate-500">يتم ترحيل الحصة فوراً لكشف المحاسبة الشهري لدى الإدارة</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">حساب شخصي محمي</span>
+                    </div>
+
+                    <form onsubmit="handleTeacherLogSession(event)" class="p-6 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">اسم المعلم / المعلمة</label>
+                                <div id="my-locked-teacher-name" class="text-base font-extrabold text-indigo-950 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-user text-indigo-600 text-lg"></i>
+                                    <span>-</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">المادة التدريسية والنصاب</label>
+                                <div id="my-locked-teacher-subject" class="text-sm font-extrabold text-slate-700">-</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">اختر المجموعة *</label>
+                                <select id="my-group-select" required onchange="onMyGroupChange()" class="w-full bg-white border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-indigo-500 p-3 font-bold">
+                                    <option value="">-- اختر المجموعة --</option>
+                                </select>
+                                <p id="my-group-hint" class="text-[11px] text-slate-500 mt-1">اختر المجموعة التي قمت بتدريسها.</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">رقم الحصة في الشهر *</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="my-session-number" min="1" max="31" required placeholder="1" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-indigo-500 p-3 font-extrabold text-center">
+                                    <span id="my-suggested-badge" class="hidden whitespace-nowrap text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 px-2.5 py-2.5 rounded-xl font-bold">
+                                        التالية: #<span id="my-suggested-num">1</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">تاريخ تنفيذ الحصة *</label>
+                                <input type="date" id="my-session-date" required onchange="onMyDateChange()" class="w-full bg-white border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-indigo-500 p-3 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">ملاحظات الحصة (اختياري)</label>
+                                <input type="text" id="my-session-notes" placeholder="مثال: تم شرح الدرس الثالث..." class="w-full bg-white border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-indigo-500 p-3">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-circle-check text-xl"></i>
+                            <span>تأكيد وتسجيل الحصة أنها تمت</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- بطاقة ملخص إنجاز المعلم وسجل حصصه هو فقط -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-md border border-indigo-800/50">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">ملخص حصصي هذا الشهر</span>
+                            <i class="fa-solid fa-chart-pie text-xl text-indigo-300"></i>
+                        </div>
+                        <div id="my-teacher-summary-card"></div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-list-check text-indigo-600 text-base"></i>
+                                <span>سجل حصصي المسجلة</span>
+                            </h3>
+                            <span id="my-sessions-count-badge" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg">0 حصة</span>
+                        </div>
+                        <div id="my-recent-sessions-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- واجهة الإدارة والمحاسبين (تظهر فقط للإدارة والمحاسبين)    -->
+        <!-- ======================================================== -->
+        <div id="admin-workspace-wrapper" class="hidden space-y-8">
+            
+            <!-- إحصائيات عامة للأكاديمية -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">إجمالي المعلمين</p>
+                        <p id="stat-teachers" class="text-2xl font-extrabold text-slate-800">0</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">المجموعات النشطة</p>
+                        <p id="stat-groups" class="text-2xl font-extrabold text-slate-800">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">إجمالي الطلاب</p>
+                        <p id="stat-students" class="text-2xl font-extrabold text-slate-800">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">مجموعات برايفت</p>
+                        <p id="stat-private" class="text-2xl font-extrabold text-slate-800">0</p>
+                    </div>
+                </div>
+
+                <div class="col-span-2 lg:col-span-1 bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-emerald-100 font-semibold">صافي حصة الأكاديمية</p>
+                        <p id="stat-academy-revenue" class="text-xl font-extrabold">0 ج.م</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================================================== -->
+            <!-- التبويب 1: متابعة حصص المعلمين الشهرية (للمحاسبة)   -->
+            <!-- ==================================================== -->
+            <section id="section-sessions-report" class="tab-section space-y-6">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 no-print">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                            <i class="fa-regular fa-calendar-check text-indigo-600"></i>
+                            <label for="sessions-report-month" class="text-xs font-bold text-slate-600">شهر المحاسبة:</label>
+                            <input type="month" id="sessions-report-month" onchange="renderSessionsReportTable()" class="bg-transparent text-sm font-bold text-slate-800 outline-none">
+                        </div>
+
+                        <select id="sessions-filter-subject" onchange="renderSessionsReportTable()" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2.5 font-semibold outline-none">
+                            <option value="all">جميع المواد الدراسية</option>
+                        </select>
+
+                        <select id="sessions-filter-type" onchange="renderSessionsReportTable()" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2.5 font-semibold outline-none">
+                            <option value="all">كل المجموعات (عادية + برايفيت)</option>
+                            <option value="regular">المجموعات العادية فقط</option>
+                            <option value="private">مجموعات البرايفيت فقط</option>
+                        </select>
+
+                        <div class="relative flex-grow sm:flex-grow-0">
+                            <input type="text" id="sessions-search-teacher" oninput="renderSessionsReportTable()" placeholder="بحث باسم المعلم أو المجموعة..." class="w-full sm:w-56 bg-slate-50 border border-slate-200 text-sm rounded-xl pl-3 pr-9 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500">
+                            <i class="fa-solid fa-magnifying-glass absolute right-3 top-3 text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 justify-end">
+                        <button onclick="exportSessionsExcel()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span>تصدير كشف الحصص Excel</span>
+                        </button>
+                        <button onclick="window.print()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
+                            <i class="fa-solid fa-print"></i>
+                            <span>طباعة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="printable-sessions-area" class="space-y-6">
+                    <div class="hidden print:block text-center border-b-2 border-slate-800 pb-4 mb-6">
+                        <h1 class="text-2xl font-extrabold">التقرير الشهري لحصص المعلمين - أكاديمية النخبة التعليمية</h1>
+                        <p id="print-sessions-period" class="text-sm text-slate-600 mt-1"></p>
+                    </div>
+
+                    <!-- تنبيه موعد التقفيل الشهري -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-calendar-day text-2xl text-amber-600"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-amber-900" id="sessions-closing-title">موعد تقفيل الشهر</h4>
+                                <p class="text-xs text-amber-700">مرتبط مباشرة بتسجيلات المعلمين؛ أي حصة يسجلها المعلم تظهر هنا فوراً للمحاسبة.</p>
+                            </div>
+                        </div>
+                        <span id="sessions-days-badge" class="bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl whitespace-nowrap"></span>
+                    </div>
+
+                    <!-- جدول متابعة حصص المعلمين -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2">
+                            <h3 class="font-bold text-slate-800 text-lg">كشف متابعة حصص المعلمين والمجموعات</h3>
+                            <span class="text-xs text-slate-500 font-semibold">إجمالي الحصص المنفذة بالفلتر الحالي: <strong id="filtered-sessions-total" class="text-indigo-700">0</strong> حصة</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold text-slate-600">
+                                        <th class="py-3.5 px-4">اسم المعلم</th>
+                                        <th class="py-3.5 px-4">المادة</th>
+                                        <th class="py-3.5 px-4">اسم المجموعة</th>
+                                        <th class="py-3.5 px-4">النوع</th>
+                                        <th class="py-3.5 px-4 text-center">الحصص المنفذة</th>
+                                        <th class="py-3.5 px-4 text-center">المستهدف الشهري</th>
+                                        <th class="py-3.5 px-4">حالة الإنجاز</th>
+                                        <th class="py-3.5 px-4 text-center no-print">تفاصيل وتعديل</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sessions-report-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================== -->
+            <!-- التبويب 2: التقارير المالية واشتراكات الطلاب         -->
+            <!-- ==================================================== -->
+            <section id="section-queries" class="tab-section hidden space-y-6">
+                <div id="admin-auditor-bar" class="hidden bg-amber-50 border border-amber-200 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="flex items-center gap-2.5 text-amber-900">
+                        <div class="w-9 h-9 rounded-xl bg-amber-200/70 text-amber-700 flex items-center justify-center">
+                            <i class="fa-solid fa-magnifying-glass-dollar"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-extrabold">شريط الرقابة والتدقيق المالي على الفروع</h4>
+                            <p class="text-[11px] text-amber-700">تصفية السجلات ومراجعة إدخالات كل محاسب فرعي على حدة.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <label class="text-xs font-bold text-amber-900 shrink-0">تصفية بالمحاسب:</label>
+                        <select id="filter-accountant-select" onchange="refreshAllUI()" class="w-full sm:w-56 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none">
+                            <option value="all">جميع المحاسبين والفروع</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                            <div class="relative w-full sm:w-64">
+                                <input type="text" id="query-teacher-search" oninput="renderQueryResults()" placeholder="ابحث عن معلم (بالاسم / المادة / الهاتف)..." class="w-full px-4 py-2 pr-9 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500">
+                                <i class="fa-solid fa-magnifying-glass absolute right-3 top-3 text-slate-400 text-xs"></i>
+                            </div>
+                            <select id="query-teacher-select" onchange="renderQueryResults()" class="px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-slate-800 outline-none min-w-[200px]">
+                                <option value="all">-- جميع المعلمين والمواد --</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+                            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                                <label for="billing-month-picker" class="text-xs font-extrabold text-slate-600"><i class="fa-regular fa-calendar-days ml-1 text-indigo-600"></i>شهر المحاسبة:</label>
+                                <input type="month" id="billing-month-picker" onchange="onBillingMonthChange()" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold text-indigo-700 outline-none">
+                            </div>
+
+                            <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
+                                <button type="button" id="btn-mode-current" onclick="setBillingMode('current')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow">
+                                    الشهر المختار (الفعلي)
+                                </button>
+                                <button type="button" id="btn-mode-next" onclick="setBillingMode('next')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900">
+                                    الشهر التالي (الكامل)
+                                </button>
+                            </div>
+
+                            <button type="button" onclick="exportMonthlyExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs shadow transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-excel text-sm"></i> تصدير المستحقات Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-xs shrink-0">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center"><i class="fa-solid fa-user-graduate"></i></span>
+                            <span>كشف حساب طالب:</span>
+                        </div>
+                        <div class="relative flex-grow max-w-md">
+                            <input type="text" id="global-student-search" oninput="renderStudentProfileLookup()" placeholder="اكتب اسم الطالب أو رقم هاتفه لمعرفة مدرسيه ومجموعاته وإجمالي اشتراكاته..." class="w-full px-4 py-2 pr-9 rounded-xl border border-emerald-200 bg-emerald-50/40 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-emerald-500">
+                            <i class="fa-solid fa-search absolute right-3 top-3 text-emerald-500 text-xs"></i>
+                        </div>
+                        <button type="button" id="clear-student-lookup-btn" onclick="clearStudentProfileLookup()" class="hidden text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl transition">
+                            <i class="fa-solid fa-xmark ml-1"></i> إغلاق كشف الطالب
+                        </button>
+                    </div>
+                </div>
+
+                <div id="student-profile-lookup-container" class="hidden space-y-4"></div>
+                <div id="query-results-container" class="space-y-6"></div>
+            </section>
+
+            <!-- ==================================================== -->
+            <!-- التبويب 3: إدارة المعلمين والمجموعات                  -->
+            <!-- ==================================================== -->
+            <section id="section-teachers" class="tab-section hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 border-b pb-3">
+                                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-user-plus"></i>
+                                </span>
+                                إضافة معلم ومادة تدريسيّة
+                            </h3>
+                            <form id="form-add-teacher" onsubmit="handleAddTeacher(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">اسم المعلم *</label>
+                                    <input type="text" id="teacher-name" required placeholder="مثال: أ. محمد أحمد المرسي" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">المادة التدريسية *</label>
+                                        <input type="text" id="teacher-subject" required placeholder="مثال: الكيمياء" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-slate-700 mb-1">عدد حصص الشهر *</label>
+                                        <input type="number" id="teacher-sessions" min="1" max="31" value="8" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-bold text-indigo-700">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">رقم الهاتف (كود دخول المعلم) *</label>
+                                    <input type="tel" id="teacher-phone" required placeholder="01xxxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">رقم الحساب البنكي / المحفظة (للتحويل الشهري) *</label>
+                                    <input type="text" id="teacher-account" required placeholder="مثال: 01012345678 فودافون كاش أو IBAN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-semibold">
+                                </div>
+                                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-plus"></i> حفظ بيانات المعلم
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 border-b pb-3">
+                                <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-users-line"></i>
+                                </span>
+                                إنشاء مجموعة دراسية جديدة
+                            </h3>
+                            <form id="form-add-group" onsubmit="handleAddGroup(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">اختر المعلم *</label>
+                                    <select id="group-teacher-select" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none bg-white">
+                                        <option value="">-- اختر المعلم --</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">اسم / موعد المجموعة *</label>
+                                    <input type="text" id="group-name" required placeholder="مثال: مجموعة الإثنين والخميس (5 م)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">نوع المجموعة *</label>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="group-type" value="regular" checked class="peer sr-only">
+                                            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-sky-600 peer-checked:bg-sky-50 text-center transition">
+                                                <span class="block text-xs font-extrabold text-slate-800">مجموعة عادية</span>
+                                                <span class="block text-[10px] text-slate-500">الحد الأقصى 10 طلاب</span>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="group-type" value="private" class="peer sr-only">
+                                            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50 text-center transition">
+                                                <span class="block text-xs font-extrabold text-slate-800">مجموعة برايفت</span>
+                                                <span class="block text-[10px] text-slate-500">طالب واحد فقط</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-folder-plus"></i> إنشاء المجموعة
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 border-b pb-3">
+                            <h3 class="text-lg font-bold text-slate-800">قائمة المعلمين والمواد والمجموعات</h3>
+                            <input type="text" id="search-teacher-table-input" oninput="renderTeachersTable()" placeholder="ابحث باسم المعلم أو المادة..." class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-60">
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 text-xs">
+                                        <th class="p-3 rounded-r-xl">اسم المعلم (وكود الدخول)</th>
+                                        <th class="p-3">المادة التدريسية</th>
+                                        <th class="p-3">حساب التحويل</th>
+                                        <th class="p-3 text-center">الحصص/شهر</th>
+                                        <th class="p-3">المجموعات</th>
+                                        <th class="p-3 rounded-l-xl text-center">تعديل / حذف</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teachers-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================== -->
+            <!-- التبويب 4: تسجيل الطلاب والرسوم                       -->
+            <!-- ==================================================== -->
+            <section id="section-students" class="tab-section hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 border-b pb-3">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </span>
+                            تسجيل اشتراك طالب جديد
+                        </h3>
+                        <form id="form-add-student" onsubmit="handleAddStudent(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">اسم الطالب بالكامل *</label>
+                                <input type="text" id="student-name" required placeholder="مثال: أحمد محمود عبد الله" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">رقم هاتف الطالب / ولي الأمر</label>
+                                    <input type="tel" id="student-phone" placeholder="01xxxxxxxxx" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1">تاريخ البداية *</label>
+                                    <input type="date" id="student-start-date" onchange="calculateLiveFeePreview()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">اختر المعلم والمادة *</label>
+                                <select id="student-teacher-select" onchange="updateAvailableGroupsForStudent(); calculateLiveFeePreview();" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none bg-white text-sm">
+                                    <option value="">-- اختر المعلم أولاً --</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">اختر المجموعة *</label>
+                                <select id="student-group-select" disabled required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-100 text-sm">
+                                    <option value="">-- اختر المجموعة --</option>
+                                </select>
+                                <p id="group-capacity-hint" class="text-[11px] text-slate-500 mt-1"></p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">قيمة الاشتراك الشهري (ج.م) *</label>
+                                    <input type="number" id="student-fee" min="0" step="any" required placeholder="400" oninput="calculateLiveFeePreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">نسبة الأكاديمية (%) *</label>
+                                    <input type="number" id="student-academy-percent" min="0" max="100" step="any" value="10" required oninput="calculateLiveFeePreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-indigo-600">
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 text-xs space-y-1.5">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600">الحصص المتبقية بالشهر الحالي:</span>
+                                    <strong id="preview-remaining-sessions" class="text-indigo-700">-</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600">المستحق للشهر الحالي (الجزئي):</span>
+                                    <strong id="preview-current-due" class="text-amber-700">0 ج.م</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600">الاشتراك الشهري التالي:</span>
+                                    <strong id="preview-next-due" class="text-slate-800">0 ج.م</strong>
+                                </div>
+                                <div class="border-t border-indigo-200/60 pt-1.5 flex justify-between">
+                                    <span class="text-rose-700">حصة الأكاديمية (الحالي):</span>
+                                    <strong id="preview-academy-share" class="text-rose-700">0 ج.م</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-emerald-700">صافي المعلم (الحالي):</span>
+                                    <strong id="preview-teacher-share" class="text-emerald-700">0 ج.م</strong>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-check-circle"></i> تسجيل الطالب واعتماد الاشتراك
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 border-b pb-3">
+                            <h3 class="text-lg font-bold text-slate-800">سجل الطلاب والاشتراكات</h3>
+                            <input type="text" id="search-student-input" oninput="renderStudentsTable()" placeholder="ابحث باسم الطالب..." class="px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-64">
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 text-xs">
+                                        <th class="p-3 rounded-r-xl">اسم الطالب</th>
+                                        <th class="p-3">تاريخ البداية</th>
+                                        <th class="p-3">المعلم والمجموعة</th>
+                                        <th class="p-3">مستحق الحالي</th>
+                                        <th class="p-3">الشهر الكامل</th>
+                                        <th class="p-3">حصة الأكاديمية</th>
+                                        <th class="p-3">صافي المعلم</th>
+                                        <th class="p-3">المُدخل / التعديل</th>
+                                        <th class="p-3 rounded-l-xl text-center">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================================================== -->
+            <!-- التبويب 5: لوحة المدير العام والصلاحيات              -->
+            <!-- ==================================================== -->
+            <section id="section-settings" class="tab-section hidden space-y-8">
+                <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-lg border border-rose-500/40 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+                            <h3 class="text-lg font-extrabold">غرفة الطوارئ والأمان الإداري</h3>
+                            <span id="system-lock-badge" class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] px-2.5 py-0.5 rounded-full">النظام مفتوح للعمل</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">يمكنك تجميد جميع حسابات المحاسبين الفرعيين والمحاسب العام بضغطة زر واحدة لمنع أي تعديل على البيانات.</p>
+                    </div>
+                    <button type="button" id="toggle-global-lock-btn" onclick="toggleGlobalSystemLock()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-sm shrink-0">
+                        <i class="fa-solid fa-ban"></i> تجميد جميع الحسابات فوراً
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="text-base font-extrabold text-rose-700 mb-4 flex items-center gap-2 border-b pb-3">
+                                <i class="fa-solid fa-crown"></i> إعدادات حساب المدير العام
+                            </h3>
+                            <form onsubmit="handleSaveOwnerSettings(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم المدير العام *</label>
+                                    <input type="text" id="setting-owner-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">كلمة سر المدير العام *</label>
+                                    <input type="text" id="setting-owner-pass" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-rose-700">
+                                </div>
+                                <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+                                    حفظ بيانات المدير العام
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <div class="flex justify-between items-center mb-4 border-b pb-3">
+                                <h3 class="text-base font-extrabold text-amber-700 flex items-center gap-2">
+                                    <i class="fa-solid fa-user-tie"></i> إدارة المحاسب العام وكلمات السر
+                                </h3>
+                                <button type="button" id="toggle-admin-status-btn" onclick="toggleAdminAccountStatus()" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 bg-emerald-100 text-emerald-800">
+                                    <i class="fa-solid fa-circle-check"></i> نشط
+                                </button>
+                            </div>
+                            <form onsubmit="handleSaveSupervisorSettings(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم المحاسب العام (المشرف المالي) *</label>
+                                    <input type="text" id="setting-admin-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">كلمة سر المحاسب العام *</label>
+                                        <input type="text" id="setting-admin-pass" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-amber-700">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">كلمة السر الموحدة للفرعيين *</label>
+                                        <input type="text" id="setting-accountant-pass" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-sky-700">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+                                    حفظ بيانات المحاسب العام وكلمات المرور
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 border-b pb-3">
+                            <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </span>
+                            المحاسبون الفرعيون المخولون للعمل على النظام
+                        </h3>
+
+                        <form onsubmit="handleAddAuthorizedAccountant(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="sm:col-span-5">
+                                <input type="text" id="new-acc-name" required placeholder="اسم المحاسب / الفرع..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <input type="tel" id="new-acc-phone" placeholder="رقم الهاتف (اختياري)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="submit" class="w-full h-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 px-3 rounded-xl text-xs shadow transition flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-plus"></i> إضافة محاسب
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 text-xs">
+                                        <th class="p-3 rounded-r-xl">اسم المحاسب / الفرع</th>
+                                        <th class="p-3">رقم الهاتف</th>
+                                        <th class="p-3 text-center">الحالة</th>
+                                        <th class="p-3 rounded-l-xl text-center">تعطيل / تعديل / حذف</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="authorized-accountants-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- النوافذ المنبثقة (Modals) للإدارة فقط                       -->
+        <!-- ============================================================ -->
+        <!-- نافذة تفاصيل وحذف حصص مجموعة معينة -->
+        <div id="modal-group-sessions-detail" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100">
+                <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+                    <div>
+                        <h3 id="detail-sessions-title" class="text-lg font-bold text-slate-800">تفاصيل الحصص</h3>
+                        <p id="detail-sessions-subtitle" class="text-xs text-slate-500"></p>
+                    </div>
+                    <button onclick="closeSessionsDetailModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <div id="detail-sessions-list" class="space-y-2.5 max-h-80 overflow-y-auto mb-4"></div>
+                <button onclick="closeSessionsDetailModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl transition">إغلاق</button>
+            </div>
+        </div>
+
+        <!-- نافذة تعديل بيانات المحاسب الفرعي -->
+        <div id="edit-accountant-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+                <div class="bg-sky-700 text-white px-6 py-4 flex justify-between items-center">
+                    <h3 class="text-base font-extrabold flex items-center gap-2"><i class="fa-solid fa-user-pen"></i> تعديل بيانات المحاسب الفرعي</h3>
+                    <button type="button" onclick="closeEditAccountantModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form onsubmit="handleUpdateAuthorizedAccountant(event)" class="p-6 space-y-4">
+                    <input type="hidden" id="edit-acc-id">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم المحاسب / الفرع *</label>
+                        <input type="text" id="edit-acc-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
+                        <input type="tel" id="edit-acc-phone" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" onclick="closeEditAccountantModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow">حفظ التعديل</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة تعديل بيانات المعلم -->
+        <div id="edit-teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+                <div class="bg-indigo-700 text-white px-6 py-4 flex justify-between items-center">
+                    <h3 class="text-base font-extrabold flex items-center gap-2"><i class="fa-solid fa-user-pen"></i> تعديل بيانات المعلم والمادة</h3>
+                    <button type="button" onclick="closeEditTeacherModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form onsubmit="handleUpdateTeacher(event)" class="p-6 space-y-4">
+                    <input type="hidden" id="edit-teacher-id">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم المعلم *</label>
+                        <input type="text" id="edit-teacher-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المادة التدريسية *</label>
+                            <input type="text" id="edit-teacher-subject" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">عدد حصص الشهر *</label>
+                            <input type="number" id="edit-teacher-sessions" min="1" max="31" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-indigo-700">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف (كود دخول المعلم) *</label>
+                        <input type="tel" id="edit-teacher-phone" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الحساب البنكي / المحفظة (للتحويل الشهري) *</label>
+                        <input type="text" id="edit-teacher-account" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                    </div>
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" onclick="closeEditTeacherModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow">حفظ التعديل</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة تعديل بيانات الطالب -->
+        <div id="edit-student-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+                <div class="bg-indigo-700 text-white px-6 py-4 flex justify-between items-center">
+                    <h3 class="text-lg font-extrabold flex items-center gap-2"><i class="fa-solid fa-user-pen"></i> تعديل بيانات الطالب والاشتراك</h3>
+                    <button type="button" onclick="closeEditStudentModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form id="form-edit-student" onsubmit="handleUpdateStudent(event)" class="p-6 space-y-4">
+                    <input type="hidden" id="edit-student-id">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم الطالب بالكامل *</label>
+                        <input type="text" id="edit-student-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
+                            <input type="tel" id="edit-student-phone" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ البداية *</label>
+                            <input type="date" id="edit-student-start-date" onchange="calculateEditFeePreview()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المعلم *</label>
+                            <select id="edit-student-teacher" onchange="updateEditGroupsDropdown(); calculateEditFeePreview();" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المجموعة *</label>
+                            <select id="edit-student-group" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">اشتراك الشهر الكامل (ج.م) *</label>
+                            <input type="number" id="edit-student-fee" min="0" step="any" oninput="calculateEditFeePreview()" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">نسبة الأكاديمية (%) *</label>
+                            <input type="number" id="edit-student-percent" min="0" max="100" step="any" oninput="calculateEditFeePreview()" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-indigo-600">
+                        </div>
+                        <div class="col-span-2 pt-2 border-t border-slate-200 text-xs flex justify-between items-center">
+                            <span>الحصص المتبقية: <strong id="edit-preview-sessions" class="text-indigo-700">-</strong></span>
+                            <span>المستحق الحالي: <strong id="edit-preview-due" class="text-amber-600">0 ج.م</strong></span>
+                            <span>للمعلم: <strong id="edit-preview-teacher" class="text-emerald-600">0 ج.م</strong></span>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" onclick="closeEditStudentModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow flex items-center gap-2"><i class="fa-solid fa-check"></i> حفظ التعديلات</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- المحرك السحابي والبرمجي الموحد (Firebase + Logic)             -->
+    <!-- ============================================================ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const customFirebaseConfig = {
+            apiKey: "AIzaSyC-yG9l-Owb-pFPJIg29v4pzuxSx1WTNEM",
+            authDomain: "my-app-caca7.firebaseapp.com",
+            projectId: "my-app-caca7",
+            storageBucket: "my-app-caca7.firebasestorage.app",
+            messagingSenderId: "318868488647",
+            appId: "1:318868488647:web:7d6061e9ebfa63527959e2",
+            measurementId: "G-XBJZR9W4HN"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'my-app-caca7';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : customFirebaseConfig;
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const cloudDb = getFirestore(app);
+
+        const cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'academy_central', 'main_db');
+        const sessionsColRef = collection(cloudDb, 'artifacts', appId, 'public', 'data', 'teacher_sessions_log');
+        let isCloudReady = false;
+
+        async function initCloudSync() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                isCloudReady = true;
+
+                const syncBadge = document.getElementById('sync-status-badge');
+                const gateStatus = document.getElementById('gate-sync-status');
+                if (syncBadge) {
+                    syncBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> متصل سحابياً (مباشر)`;
+                }
+
+                // 1. الاستماع اللحظي للقاعدة الأساسية (المعلمين، المجموعات، الطلاب، المحاسبين)
+                onSnapshot(cloudDocRef, (snapshot) => {
+                    if (snapshot.exists() && snapshot.data().payload) {
+                        const parsed = JSON.parse(snapshot.data().payload);
+                        window.db = window.migrateOldData(JSON.stringify(parsed));
+                        db = window.db;
+                        localStorage.setItem('academy_db_v3', JSON.stringify(db));
+                    } else {
+                        // رفع البيانات الأولية إذا كانت القاعدة السحابية فارغة لأول مرة
+                        window.pushToCloud('النظام الأولي');
+                    }
+
+                    if (gateStatus) {
+                        gateStatus.className = "mt-3 inline-flex items-center gap-1.5 text-[11px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full font-bold";
+                        gateStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>متصل بقاعدة الأكاديمية (${(window.db.teachers || []).length} معلم)</span>`;
+                    }
+
+                    if (typeof window.applySessionUI === 'function') window.applySessionUI();
+                }, (err) => {
+                    console.error("Cloud sync error:", err);
+                    if (gateStatus) {
+                        gateStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>وضع العمل المحلي</span>`;
+                    }
+                });
+
+                // 2. الاستماع اللحظي لسجل الحصص المسجلة من المعلمين
+                onSnapshot(sessionsColRef, (snap) => {
+                    window.teacherSessionsLog = snap.docs
+                        .map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                    if (typeof window.applySessionUI === 'function') window.applySessionUI();
+                }, (err) => {
+                    console.error("Sessions sync error:", err);
+                });
+
+            } catch (e) {
+                console.warn("Cloud init warning:", e);
+            }
+        }
+
+        window.pushToCloud = async function(actorName) {
+            if (!isCloudReady || !cloudDocRef) return;
+            try {
+                await setDoc(cloudDocRef, {
+                    payload: JSON.stringify(window.db),
+                    lastUpdatedBy: actorName || 'النظام',
+                    updatedAt: Date.now()
+                });
+            } catch (e) {
+                console.error("Failed to push to cloud:", e);
+            }
+        };
+
+        window.addTeacherSessionToCloud = async function(sessionObj) {
+            if (!isCloudReady) {
+                showToast('جاري الاتصال بالسحابة، حاول مرة أخرى بعد ثوانٍ.', 'warning');
+                return false;
+            }
+            try {
+                await addDoc(sessionsColRef, sessionObj);
+                return true;
+            } catch (e) {
+                console.error("Error adding session:", e);
+                return false;
+            }
+        };
+
+        window.deleteTeacherSessionFromCloud = async function(sessionId) {
+            if (!isCloudReady) return false;
+            try {
+                await deleteDoc(doc(cloudDb, 'artifacts', appId, 'public', 'data', 'teacher_sessions_log', sessionId));
+                return true;
+            } catch (e) {
+                console.error("Error deleting session:", e);
+                return false;
+            }
+        };
+
+        initCloudSync();
+    </script>
+
+    <script>
+        // ==========================================
+        // 1. البيانات الافتراضية وتهيئة المتغيرات
+        // ==========================================
+        const defaultData = {
+            owner: { name: 'المدير العام للأكاديمية' },
+            systemLocked: false,
+            supervisor: { name: 'المراجع وكبير المحاسبين', active: true },
+            authorizedAccountants: [
+                { id: 'ACC1', name: 'محاسب 1 - فرع الدقهلية', phone: '01000000001', active: true, addedAt: '2026-12-01' },
+                { id: 'ACC2', name: 'محاسب 2 - فرع المنصورة', phone: '01000000002', active: true, addedAt: '2026-12-01' }
+            ],
+            passwords: { accountant: '1234', admin: 'admin123', owner: 'owner2026' },
+            teachers: [
+                { id: 'T1', name: 'أ. أحمد المنشاوي', subject: 'الرياضيات', monthlySessions: 8, phone: '01012345678', bankAccount: '01012345678 (فودافون كاش)', createdBy: 'النظام' },
+                { id: 'T2', name: 'د. سلمى فاروق', subject: 'الفيزياء', monthlySessions: 12, phone: '01123456789', bankAccount: 'EG380019000500000000263180002 (بنك مصر)', createdBy: 'النظام' },
+                { id: 'T3', name: 'مستر طارق حسن', subject: 'اللغة الإنجليزية', monthlySessions: 8, phone: '01234567890', bankAccount: '01234567890 (انستاباي)', createdBy: 'النظام' }
+            ],
+            groups: [
+                { id: 'G1', teacherId: 'T1', name: 'مجموعة السبت والثلاثاء (4 م)', type: 'regular', maxCapacity: 10, createdBy: 'النظام' },
+                { id: 'G2', teacherId: 'T1', name: 'برايفت - كريم محمود', type: 'private', maxCapacity: 1, createdBy: 'النظام' },
+                { id: 'G3', teacherId: 'T2', name: 'مجموعة الأحد والأربعاء (6 م)', type: 'regular', maxCapacity: 10, createdBy: 'النظام' },
+                { id: 'G4', teacherId: 'T3', name: 'مجموعة التأسيس (الخميس)', type: 'regular', maxCapacity: 10, createdBy: 'النظام' }
+            ],
+            students: [
+                { id: 'S1', name: 'يوسف محمد علي', phone: '01099887766', groupId: 'G1', startDate: '2026-12-01', fee: 400, academyPercent: 10, createdBy: 'محاسب 1 - فرع الدقهلية' },
+                { id: 'S2', name: 'مريم خالد إبراهيم', phone: '01055443322', groupId: 'G1', startDate: '2026-12-16', fee: 400, academyPercent: 10, createdBy: 'محاسب 1 - فرع الدقهلية' },
+                { id: 'S3', name: 'عمر حسام الدين', phone: '01144556677', groupId: 'G1', startDate: '2026-12-01', fee: 400, academyPercent: 10, createdBy: 'محاسب 2 - فرع المنصورة' },
+                { id: 'S4', name: 'كريم محمود سعيد', phone: '01288776655', groupId: 'G2', startDate: '2026-12-11', fee: 1200, academyPercent: 15, createdBy: 'محاسب 1 - فرع الدقهلية' },
+                { id: 'S5', name: 'نور الهدى مصطفى', phone: '01511223344', groupId: 'G3', startDate: '2026-12-01', fee: 600, academyPercent: 10, createdBy: 'محاسب 2 - فرع المنصورة' },
+                { id: 'S6', name: 'زياد وائل سامي', phone: '01033221100', groupId: 'G3', startDate: '2026-12-21', fee: 600, academyPercent: 10, createdBy: 'محاسب 2 - فرع المنصورة' }
+            ]
+        };
+
+        window.migrateOldData = function(oldRaw) {
+            const parsed = JSON.parse(oldRaw);
+            if (!parsed.passwords) parsed.passwords = { accountant: '1234', admin: 'admin123', owner: 'owner2026' };
+            if (!parsed.passwords.owner) parsed.passwords.owner = 'owner2026';
+            if (!parsed.owner) parsed.owner = { name: 'المدير العام للأكاديمية' };
+            if (parsed.systemLocked === undefined) parsed.systemLocked = false;
+            if (!parsed.supervisor) parsed.supervisor = { name: 'المراجع وكبير المحاسبين', active: true };
+            if (parsed.supervisor.active === undefined) parsed.supervisor.active = true;
+            if (!parsed.authorizedAccountants || !Array.isArray(parsed.authorizedAccountants)) {
+                parsed.authorizedAccountants = defaultData.authorizedAccountants;
+            }
+            parsed.teachers = (parsed.teachers || []).map(t => ({
+                ...t,
+                monthlySessions: t.monthlySessions || 8,
+                bankAccount: t.bankAccount || t.phone || 'غير مسجل'
+            }));
+            parsed.groups = parsed.groups || [];
+            parsed.students = (parsed.students || []).map(s => ({
+                ...s,
+                startDate: s.startDate || new Date().toISOString().split('T')[0],
+                fee: Number(s.fee) || 0,
+                academyPercent: s.academyPercent !== undefined ? Number(s.academyPercent) : 10,
+                createdBy: s.createdBy || 'محاسب الفرع'
+            }));
+            return parsed;
+        };
+
+        const savedV3 = localStorage.getItem('academy_db_v3');
+        window.db = savedV3 ? window.migrateOldData(savedV3) : JSON.parse(JSON.stringify(defaultData));
+        var db = window.db;
+        window.teacherSessionsLog = [];
+        window.currentSession = JSON.parse(sessionStorage.getItem('academy_unified_session') || 'null');
+
+        let billingMode = 'current';
+        let selectedBillingMonth = new Date().toISOString().slice(0, 7);
+        const todayStr = new Date().toISOString().slice(0, 10);
+
+        function saveDB() {
+            window.db = db;
+            localStorage.setItem('academy_db_v3', JSON.stringify(db));
+            if (typeof window.pushToCloud === 'function') {
+                const actor = window.currentSession ? window.currentSession.name : 'النظام';
+                window.pushToCloud(actor);
+            }
+            refreshAllUI();
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-500',
+                error: 'bg-rose-600 text-white border-rose-500',
+                warning: 'bg-amber-500 text-slate-950 border-amber-400'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation'
+            };
+            toast.className = `${colors[type] || colors.success} border px-4 py-3 rounded-xl shadow-lg text-xs font-extrabold flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+        window.showToast = showToast;
+
+        // ==========================================
+        // 2. تسجيل الدخول الموحد وتوزيع الصلاحيات
+        // ==========================================
+        function populateLoginDropdowns() {
+            // 1. قائمة المعلمين في شاشة الدخول
+            const teacherSelect = document.getElementById('login-teacher-select');
+            const searchVal = (document.getElementById('login-teacher-search')?.value || '').trim().toLowerCase();
+            if (teacherSelect) {
+                const prevT = teacherSelect.value;
+                teacherSelect.innerHTML = '<option value="">-- اختر اسمك من القائمة --</option>';
+                (db.teachers || [])
+                    .filter(t => !searchVal || t.name.toLowerCase().includes(searchVal) || t.subject.toLowerCase().includes(searchVal))
+                    .forEach(t => {
+                        teacherSelect.innerHTML += `<option value="${t.id}">${t.name} (${t.subject})</option>`;
+                    });
+                if (prevT) teacherSelect.value = prevT;
+            }
+
+            // 2. قائمة المحاسبين في شاشة الدخول
+            const accSelect = document.getElementById('login-accountant-select');
+            if (accSelect) {
+                const prevA = accSelect.value;
+                accSelect.innerHTML = '<option value="">-- اختر اسمك من قائمة المحاسبين --</option>';
+                (db.authorizedAccountants || []).forEach(acc => {
+                    if (acc.active !== false) {
+                        accSelect.innerHTML += `<option value="${acc.id}">${acc.name}</option>`;
+                    }
+                });
+                if (prevA) accSelect.value = prevA;
+            }
+
+            const adminPreview = document.getElementById('login-admin-current-name');
+            if (adminPreview && db.supervisor) adminPreview.textContent = db.supervisor.name;
+
+            const ownerPreview = document.getElementById('login-owner-current-name');
+            if (ownerPreview && db.owner) ownerPreview.textContent = db.owner.name;
+        }
+
+        function filterLoginTeachersDropdown() {
+            populateLoginDropdowns();
+        }
+
+        function toggleLoginFields() {
+            const role = document.querySelector('input[name="login-role"]:checked')?.value || 'teacher';
+            const teacherBox = document.getElementById('teacher-login-box');
+            const staffBox = document.getElementById('staff-login-box');
+
+            if (role === 'teacher') {
+                teacherBox.classList.remove('hidden');
+                staffBox.classList.add('hidden');
+            } else {
+                teacherBox.classList.add('hidden');
+                staffBox.classList.remove('hidden');
+
+                const accWrap = document.getElementById('accountant-name-wrapper');
+                const adminWrap = document.getElementById('admin-name-preview-wrapper');
+                const ownerWrap = document.getElementById('owner-name-preview-wrapper');
+
+                accWrap.classList.toggle('hidden', role !== 'accountant');
+                adminWrap.classList.toggle('hidden', role !== 'admin');
+                ownerWrap.classList.toggle('hidden', role !== 'owner');
+            }
+        }
+
+        function handleUnifiedLogin(e) {
+            e.preventDefault();
+            const role = document.querySelector('input[name="login-role"]:checked').value;
+
+            if (role === 'teacher') {
+                const teacherId = document.getElementById('login-teacher-select').value;
+                const codeInput = document.getElementById('login-teacher-code').value.trim();
+
+                if (!teacherId) {
+                    showToast('يرجى اختيار اسمك من قائمة المعلمين.', 'error');
+                    return;
+                }
+                const teacher = (db.teachers || []).find(t => t.id === teacherId);
+                if (!teacher) {
+                    showToast('بيانات المعلم غير موجودة.', 'error');
+                    return;
+                }
+                if (codeInput !== String(teacher.phone || '').trim()) {
+                    showToast('كود المعلم (رقم الهاتف) غير صحيح! لا يمكنك الدخول إلا على حسابك الشخصي.', 'error');
+                    return;
+                }
+
+                window.currentSession = {
+                    role: 'teacher',
+                    teacherId: teacher.id,
+                    name: teacher.name
+                };
+            } else {
+                const password = document.getElementById('login-password').value;
+                if (role !== 'owner' && db.systemLocked) {
+                    showToast('النظام مجمد حالياً بقرار من المدير العام للأكاديمية!', 'error');
+                    return;
+                }
+
+                if (role === 'owner') {
+                    if (password !== db.passwords.owner) {
+                        showToast('كلمة مرور المدير العام غير صحيحة!', 'error');
+                        return;
+                    }
+                    window.currentSession = { role: 'owner', name: db.owner.name || 'المدير العام' };
+                } else if (role === 'admin') {
+                    if (db.supervisor && db.supervisor.active === false) {
+                        showToast('حساب المحاسب العام معطل مؤقتاً.', 'error');
+                        return;
+                    }
+                    if (password !== db.passwords.admin) {
+                        showToast('كلمة مرور المحاسب العام غير صحيحة!', 'error');
+                        return;
+                    }
+                    window.currentSession = { role: 'admin', name: db.supervisor.name || 'المحاسب العام' };
+                } else {
+                    const accId = document.getElementById('login-accountant-select').value;
+                    const accObj = (db.authorizedAccountants || []).find(a => a.id === accId);
+                    if (!accObj) {
+                        showToast('يرجى اختيار اسم المحاسب الفرعي المعتمد.', 'error');
+                        return;
+                    }
+                    if (accObj.active === false) {
+                        showToast('تم إيقاف هذا الحساب من قبل المدير العام.', 'error');
+                        return;
+                    }
+                    if (password !== db.passwords.accountant) {
+                        showToast('كلمة مرور المحاسب الفرعي غير صحيحة!', 'error');
+                        return;
+                    }
+                    window.currentSession = { role: 'accountant', id: accObj.id, name: accObj.name };
+                }
+            }
+
+            sessionStorage.setItem('academy_unified_session', JSON.stringify(window.currentSession));
+            document.getElementById('login-teacher-code').value = '';
+            document.getElementById('login-password').value = '';
+            applySessionUI();
+            showToast(`مرحباً بك، ${window.currentSession.name}`);
+        }
+
+        function handleLogout() {
+            window.currentSession = null;
+            sessionStorage.removeItem('academy_unified_session');
+            applySessionUI();
+        }
+
+        function applySessionUI() {
+            db = window.db;
+            const loginScreen = document.getElementById('login-screen');
+            const userBanner = document.getElementById('current-user-banner');
+            const teacherSection = document.getElementById('section-my-teacher-portal');
+            const adminWrapper = document.getElementById('admin-workspace-wrapper');
+            const adminNavTabs = document.getElementById('admin-nav-tabs');
+            const settingsTab = document.getElementById('tab-settings');
+            const auditorBar = document.getElementById('admin-auditor-bar');
+
+            populateLoginDropdowns();
+
+            if (!window.currentSession) {
+                loginScreen.classList.remove('hidden');
+                teacherSection.classList.add('hidden');
+                adminWrapper.classList.add('hidden');
+                adminNavTabs.classList.add('hidden');
+                return;
+            }
+
+            // التحقق اللحظي من صلاحية الجلسة النشطة
+            if (window.currentSession.role === 'teacher') {
+                const stillExists = (db.teachers || []).find(t => t.id === window.currentSession.teacherId);
+                if (!stillExists) {
+                    handleLogout();
+                    showToast('تم حذف حسابك من قاعدة بيانات الأكاديمية.', 'error');
+                    return;
+                }
+                loginScreen.classList.add('hidden');
+                adminWrapper.classList.add('hidden');
+                adminNavTabs.classList.add('hidden');
+                teacherSection.classList.remove('hidden');
+
+                userBanner.innerHTML = `<i class="fa-solid fa-circle-user ml-1 text-amber-300"></i> ${stillExists.name} — <span class="text-indigo-200">بوابة تسجيل حصصك الخاصة</span>`;
+                renderMyTeacherPortal(stillExists);
+                return;
+            }
+
+            // جلسة إدارية (محاسب فرعي / محاسب عام / مدير عام)
+            if (window.currentSession.role !== 'owner' && db.systemLocked) {
+                handleLogout();
+                showToast('تم تجميد الحسابات بقرار من المدير العام للأكاديمية!', 'error');
+                return;
+            }
+
+            loginScreen.classList.add('hidden');
+            teacherSection.classList.add('hidden');
+            adminWrapper.classList.remove('hidden');
+            adminNavTabs.classList.remove('hidden');
+            adminNavTabs.classList.add('flex');
+
+            const roleLabels = {
+                owner: 'المدير العام (صلاحية كاملة)',
+                admin: 'المحاسب العام (مراجعة وتدقيق)',
+                accountant: 'محاسب فرعي (إدخال ومتابعة)'
+            };
+            userBanner.innerHTML = `<i class="fa-solid fa-user-shield ml-1 text-amber-300"></i> ${window.currentSession.name} — <span class="text-indigo-200">${roleLabels[window.currentSession.role]}</span>`;
+
+            if (settingsTab) {
+                settingsTab.classList.toggle('hidden', window.currentSession.role !== 'owner');
+            }
+            if (auditorBar) {
+                auditorBar.classList.toggle('hidden', window.currentSession.role === 'accountant');
+            }
+
+            populateOwnerSettingsForm();
+            refreshAllUI();
+        }
+        window.applySessionUI = applySessionUI;
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-700', 'shadow');
+                btn.classList.add('text-white', 'hover:bg-white/10');
+            });
+
+            const targetSection = document.getElementById(`section-${tabName}`);
+            const targetBtn = document.getElementById(`tab-${tabName}`);
+            if (targetSection) targetSection.classList.remove('hidden');
+            if (targetBtn) {
+                targetBtn.classList.remove('text-white', 'hover:bg-white/10');
+                targetBtn.classList.add('bg-white', 'text-indigo-700', 'shadow');
+            }
+        }
+
+        // ==========================================
+        // 3. منطق بوابة المعلم الشخصية المعزولة
+        // ==========================================
+        function renderMyTeacherPortal(teacher) {
+            document.querySelector('#my-locked-teacher-name span').textContent = teacher.name;
+            const monthlyQuota = teacher.monthlySessions || 8;
+            document.getElementById('my-locked-teacher-subject').textContent = `${teacher.subject} (النصاب: ${monthlyQuota} حصص/شهر)`;
+
+            const myGroups = (db.groups || []).filter(g => g.teacherId === teacher.id);
+            const groupSelect = document.getElementById('my-group-select');
+            const prevG = groupSelect.value;
+
+            groupSelect.innerHTML = '<option value="">-- اختر المجموعة --</option>';
+            myGroups.forEach(g => {
+                const typeText = g.type === 'private' ? 'برايفيت' : 'مجموعة عادية';
+                groupSelect.innerHTML += `<option value="${g.id}">${g.name} (${typeText})</option>`;
+            });
+
+            if (prevG && myGroups.some(g => g.id === prevG)) {
+                groupSelect.value = prevG;
+            } else if (myGroups.length === 1) {
+                groupSelect.value = myGroups[0].id;
+            }
+
+            onMyGroupChange();
+            renderMySummaryCard(teacher, myGroups);
+            renderMySessionsList(teacher.id);
+        }
+
+        function onMyGroupChange() {
+            if (!window.currentSession || window.currentSession.role !== 'teacher') return;
+            const teacherId = window.currentSession.teacherId;
+            const groupId = document.getElementById('my-group-select').value;
+            const month = document.getElementById('my-session-date').value.slice(0, 7) || selectedBillingMonth;
+            const badge = document.getElementById('my-suggested-badge');
+            const hint = document.getElementById('my-group-hint');
+
+            if (!groupId) {
+                badge.classList.add('hidden');
+                hint.textContent = 'اختر المجموعة التي قمت بتدريسها.';
+                return;
+            }
+
+            const grp = (db.groups || []).find(g => g.id === groupId);
+            if (grp) {
+                hint.textContent = grp.type === 'private' ? 'نوع المجموعة: برايفيت (Private)' : 'نوع المجموعة: مجموعة عادية';
+            }
+
+            const count = (window.teacherSessionsLog || []).filter(s =>
+                s.teacherId === teacherId && s.groupId === groupId && s.date.startsWith(month)
+            ).length;
+
+            const nextNum = count + 1;
+            document.getElementById('my-suggested-num').textContent = nextNum;
+            document.getElementById('my-session-number').value = nextNum;
+            badge.classList.remove('hidden');
+        }
+
+        function onMyDateChange() {
+            if (!window.currentSession || window.currentSession.role !== 'teacher') return;
+            const teacher = (db.teachers || []).find(t => t.id === window.currentSession.teacherId);
+            if (!teacher) return;
+            const myGroups = (db.groups || []).filter(g => g.teacherId === teacher.id);
+            onMyGroupChange();
+            renderMySummaryCard(teacher, myGroups);
+        }
+
+        function renderMySummaryCard(teacher, myGroups) {
+            const month = document.getElementById('my-session-date').value.slice(0, 7) || selectedBillingMonth;
+            const myMonthSessions = (window.teacherSessionsLog || []).filter(s => s.teacherId === teacher.id && s.date.startsWith(month));
+            const targetQuota = teacher.monthlySessions || 8;
+
+            let html = `
+                <div class="mb-4 pb-3 border-b border-indigo-800/60 flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-lg text-white">${teacher.name}</h3>
+                        <p class="text-xs text-indigo-300">مادة: ${teacher.subject} | شهر: ${month}</p>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-2xl font-extrabold text-amber-400">${myMonthSessions.length}</span>
+                        <span class="block text-[11px] text-indigo-300">حصصي المنفذة</span>
+                    </div>
+                </div>
+            `;
+
+            if (myGroups.length === 0) {
+                html += `<p class="text-xs text-amber-200 bg-amber-500/10 border border-amber-400/20 p-3 rounded-xl">لا توجد مجموعات مسندة لك حالياً في قاعدة البيانات.</p>`;
+            } else {
+                html += `<div class="space-y-3">`;
+                myGroups.forEach(grp => {
+                    const count = myMonthSessions.filter(s => s.groupId === grp.id).length;
+                    const pct = Math.min(100, Math.round((count / targetQuota) * 100));
+                    const isComplete = count >= targetQuota;
+                    const typeBadge = grp.type === 'private'
+                        ? '<span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-bold">برايفيت</span>'
+                        : '<span class="text-[10px] bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded font-bold">عادية</span>';
+
+                    html += `
+                        <div class="bg-indigo-900/40 p-3 rounded-xl border border-indigo-800/50">
+                            <div class="flex justify-between items-center text-xs mb-1.5">
+                                <span class="font-bold text-white flex items-center gap-1.5">${grp.name} ${typeBadge}</span>
+                                <span class="font-bold ${isComplete ? 'text-emerald-400' : 'text-amber-300'}">${count} / ${targetQuota} حصص</span>
+                            </div>
+                            <div class="w-full bg-indigo-950 rounded-full h-2 overflow-hidden">
+                                <div class="${isComplete ? 'bg-emerald-400' : 'bg-amber-400'} h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            document.getElementById('my-teacher-summary-card').innerHTML = html;
+        }
+
+        function renderMySessionsList(teacherId) {
+            const mySessions = (window.teacherSessionsLog || []).filter(s => s.teacherId === teacherId);
+            document.getElementById('my-sessions-count-badge').textContent = `${mySessions.length} حصة`;
+            const container = document.getElementById('my-recent-sessions-list');
+
+            if (mySessions.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">لم تقم بتسجيل أي حصص بعد.</p>`;
+                return;
+            }
+
+            container.innerHTML = mySessions.slice(0, 15).map(s => {
+                const grp = (db.groups || []).find(g => g.id === s.groupId);
+                const gName = grp ? grp.name : (s.groupName || 'مجموعة');
+                const isPriv = (grp ? grp.type : s.groupType) === 'private';
+
+                return `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-bold text-xs text-slate-800 truncate">${gName}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${isPriv ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700'}">
+                                    ${isPriv ? 'برايفيت' : 'عادية'}
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">حصة رقم <strong class="text-indigo-700">#${s.sessionNumber}</strong> ${s.notes ? '• ' + s.notes : ''}</p>
+                        </div>
+                        <span class="text-xs font-bold text-slate-600 shrink-0 font-mono">${s.date}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleTeacherLogSession(e) {
+            e.preventDefault();
+            if (!window.currentSession || window.currentSession.role !== 'teacher') return;
+
+            const teacherId = window.currentSession.teacherId;
+            const teacher = (db.teachers || []).find(t => t.id === teacherId);
+            const groupId = document.getElementById('my-group-select').value;
+            const grp = (db.groups || []).find(g => g.id === groupId);
+            const sessionNumber = parseInt(document.getElementById('my-session-number').value, 10);
+            const date = document.getElementById('my-session-date').value;
+            const notes = document.getElementById('my-session-notes').value.trim();
+
+            if (!teacher || !grp || !sessionNumber || !date) {
+                showToast('يرجى اختيار المجموعة ورقم الحصة والتاريخ.', 'error');
+                return;
+            }
+
+            const month = date.slice(0, 7);
+            const duplicate = (window.teacherSessionsLog || []).find(s =>
+                s.teacherId === teacherId &&
+                s.groupId === groupId &&
+                s.sessionNumber === sessionNumber &&
+                s.date.startsWith(month)
+            );
+
+            if (duplicate) {
+                showToast(`الحصة رقم (${sessionNumber}) مسجلة بالفعل لهذه المجموعة في شهر ${month}!`, 'warning');
+                return;
+            }
+
+            const ok = await window.addTeacherSessionToCloud({
+                teacherId: teacher.id,
+                teacherName: teacher.name,
+                subject: teacher.subject,
+                groupId: grp.id,
+                groupName: grp.name,
+                groupType: grp.type,
+                sessionNumber,
+                targetSessions: teacher.monthlySessions || 8,
+                date,
+                notes,
+                createdAt: Date.now()
+            });
+
+            if (ok) {
+                document.getElementById('my-session-notes').value = '';
+                showToast(`تم تسجيل الحصة رقم (${sessionNumber}) بنجاح وترحيلها للإدارة!`);
+            }
+        }
+
+        // ==========================================
+        // 4. كشف متابعة حصص المعلمين (للمحاسبين والإدارة)
+        // ==========================================
+        function renderSessionsReportTable() {
+            const tbody = document.getElementById('sessions-report-tbody');
+            if (!tbody) return;
+
+            const selectedMonth = document.getElementById('sessions-report-month').value || selectedBillingMonth;
+            const subjectFilter = document.getElementById('sessions-filter-subject').value;
+            const typeFilter = document.getElementById('sessions-filter-type').value;
+            const searchQuery = document.getElementById('sessions-search-teacher').value.trim().toLowerCase();
+
+            // تحديث تنبيه التقفيل الشهري
+            const [year, month] = selectedMonth.split('-').map(Number);
+            const lastDay = new Date(year, month, 0).getDate();
+            document.getElementById('sessions-closing-title').textContent = `موعد تقفيل ومحاسبة شهر (${month}/${year}): يوم ${lastDay}/${month}/${year}`;
+            document.getElementById('print-sessions-period').textContent = `عن شهر: ${selectedMonth} | تاريخ الاستخراج: ${todayStr}`;
+
+            const now = new Date();
+            const endOfSelectedMonth = new Date(year, month - 1, lastDay, 23, 59, 59);
+            const diffDays = Math.ceil((endOfSelectedMonth - now) / (1000 * 60 * 60 * 24));
+            const daysBadge = document.getElementById('sessions-days-badge');
+            if (diffDays > 0) {
+                daysBadge.textContent = `متبقي ${diffDays} يوم على التقفيل`;
+                daysBadge.className = "bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl whitespace-nowrap";
+            } else if (diffDays === 0) {
+                daysBadge.textContent = `اليوم موعد التقفيل الشهري!`;
+                daysBadge.className = "bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl whitespace-nowrap animate-pulse";
+            } else {
+                daysBadge.textContent = `شهر منتهي - جاهز للمحاسبة`;
+                daysBadge.className = "bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl whitespace-nowrap";
+            }
+
+            const monthSessions = (window.teacherSessionsLog || []).filter(s => s.date.startsWith(selectedMonth));
+            const rows = [];
+
+            (db.teachers || []).forEach(teacher => {
+                if (subjectFilter !== 'all' && teacher.subject !== subjectFilter) return;
+                const teacherGroups = (db.groups || []).filter(g => g.teacherId === teacher.id);
+                const targetQuota = teacher.monthlySessions || 8;
+
+                teacherGroups.forEach(grp => {
+                    if (typeFilter !== 'all' && grp.type !== typeFilter) return;
+                    if (searchQuery) {
+                        const match = teacher.name.toLowerCase().includes(searchQuery) ||
+                                      grp.name.toLowerCase().includes(searchQuery) ||
+                                      teacher.subject.toLowerCase().includes(searchQuery);
+                        if (!match) return;
+                    }
+
+                    const grpSessions = monthSessions.filter(s => s.teacherId === teacher.id && s.groupId === grp.id);
+                    rows.push({
+                        teacherId: teacher.id,
+                        teacherName: teacher.name,
+                        subject: teacher.subject,
+                        groupId: grp.id,
+                        groupName: grp.name,
+                        groupType: grp.type,
+                        targetSessions: targetQuota,
+                        sessionsList: grpSessions
+                    });
+                });
+            });
+
+            rows.sort((a, b) => a.teacherName.localeCompare(b.teacherName, 'ar'));
+            const totalFiltered = rows.reduce((acc, r) => acc + r.sessionsList.length, 0);
+            document.getElementById('filtered-sessions-total').textContent = totalFiltered;
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400 font-bold">لا توجد مجموعات أو حصص تطابق خيارات الفلترة الحالية.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(row => {
+                const completed = row.sessionsList.length;
+                const target = Number(row.targetSessions);
+                const isComplete = completed >= target;
+
+                const statusBadge = isComplete
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-circle-check"></i> مكتمل (${completed}/${target})</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200"><i class="fa-regular fa-clock"></i> متبقي ${target - completed} حصة</span>`;
+
+                const typeBadge = row.groupType === 'private'
+                    ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">برايفيت</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">عادية</span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4 font-bold text-slate-800">${row.teacherName}</td>
+                        <td class="py-3.5 px-4 text-slate-600 font-semibold">${row.subject}</td>
+                        <td class="py-3.5 px-4 font-bold text-indigo-900">${row.groupName}</td>
+                        <td class="py-3.5 px-4">${typeBadge}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <span class="inline-block min-w-[2rem] py-1 px-2 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold text-sm">${completed}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center font-bold text-slate-600">${target} حصص</td>
+                        <td class="py-3.5 px-4">${statusBadge}</td>
+                        <td class="py-3.5 px-4 text-center no-print">
+                            <button onclick="openSessionsDetailModal('${row.teacherId}', '${row.groupId}', '${selectedMonth}')" class="text-indigo-600 hover:bg-indigo-50 px-3 py-1.5 rounded-lg transition font-bold text-xs inline-flex items-center gap-1">
+                                <i class="fa-solid fa-eye"></i> تفاصيل وحذف
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openSessionsDetailModal(teacherId, groupId, month) {
+            const teacher = (db.teachers || []).find(t => t.id === teacherId);
+            const grp = (db.groups || []).find(g => g.id === groupId);
+            const list = (window.teacherSessionsLog || [])
+                .filter(s => s.teacherId === teacherId && s.groupId === groupId && s.date.startsWith(month))
+                .sort((a, b) => a.sessionNumber - b.sessionNumber);
+
+            document.getElementById('detail-sessions-title').textContent = `${teacher ? teacher.name : ''} - ${grp ? grp.name : ''}`;
+            document.getElementById('detail-sessions-subtitle').textContent = `سجل حصص شهر ${month} (${list.length} حصص مسجلة)`;
+
+            const container = document.getElementById('detail-sessions-list');
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">لا توجد حصص مسجلة لهذه المجموعة في هذا الشهر.</p>`;
+            } else {
+                container.innerHTML = list.map(s => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="font-extrabold text-sm text-indigo-700">الحصة رقم #${s.sessionNumber}</span>
+                            <span class="text-xs text-slate-500 mr-2 font-mono">(${s.date})</span>
+                            ${s.notes ? `<p class="text-xs text-slate-600 mt-1">${s.notes}</p>` : ''}
+                        </div>
+                        <button onclick="handleAdminDeleteSession('${s.id}')" class="text-rose-500 hover:text-rose-700 hover:bg-rose-50 p-2 rounded-lg transition" title="حذف الحصة">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const modal = document.getElementById('modal-group-sessions-detail');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSessionsDetailModal() {
+            const modal = document.getElementById('modal-group-sessions-detail');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleAdminDeleteSession(sessionId) {
+            const ok = await window.deleteTeacherSessionFromCloud(sessionId);
+            if (ok) {
+                closeSessionsDetailModal();
+                showToast('تم حذف سجل الحصة بنجاح بواسطة الإدارة.', 'warning');
+            }
+        }
+
+        function exportSessionsExcel() {
+            const selectedMonth = document.getElementById('sessions-report-month').value || selectedBillingMonth;
+            const monthSessions = (window.teacherSessionsLog || []).filter(s => s.date.startsWith(selectedMonth));
+
+            let csvContent = "\uFEFF";
+            csvContent += "اسم المعلم,المادة,اسم المجموعة,نوع المجموعة,عدد الحصص المنجزة,المستهدف الشهري,الحالة,الشهر\n";
+
+            (db.teachers || []).forEach(teacher => {
+                const teacherGroups = (db.groups || []).filter(g => g.teacherId === teacher.id);
+                const target = teacher.monthlySessions || 8;
+                teacherGroups.forEach(grp => {
+                    const count = monthSessions.filter(s => s.teacherId === teacher.id && s.groupId === grp.id).length;
+                    const gType = grp.type === 'private' ? 'برايفيت' : 'مجموعة عادية';
+                    const status = count >= target ? 'مكتمل' : `متبقي ${target - count}`;
+                    csvContent += `"${teacher.name}","${teacher.subject}","${grp.name}","${gType}",${count},${target},"${status}","${selectedMonth}"\n`;
+                });
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `كشف_حصص_المعلمين_${selectedMonth}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('تم تحميل كشف حصص المعلمين (Excel) بنجاح!');
+        }
+
+        // ==========================================
+        // 5. إدارة المدير العام والمحاسبين
+        // ==========================================
+        function populateOwnerSettingsForm() {
+            const ownerName = document.getElementById('setting-owner-name');
+            const ownerPass = document.getElementById('setting-owner-pass');
+            const adminName = document.getElementById('setting-admin-name');
+            const adminPass = document.getElementById('setting-admin-pass');
+            const accPass = document.getElementById('setting-accountant-pass');
+
+            if (ownerName && db.owner) ownerName.value = db.owner.name || '';
+            if (ownerPass && db.passwords) ownerPass.value = db.passwords.owner || '';
+            if (adminName && db.supervisor) adminName.value = db.supervisor.name || '';
+            if (adminPass && db.passwords) adminPass.value = db.passwords.admin || '';
+            if (accPass && db.passwords) accPass.value = db.passwords.accountant || '';
+
+            const lockBadge = document.getElementById('system-lock-badge');
+            const lockBtn = document.getElementById('toggle-global-lock-btn');
+            if (lockBadge && lockBtn) {
+                if (db.systemLocked) {
+                    lockBadge.className = 'bg-rose-500/20 text-rose-300 border border-rose-400/30 text-[11px] px-2.5 py-0.5 rounded-full';
+                    lockBadge.textContent = 'النظام مجمد بالكامل';
+                    lockBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-sm shrink-0';
+                    lockBtn.innerHTML = '<i class="fa-solid fa-lock-open"></i> فك التجميد وفتح النظام';
+                } else {
+                    lockBadge.className = 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] px-2.5 py-0.5 rounded-full';
+                    lockBadge.textContent = 'النظام مفتوح للعمل';
+                    lockBtn.className = 'bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2 text-sm shrink-0';
+                    lockBtn.innerHTML = '<i class="fa-solid fa-ban"></i> تجميد جميع الحسابات فوراً';
+                }
+            }
+
+            const adminStatusBtn = document.getElementById('toggle-admin-status-btn');
+            if (adminStatusBtn && db.supervisor) {
+                if (db.supervisor.active !== false) {
+                    adminStatusBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 bg-emerald-100 text-emerald-800';
+                    adminStatusBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> نشط';
+                } else {
+                    adminStatusBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 bg-rose-100 text-rose-800';
+                    adminStatusBtn.innerHTML = '<i class="fa-solid fa-ban"></i> معطل';
+                }
+            }
+        }
+
+        function toggleGlobalSystemLock() {
+            db.systemLocked = !db.systemLocked;
+            saveDB();
+            populateOwnerSettingsForm();
+            showToast(db.systemLocked ? 'تم تجميد جميع حسابات المحاسبين فوراً!' : 'تم إعادة فتح النظام للعمل بنجاح.', db.systemLocked ? 'warning' : 'success');
+        }
+
+        function toggleAdminAccountStatus() {
+            db.supervisor.active = !(db.supervisor.active !== false);
+            saveDB();
+            populateOwnerSettingsForm();
+            showToast(db.supervisor.active ? 'تم تفعيل حساب المحاسب العام.' : 'تم تعطيل حساب المحاسب العام.', 'warning');
+        }
+
+        function handleSaveOwnerSettings(e) {
+            e.preventDefault();
+            db.owner.name = document.getElementById('setting-owner-name').value.trim();
+            db.passwords.owner = document.getElementById('setting-owner-pass').value.trim();
+            if (window.currentSession && window.currentSession.role === 'owner') {
+                window.currentSession.name = db.owner.name;
+                sessionStorage.setItem('academy_unified_session', JSON.stringify(window.currentSession));
+            }
+            saveDB();
+            showToast('تم تحديث بيانات المدير العام بنجاح!');
+        }
+
+        function handleSaveSupervisorSettings(e) {
+            e.preventDefault();
+            db.supervisor.name = document.getElementById('setting-admin-name').value.trim();
+            db.passwords.admin = document.getElementById('setting-admin-pass').value.trim();
+            db.passwords.accountant = document.getElementById('setting-accountant-pass').value.trim();
+            saveDB();
+            showToast('تم حفظ بيانات المحاسب العام وكلمات المرور بنجاح!');
+        }
+
+        function handleAddAuthorizedAccountant(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-acc-name').value.trim();
+            const phone = document.getElementById('new-acc-phone').value.trim() || '-';
+            if (!name) return;
+            db.authorizedAccountants.push({
+                id: 'ACC' + Date.now().toString().slice(-4),
+                name,
+                phone,
+                active: true,
+                addedAt: todayStr
+            });
+            saveDB();
+            e.target.reset();
+            showToast(`تمت إضافة المحاسب "${name}" إلى القائمة المعتمدة!`);
+        }
+
+        function renderAuthorizedAccountantsTable() {
+            const tbody = document.getElementById('authorized-accountants-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            (db.authorizedAccountants || []).forEach(acc => {
+                const isActive = acc.active !== false;
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-bold text-slate-800">${acc.name}</td>
+                        <td class="p-3 font-mono text-xs text-slate-500">${acc.phone || '-'}</td>
+                        <td class="p-3 text-center">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${isActive ? 'نشط' : 'موقوف'}
+                            </span>
+                        </td>
+                        <td class="p-3 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button onclick="toggleAccountantStatus('${acc.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${isActive ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                                    ${isActive ? 'إيقاف' : 'تفعيل'}
+                                </button>
+                                <button onclick="openEditAccountantModal('${acc.id}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteAuthorizedAccountant('${acc.id}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg" title="حذف"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function toggleAccountantStatus(id) {
+            const idx = db.authorizedAccountants.findIndex(a => a.id === id);
+            if (idx === -1) return;
+            db.authorizedAccountants[idx].active = !(db.authorizedAccountants[idx].active !== false);
+            saveDB();
+            showToast('تم تحديث حالة المحاسب.');
+        }
+
+        function openEditAccountantModal(id) {
+            const acc = db.authorizedAccountants.find(a => a.id === id);
+            if (!acc) return;
+            document.getElementById('edit-acc-id').value = acc.id;
+            document.getElementById('edit-acc-name').value = acc.name;
+            document.getElementById('edit-acc-phone').value = acc.phone === '-' ? '' : acc.phone;
+            document.getElementById('edit-accountant-modal').classList.remove('hidden');
+        }
+
+        function closeEditAccountantModal() {
+            document.getElementById('edit-accountant-modal').classList.add('hidden');
+        }
+
+        function handleUpdateAuthorizedAccountant(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-acc-id').value;
+            const name = document.getElementById('edit-acc-name').value.trim();
+            const phone = document.getElementById('edit-acc-phone').value.trim() || '-';
+            const idx = db.authorizedAccountants.findIndex(a => a.id === id);
+            if (idx === -1) return;
+            db.authorizedAccountants[idx] = { ...db.authorizedAccountants[idx], name, phone };
+            saveDB();
+            closeEditAccountantModal();
+            showToast('تم تحديث بيانات المحاسب بنجاح!');
+        }
+
+        function deleteAuthorizedAccountant(id) {
+            db.authorizedAccountants = db.authorizedAccountants.filter(a => a.id !== id);
+            saveDB();
+            showToast('تم حذف المحاسب من القائمة.', 'warning');
+        }
+
+        // ==========================================
+        // 6. الحسابات المالية وإدارة المعلمين والطلاب
+        // ==========================================
+        function onBillingMonthChange() {
+            const picker = document.getElementById('billing-month-picker');
+            if (picker && picker.value) {
+                selectedBillingMonth = picker.value;
+                updateStats();
+                renderStudentProfileLookup();
+                renderQueryResults();
+            }
+        }
+
+        function calculateStudentBilling(student, teacher, targetMonthOverride = null) {
+            const fullMonthlyFee = Number(student.fee) || 0;
+            const academyPercent = student.academyPercent !== undefined ? Number(student.academyPercent) : 10;
+            const totalSessions = teacher && teacher.monthlySessions ? Number(teacher.monthlySessions) : 8;
+            const activeMonth = targetMonthOverride || selectedBillingMonth;
+
+            let remainingSessions = totalSessions;
+            let isFirstMonthPartial = false;
+
+            if (student.startDate) {
+                const startMonthStr = student.startDate.slice(0, 7);
+                if (startMonthStr === activeMonth) {
+                    const parts = student.startDate.split('-');
+                    if (parts.length === 3) {
+                        const year = parseInt(parts[0], 10);
+                        const month = parseInt(parts[1], 10);
+                        const day = parseInt(parts[2], 10);
+                        const daysInMonth = new Date(year, month, 0).getDate();
+                        const remainingDaysRatio = Math.max(0, (daysInMonth - day + 1) / daysInMonth);
+                        remainingSessions = Math.max(1, Math.min(totalSessions, Math.round(remainingDaysRatio * totalSessions)));
+                        isFirstMonthPartial = remainingSessions < totalSessions;
+                    }
+                } else if (startMonthStr > activeMonth) {
+                    remainingSessions = 0;
+                }
+            }
+
+            const currentMonthDue = (fullMonthlyFee / totalSessions) * remainingSessions;
+            const currentAcademyCut = (currentMonthDue * academyPercent) / 100;
+            const currentTeacherNet = currentMonthDue - currentAcademyCut;
+
+            const nextAcademyCut = (fullMonthlyFee * academyPercent) / 100;
+            const nextTeacherNet = fullMonthlyFee - nextAcademyCut;
+
+            return {
+                totalSessions,
+                remainingSessions,
+                isFirstMonthPartial,
+                fullMonthlyFee,
+                academyPercent,
+                currentMonthDue,
+                currentAcademyCut,
+                currentTeacherNet,
+                nextAcademyCut,
+                nextTeacherNet
+            };
+        }
+
+        function setBillingMode(mode) {
+            billingMode = mode;
+            const btnCurrent = document.getElementById('btn-mode-current');
+            const btnNext = document.getElementById('btn-mode-next');
+            if (mode === 'current') {
+                btnCurrent.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow';
+                btnNext.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+            } else {
+                btnNext.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-indigo-600 text-white shadow';
+                btnCurrent.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+            }
+            updateStats();
+            renderQueryResults();
+        }
+
+        function handleAddTeacher(e) {
+            e.preventDefault();
+            const name = document.getElementById('teacher-name').value.trim();
+            const subject = document.getElementById('teacher-subject').value.trim();
+            const monthlySessions = parseInt(document.getElementById('teacher-sessions').value, 10) || 8;
+            const phone = document.getElementById('teacher-phone').value.trim();
+            const bankAccount = document.getElementById('teacher-account').value.trim() || phone;
+
+            const creator = window.currentSession ? window.currentSession.name : 'النظام';
+            db.teachers.push({
+                id: 'T' + Date.now().toString().slice(-5),
+                name,
+                subject,
+                monthlySessions,
+                phone,
+                bankAccount,
+                createdBy: creator
+            });
+
+            saveDB();
+            e.target.reset();
+            document.getElementById('teacher-sessions').value = 8;
+            showToast(`تم تسجيل المعلم "${name}" بنجاح وسيظهر فوراً في بوابة المعلمين!`);
+        }
+
+        function openEditTeacherModal(teacherId) {
+            const teacher = db.teachers.find(t => t.id === teacherId);
+            if (!teacher) return;
+            document.getElementById('edit-teacher-id').value = teacher.id;
+            document.getElementById('edit-teacher-name').value = teacher.name;
+            document.getElementById('edit-teacher-subject').value = teacher.subject;
+            document.getElementById('edit-teacher-sessions').value = teacher.monthlySessions || 8;
+            document.getElementById('edit-teacher-phone').value = teacher.phone || '';
+            document.getElementById('edit-teacher-account').value = teacher.bankAccount || teacher.phone || '';
+            document.getElementById('edit-teacher-modal').classList.remove('hidden');
+        }
+
+        function closeEditTeacherModal() {
+            document.getElementById('edit-teacher-modal').classList.add('hidden');
+        }
+
+        function handleUpdateTeacher(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-teacher-id').value;
+            const name = document.getElementById('edit-teacher-name').value.trim();
+            const subject = document.getElementById('edit-teacher-subject').value.trim();
+            const monthlySessions = parseInt(document.getElementById('edit-teacher-sessions').value, 10) || 8;
+            const phone = document.getElementById('edit-teacher-phone').value.trim();
+            const bankAccount = document.getElementById('edit-teacher-account').value.trim() || phone;
+
+            const idx = db.teachers.findIndex(t => t.id === id);
+            if (idx === -1) return;
+
+            db.teachers[idx] = { ...db.teachers[idx], name, subject, monthlySessions, phone, bankAccount };
+            saveDB();
+            closeEditTeacherModal();
+            showToast(`تم تعديل بيانات المعلم "${name}" ومزامنتها فوراً!`);
+        }
+
+        function deleteTeacher(teacherId) {
+            const teacher = db.teachers.find(t => t.id === teacherId);
+            const teacherGroupIds = db.groups.filter(g => g.teacherId === teacherId).map(g => g.id);
+            db.students = db.students.filter(s => !teacherGroupIds.includes(s.groupId));
+            db.groups = db.groups.filter(g => g.teacherId !== teacherId);
+            db.teachers = db.teachers.filter(t => t.id !== teacherId);
+            saveDB();
+            showToast(`تم حذف المعلم "${teacher ? teacher.name : ''}" ومجموعاته.`, 'warning');
+        }
+
+        function handleAddGroup(e) {
+            e.preventDefault();
+            const teacherId = document.getElementById('group-teacher-select').value;
+            const name = document.getElementById('group-name').value.trim();
+            const type = document.querySelector('input[name="group-type"]:checked').value;
+            const maxCapacity = type === 'private' ? 1 : 10;
+
+            if (!teacherId || !name) return;
+
+            const creator = window.currentSession ? window.currentSession.name : 'النظام';
+            db.groups.push({
+                id: 'G' + Date.now().toString().slice(-5),
+                teacherId,
+                name,
+                type,
+                maxCapacity,
+                createdBy: creator
+            });
+
+            saveDB();
+            e.target.reset();
+            showToast(`تم إنشاء المجموعة "${name}" وظهورها للمعلم فوراً!`);
+        }
+
+        function deleteGroup(groupId) {
+            db.students = db.students.filter(s => s.groupId !== groupId);
+            db.groups = db.groups.filter(g => g.id !== groupId);
+            saveDB();
+            showToast('تم حذف المجموعة بنجاح.', 'warning');
+        }
+
+        function renderTeachersTable() {
+            const tbody = document.getElementById('teachers-table-body');
+            if (!tbody) return;
+            const query = (document.getElementById('search-teacher-table-input')?.value || '').trim().toLowerCase();
+            tbody.innerHTML = '';
+
+            const filteredTeachers = db.teachers.filter(t =>
+                t.name.toLowerCase().includes(query) ||
+                t.subject.toLowerCase().includes(query) ||
+                (t.phone && t.phone.includes(query))
+            );
+
+            if (filteredTeachers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">لا يوجد معلمون مطابقون للبحث.</td></tr>`;
+                return;
+            }
+
+            filteredTeachers.forEach(t => {
+                const tGroups = db.groups.filter(g => g.teacherId === t.id);
+                let groupsBadges = '';
+                if (tGroups.length === 0) {
+                    groupsBadges = `<span class="text-xs text-slate-400">لا توجد مجموعات</span>`;
+                } else {
+                    tGroups.forEach(g => {
+                        const count = db.students.filter(s => s.groupId === g.id).length;
+                        const colorClass = g.type === 'private' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-sky-50 text-sky-800 border-sky-200';
+                        groupsBadges += `
+                            <div class="inline-flex items-center gap-1.5 border ${colorClass} px-2 py-0.5 rounded-lg text-[11px] font-bold ml-1 mb-1">
+                                <span>${g.name} (${count}/${g.maxCapacity})</span>
+                                <button type="button" onclick="deleteGroup('${g.id}')" class="text-rose-500 hover:text-rose-700" title="حذف المجموعة">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        `;
+                    });
+                }
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3">
+                            <div class="font-bold text-slate-800">${t.name}</div>
+                            <div class="text-[11px] text-indigo-600 font-mono font-bold">كود الدخول: ${t.phone || '-'}</div>
+                        </td>
+                        <td class="p-3"><span class="bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg text-xs font-bold">${t.subject}</span></td>
+                        <td class="p-3">
+                            <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-1 rounded-lg text-[11px] font-mono font-bold block max-w-[160px] truncate" title="${t.bankAccount || 'غير مسجل'}">
+                                ${t.bankAccount || 'غير مسجل'}
+                            </span>
+                        </td>
+                        <td class="p-3 text-center font-extrabold text-slate-700">${t.monthlySessions || 8}</td>
+                        <td class="p-3">${groupsBadges}</td>
+                        <td class="p-3 text-center">
+                            <div class="flex items-center justify-center gap-1">
+                                <button onclick="openEditTeacherModal('${t.id}')" class="text-indigo-600 hover:bg-indigo-50 p-2 rounded-lg transition" title="تعديل"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button onclick="deleteTeacher('${t.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg transition" title="حذف"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function updateAvailableGroupsForStudent() {
+            const teacherId = document.getElementById('student-teacher-select').value;
+            const groupSelect = document.getElementById('student-group-select');
+            const hint = document.getElementById('group-capacity-hint');
+
+            groupSelect.innerHTML = '<option value="">-- اختر المجموعة --</option>';
+            if (!teacherId) {
+                groupSelect.disabled = true;
+                groupSelect.classList.add('bg-slate-100');
+                hint.textContent = '';
+                return;
+            }
+
+            const teacherGroups = db.groups.filter(g => g.teacherId === teacherId);
+            if (teacherGroups.length === 0) {
+                groupSelect.disabled = true;
+                groupSelect.innerHTML = '<option value="">لا توجد مجموعات لهذا المعلم</option>';
+                hint.textContent = 'يرجى إنشاء مجموعة للمعلم أولاً من تبويب المعلمين.';
+                return;
+            }
+
+            groupSelect.disabled = false;
+            groupSelect.classList.remove('bg-slate-100');
+            teacherGroups.forEach(g => {
+                const count = db.students.filter(s => s.groupId === g.id).length;
+                const isFull = count >= g.maxCapacity;
+                const typeLabel = g.type === 'private' ? 'برايفت' : 'عادية';
+                groupSelect.innerHTML += `<option value="${g.id}" ${isFull ? 'disabled' : ''}>${g.name} [${typeLabel}] - (${count}/${g.maxCapacity}) ${isFull ? '- مكتملة' : ''}</option>`;
+            });
+            hint.textContent = 'المجموعات المكتملة معطلة تلقائياً.';
+        }
+
+        function calculateLiveFeePreview() {
+            const fee = parseFloat(document.getElementById('student-fee').value) || 0;
+            const percent = parseFloat(document.getElementById('student-academy-percent').value) || 0;
+            const startDate = document.getElementById('student-start-date').value;
+            const teacherId = document.getElementById('student-teacher-select').value;
+            const teacher = db.teachers.find(t => t.id === teacherId);
+
+            const previewMonth = startDate ? startDate.slice(0, 7) : selectedBillingMonth;
+            const billing = calculateStudentBilling({ fee, academyPercent: percent, startDate }, teacher, previewMonth);
+            document.getElementById('preview-remaining-sessions').textContent = `${billing.remainingSessions} من ${billing.totalSessions} حصص`;
+            document.getElementById('preview-current-due').textContent = `${billing.currentMonthDue.toFixed(0)} ج.م`;
+            document.getElementById('preview-next-due').textContent = `${billing.fullMonthlyFee.toFixed(0)} ج.م`;
+            document.getElementById('preview-academy-share').textContent = `${billing.currentAcademyCut.toFixed(0)} ج.م`;
+            document.getElementById('preview-teacher-share').textContent = `${billing.currentTeacherNet.toFixed(0)} ج.م`;
+        }
+
+        function handleAddStudent(e) {
+            e.preventDefault();
+            const name = document.getElementById('student-name').value.trim();
+            const phone = document.getElementById('student-phone').value.trim() || 'غير مسجل';
+            const startDate = document.getElementById('student-start-date').value;
+            const groupId = document.getElementById('student-group-select').value;
+            const fee = parseFloat(document.getElementById('student-fee').value) || 0;
+            const academyPercent = parseFloat(document.getElementById('student-academy-percent').value) || 0;
+
+            const group = db.groups.find(g => g.id === groupId);
+            if (!group) {
+                showToast('يرجى اختيار مجموعة صالحة.', 'error');
+                return;
+            }
+
+            const currentCount = db.students.filter(s => s.groupId === groupId).length;
+            if (currentCount >= group.maxCapacity) {
+                showToast('عذراً! هذه المجموعة مكتملة العدد ولا تقبل طلاباً جدداً.', 'error');
+                return;
+            }
+
+            const creatorName = window.currentSession ? window.currentSession.name : 'محاسب الفرع';
+            const nowTime = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+
+            db.students.push({
+                id: 'S' + Date.now().toString().slice(-5),
+                name,
+                phone,
+                groupId,
+                startDate,
+                fee,
+                academyPercent,
+                createdBy: creatorName,
+                createdAt: nowTime
+            });
+
+            saveDB();
+            e.target.reset();
+            const dateInput = document.getElementById('student-start-date');
+            if (dateInput) dateInput.valueAsDate = new Date();
+            document.getElementById('student-academy-percent').value = 10;
+            updateAvailableGroupsForStudent();
+            calculateLiveFeePreview();
+            showToast(`تم تسجيل الطالب "${name}" واعتماد حسابه المالي!`);
+        }
+
+        function openEditStudentModal(studentId) {
+            const st = db.students.find(s => s.id === studentId);
+            if (!st) return;
+
+            document.getElementById('edit-student-id').value = st.id;
+            document.getElementById('edit-student-name').value = st.name;
+            document.getElementById('edit-student-phone').value = st.phone === 'غير مسجل' ? '' : st.phone;
+            document.getElementById('edit-student-start-date').value = st.startDate || '';
+            document.getElementById('edit-student-fee').value = st.fee;
+            document.getElementById('edit-student-percent').value = st.academyPercent !== undefined ? st.academyPercent : 10;
+
+            const teacherSelect = document.getElementById('edit-student-teacher');
+            teacherSelect.innerHTML = '';
+            db.teachers.forEach(t => {
+                teacherSelect.innerHTML += `<option value="${t.id}">${t.name} (${t.subject})</option>`;
+            });
+
+            const currentGroup = db.groups.find(g => g.id === st.groupId);
+            if (currentGroup) teacherSelect.value = currentGroup.teacherId;
+
+            updateEditGroupsDropdown(st.groupId);
+            calculateEditFeePreview();
+            document.getElementById('edit-student-modal').classList.remove('hidden');
+        }
+
+        function closeEditStudentModal() {
+            document.getElementById('edit-student-modal').classList.add('hidden');
+        }
+
+        function updateEditGroupsDropdown(preselectGroupId = null) {
+            const teacherId = document.getElementById('edit-student-teacher').value;
+            const groupSelect = document.getElementById('edit-student-group');
+            const editingStudentId = document.getElementById('edit-student-id').value;
+
+            groupSelect.innerHTML = '';
+            const teacherGroups = db.groups.filter(g => g.teacherId === teacherId);
+            teacherGroups.forEach(g => {
+                const count = db.students.filter(s => s.groupId === g.id && s.id !== editingStudentId).length;
+                const isFull = count >= g.maxCapacity;
+                groupSelect.innerHTML += `<option value="${g.id}" ${isFull ? 'disabled' : ''}>${g.name} (${count}/${g.maxCapacity})</option>`;
+            });
+
+            if (preselectGroupId && teacherGroups.some(g => g.id === preselectGroupId)) {
+                groupSelect.value = preselectGroupId;
+            }
+        }
+
+        function calculateEditFeePreview() {
+            const fee = parseFloat(document.getElementById('edit-student-fee').value) || 0;
+            const percent = parseFloat(document.getElementById('edit-student-percent').value) || 0;
+            const startDate = document.getElementById('edit-student-start-date').value;
+            const teacherId = document.getElementById('edit-student-teacher').value;
+            const teacher = db.teachers.find(t => t.id === teacherId);
+
+            const billing = calculateStudentBilling({ fee, academyPercent: percent, startDate }, teacher, selectedBillingMonth);
+            document.getElementById('edit-preview-sessions').textContent = `${billing.remainingSessions}/${billing.totalSessions}`;
+            document.getElementById('edit-preview-due').textContent = `${billing.currentMonthDue.toFixed(0)} ج.م`;
+            document.getElementById('edit-preview-teacher').textContent = `${billing.currentTeacherNet.toFixed(0)} ج.م`;
+        }
+
+        function handleUpdateStudent(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-student-id').value;
+            const name = document.getElementById('edit-student-name').value.trim();
+            const phone = document.getElementById('edit-student-phone').value.trim() || 'غير مسجل';
+            const startDate = document.getElementById('edit-student-start-date').value;
+            const groupId = document.getElementById('edit-student-group').value;
+            const fee = parseFloat(document.getElementById('edit-student-fee').value) || 0;
+            const academyPercent = parseFloat(document.getElementById('edit-student-percent').value) || 0;
+
+            const idx = db.students.findIndex(s => s.id === id);
+            if (idx === -1) return;
+
+            const modifierName = window.currentSession ? window.currentSession.name : 'المراجع العام';
+            const nowTime = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+
+            db.students[idx] = {
+                ...db.students[idx],
+                name,
+                phone,
+                startDate,
+                groupId,
+                fee,
+                academyPercent,
+                lastModifiedBy: modifierName,
+                lastModifiedAt: nowTime
+            };
+
+            saveDB();
+            closeEditStudentModal();
+            showToast(`تم حفظ تعديلات الطالب "${name}" ومزامنتها فوراً!`);
+        }
+
+        function deleteStudent(studentId) {
+            const st = db.students.find(s => s.id === studentId);
+            db.students = db.students.filter(s => s.id !== studentId);
+            saveDB();
+            showToast(`تم حذف الطالب "${st ? st.name : ''}" من السجلات.`, 'warning');
+        }
+
+        function updateStats() {
+            document.getElementById('stat-teachers').textContent = (db.teachers || []).length;
+            document.getElementById('stat-groups').textContent = (db.groups || []).length;
+            document.getElementById('stat-students').textContent = (db.students || []).length;
+            document.getElementById('stat-private').textContent = (db.groups || []).filter(g => g.type === 'private').length;
+
+            let totalAcademyRevenue = 0;
+            const isCurrentMode = billingMode === 'current';
+            (db.students || []).forEach(st => {
+                const grp = db.groups.find(g => g.id === st.groupId);
+                const tch = grp ? db.teachers.find(t => t.id === grp.teacherId) : null;
+                const billing = calculateStudentBilling(st, tch);
+                totalAcademyRevenue += isCurrentMode ? billing.currentAcademyCut : billing.nextAcademyCut;
+            });
+            document.getElementById('stat-academy-revenue').textContent = `${totalAcademyRevenue.toFixed(0)} ج.م`;
+        }
+
+        function populateDropdowns() {
+            const groupTeacherSelect = document.getElementById('group-teacher-select');
+            const studentTeacherSelect = document.getElementById('student-teacher-select');
+            const queryTeacherSelect = document.getElementById('query-teacher-select');
+            const filterAccSelect = document.getElementById('filter-accountant-select');
+            const sessionsSubjectSelect = document.getElementById('sessions-filter-subject');
+
+            if (groupTeacherSelect) {
+                const val = groupTeacherSelect.value;
+                groupTeacherSelect.innerHTML = '<option value="">-- اختر المعلم --</option>';
+                db.teachers.forEach(t => {
+                    groupTeacherSelect.innerHTML += `<option value="${t.id}">${t.name} (${t.subject})</option>`;
+                });
+                if (val) groupTeacherSelect.value = val;
+            }
+
+            if (studentTeacherSelect) {
+                const val = studentTeacherSelect.value;
+                studentTeacherSelect.innerHTML = '<option value="">-- اختر المعلم أولاً --</option>';
+                db.teachers.forEach(t => {
+                    studentTeacherSelect.innerHTML += `<option value="${t.id}">${t.name} - ${t.subject} (${t.monthlySessions || 8} حصص)</option>`;
+                });
+                if (val) studentTeacherSelect.value = val;
+            }
+
+            if (queryTeacherSelect) {
+                const val = queryTeacherSelect.value;
+                queryTeacherSelect.innerHTML = '<option value="all">-- جميع المعلمين والمواد --</option>';
+                db.teachers.forEach(t => {
+                    queryTeacherSelect.innerHTML += `<option value="${t.id}">${t.name} (${t.subject})</option>`;
+                });
+                if (val) queryTeacherSelect.value = val;
+            }
+
+            if (sessionsSubjectSelect) {
+                const val = sessionsSubjectSelect.value;
+                const subjects = [...new Set(db.teachers.map(t => t.subject))];
+                sessionsSubjectSelect.innerHTML = '<option value="all">جميع المواد الدراسية</option>';
+                subjects.forEach(sub => {
+                    sessionsSubjectSelect.innerHTML += `<option value="${sub}">${sub}</option>`;
+                });
+                if (val && subjects.includes(val)) sessionsSubjectSelect.value = val;
+            }
+
+            if (filterAccSelect) {
+                const val = filterAccSelect.value;
+                const accNames = new Set();
+                (db.authorizedAccountants || []).forEach(a => accNames.add(a.name));
+                db.students.forEach(s => { if (s.createdBy) accNames.add(s.createdBy); });
+
+                filterAccSelect.innerHTML = '<option value="all">جميع المحاسبين والفروع</option>';
+                accNames.forEach(name => {
+                    filterAccSelect.innerHTML += `<option value="${name}">${name}</option>`;
+                });
+                if (val) filterAccSelect.value = val;
+            }
+        }
+
+        window.refreshAllUI = function() {
+            db = window.db;
+            populateLoginDropdowns();
+            renderAuthorizedAccountantsTable();
+            updateStats();
+            populateDropdowns();
+            renderSessionsReportTable();
+            renderTeachersTable();
+            renderStudentsTable();
+            renderStudentProfileLookup();
+            renderQueryResults();
+        };
+
+        function renderStudentsTable() {
+            const tbody = document.getElementById('students-table-body');
+            if (!tbody) return;
+            const searchQuery = (document.getElementById('search-student-input')?.value || '').toLowerCase();
+            const accFilterEl = document.getElementById('filter-accountant-select');
+            const selectedAcc = accFilterEl ? accFilterEl.value : 'all';
+            tbody.innerHTML = '';
+
+            const filteredStudents = db.students.filter(s => {
+                const matchName = s.name.toLowerCase().includes(searchQuery);
+                const matchAcc = selectedAcc === 'all' || s.createdBy === selectedAcc;
+                return matchName && matchAcc;
+            });
+
+            if (filteredStudents.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400">لا يوجد طلاب مطابقين للبحث.</td></tr>`;
+                return;
+            }
+
+            filteredStudents.forEach(s => {
+                const group = db.groups.find(g => g.id === s.groupId);
+                const teacher = group ? db.teachers.find(t => t.id === group.teacherId) : null;
+                const billing = calculateStudentBilling(s, teacher);
+
+                const badge = group && group.type === 'private'
+                    ? `<span class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded text-[10px] font-bold">برايفت</span>`
+                    : `<span class="bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded text-[10px] font-bold">عادية</span>`;
+
+                const modifiedBadge = s.lastModifiedBy
+                    ? `<span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded text-[10px] font-bold block mt-1"><i class="fa-solid fa-pen-clip ml-1"></i>آخر تعديل: ${s.lastModifiedBy}</span>`
+                    : '';
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3 font-bold text-slate-800">${s.name}</td>
+                        <td class="p-3 text-slate-600 text-xs font-mono">${s.startDate || '-'}</td>
+                        <td class="p-3">
+                            <div class="font-bold text-xs text-slate-700">${teacher ? teacher.name : 'غير محدد'}</div>
+                            <div class="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">${group ? group.name : '-'} ${badge}</div>
+                        </td>
+                        <td class="p-3">
+                            <div class="font-extrabold text-amber-700">${billing.currentMonthDue.toFixed(0)} ج.م</div>
+                            <div class="text-[10px] text-slate-500">(${billing.remainingSessions}/${billing.totalSessions} حصص)</div>
+                        </td>
+                        <td class="p-3 font-bold text-slate-700">${billing.fullMonthlyFee.toFixed(0)} ج.م</td>
+                        <td class="p-3 text-rose-600 text-xs font-bold">${billing.currentAcademyCut.toFixed(0)} ج.م <span class="text-slate-400 font-normal">(${billing.academyPercent}%)</span></td>
+                        <td class="p-3 text-emerald-600 font-extrabold">${billing.currentTeacherNet.toFixed(0)} ج.م</td>
+                        <td class="p-3 text-xs">
+                            <div class="bg-slate-100 text-slate-700 px-2 py-1 rounded border border-slate-200">
+                                <span class="font-bold block"><i class="fa-solid fa-user-plus text-indigo-500 ml-1"></i>سجّله: ${s.createdBy || 'غير مسجل'}</span>
+                            </div>
+                            ${modifiedBadge}
+                        </td>
+                        <td class="p-3 text-center">
+                            <div class="flex items-center justify-center gap-1">
+                                <button onclick="openEditStudentModal('${s.id}')" class="text-indigo-600 hover:bg-indigo-50 p-2 rounded-lg transition" title="تعديل"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button onclick="deleteStudent('${s.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg transition" title="حذف"><i class="fa-solid fa-user-minus"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function clearStudentProfileLookup() {
+            const input = document.getElementById('global-student-search');
+            if (input) input.value = '';
+            renderStudentProfileLookup();
+        }
+
+        function renderStudentProfileLookup() {
+            const input = document.getElementById('global-student-search');
+            const container = document.getElementById('student-profile-lookup-container');
+            const clearBtn = document.getElementById('clear-student-lookup-btn');
+            if (!input || !container) return;
+
+            const query = input.value.trim().toLowerCase();
+            if (!query) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                if (clearBtn) clearBtn.classList.add('hidden');
+                return;
+            }
+
+            if (clearBtn) clearBtn.classList.remove('hidden');
+            container.classList.remove('hidden');
+
+            const matchedRecords = db.students.filter(s =>
+                s.name.toLowerCase().includes(query) || (s.phone && s.phone.includes(query))
+            );
+
+            if (matchedRecords.length === 0) {
+                container.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-6 text-center text-slate-500 text-sm font-bold shadow-sm">لا يوجد طالب مسجل بهذا الاسم أو رقم الهاتف.</div>`;
+                return;
+            }
+
+            const groupedByStudent = {};
+            matchedRecords.forEach(st => {
+                const key = st.name.trim().toLowerCase();
+                if (!groupedByStudent[key]) {
+                    groupedByStudent[key] = { studentName: st.name, phone: st.phone, enrollments: [] };
+                }
+                groupedByStudent[key].enrollments.push(st);
+            });
+
+            let cardsHTML = '';
+            Object.values(groupedByStudent).forEach(profile => {
+                let totalCurrentDue = 0;
+                let totalNextDue = 0;
+                let rowsHTML = '';
+
+                profile.enrollments.forEach(st => {
+                    const grp = db.groups.find(g => g.id === st.groupId);
+                    const tch = grp ? db.teachers.find(t => t.id === grp.teacherId) : null;
+                    const billing = calculateStudentBilling(st, tch);
+                    totalCurrentDue += billing.currentMonthDue;
+                    totalNextDue += billing.fullMonthlyFee;
+
+                    rowsHTML += `
+                        <tr class="border-b border-slate-100 last:border-0 text-xs">
+                            <td class="p-3 font-bold text-indigo-700">${tch ? tch.subject : '-'}</td>
+                            <td class="p-3 font-bold text-slate-800">${tch ? tch.name : '-'}</td>
+                            <td class="p-3 font-semibold text-slate-700">${grp ? grp.name : '-'}</td>
+                            <td class="p-3 font-mono text-slate-500">${st.startDate || '-'}</td>
+                            <td class="p-3 text-center font-bold text-indigo-600">${billing.remainingSessions} / ${billing.totalSessions}</td>
+                            <td class="p-3 font-extrabold text-amber-700">${billing.currentMonthDue.toFixed(0)} ج.م</td>
+                            <td class="p-3 font-extrabold text-slate-800">${billing.fullMonthlyFee.toFixed(0)} ج.م</td>
+                        </tr>
+                    `;
+                });
+
+                cardsHTML += `
+                    <div class="bg-white rounded-2xl border-2 border-emerald-500/40 shadow-md overflow-hidden">
+                        <div class="bg-gradient-to-l from-emerald-800 via-teal-800 to-slate-900 text-white p-5 flex flex-wrap justify-between items-center gap-4">
+                            <div>
+                                <span class="bg-emerald-500/30 text-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">كشف حساب واشتراكات الطالب</span>
+                                <h3 class="text-xl font-extrabold mt-1">${profile.studentName}</h3>
+                                <p class="text-xs text-emerald-100 mt-0.5 font-mono">الهاتف: ${profile.phone || 'غير مسجل'}</p>
+                            </div>
+                            <div class="flex gap-3">
+                                <div class="bg-amber-500/20 px-4 py-2 rounded-xl border border-amber-400/30 text-center">
+                                    <span class="block text-[10px] text-amber-200">المطلوب حالياً</span>
+                                    <span class="text-base font-black text-amber-300">${totalCurrentDue.toFixed(0)} ج.م</span>
+                                </div>
+                                <div class="bg-sky-500/20 px-4 py-2 rounded-xl border border-sky-400/30 text-center">
+                                    <span class="block text-[10px] text-sky-200">الاشتراك الكامل</span>
+                                    <span class="text-base font-black text-sky-300">${totalNextDue.toFixed(0)} ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 text-[11px]">
+                                        <th class="p-2.5">المادة</th>
+                                        <th class="p-2.5">المدرس</th>
+                                        <th class="p-2.5">المجموعة</th>
+                                        <th class="p-2.5">تاريخ البداية</th>
+                                        <th class="p-2.5 text-center">الحصص</th>
+                                        <th class="p-2.5">المطلوب حالياً</th>
+                                        <th class="p-2.5">الاشتراك الكامل</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHTML}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = cardsHTML;
+        }
+
+        function renderQueryResults() {
+            const container = document.getElementById('query-results-container');
+            if (!container) return;
+            const selectedTeacherId = document.getElementById('query-teacher-select').value;
+            const teacherSearchQuery = (document.getElementById('query-teacher-search')?.value || '').trim().toLowerCase();
+            const accFilterEl = document.getElementById('filter-accountant-select');
+            const selectedAcc = accFilterEl ? accFilterEl.value : 'all';
+            container.innerHTML = '';
+
+            let teachersToShow = selectedTeacherId === 'all' ? db.teachers : db.teachers.filter(t => t.id === selectedTeacherId);
+            if (teacherSearchQuery) {
+                teachersToShow = teachersToShow.filter(t =>
+                    t.name.toLowerCase().includes(teacherSearchQuery) ||
+                    t.subject.toLowerCase().includes(teacherSearchQuery) ||
+                    (t.phone && t.phone.includes(teacherSearchQuery))
+                );
+            }
+
+            if (teachersToShow.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 text-center py-10 text-slate-400 font-bold">لا يوجد معلمون مطابقون لخيارات البحث.</div>`;
+                return;
+            }
+
+            const isCurrentMode = billingMode === 'current';
+
+            teachersToShow.forEach(teacher => {
+                const teacherGroups = db.groups.filter(g => g.teacherId === teacher.id);
+                const monthlySessions = teacher.monthlySessions || 8;
+                let teacherTotalStudents = 0;
+                let teacherGrossTotal = 0;
+                let teacherAcademyTotal = 0;
+                let teacherNetTotal = 0;
+                let groupsHTML = '';
+
+                if (teacherGroups.length === 0) {
+                    groupsHTML = `<p class="text-sm text-slate-400 italic py-4 text-center bg-slate-50 rounded-xl">لم يتم إنشاء مجموعات لهذا المعلم بعد.</p>`;
+                } else {
+                    teacherGroups.forEach(group => {
+                        const groupStudents = db.students.filter(s => s.groupId === group.id && (selectedAcc === 'all' || s.createdBy === selectedAcc));
+                        teacherTotalStudents += groupStudents.length;
+                        let groupGross = 0, groupAcademy = 0, groupTeacherNet = 0;
+                        let studentsRowsHTML = '';
+
+                        if (groupStudents.length === 0) {
+                            studentsRowsHTML = `<tr><td colspan="7" class="p-3 text-center text-xs text-slate-400">لا يوجد طلاب مسجلين في هذه المجموعة حتى الآن</td></tr>`;
+                        } else {
+                            groupStudents.forEach(st => {
+                                const billing = calculateStudentBilling(st, teacher);
+                                const dueAmount = isCurrentMode ? billing.currentMonthDue : billing.fullMonthlyFee;
+                                const acShare = isCurrentMode ? billing.currentAcademyCut : billing.nextAcademyCut;
+                                const trShare = isCurrentMode ? billing.currentTeacherNet : billing.nextTeacherNet;
+
+                                groupGross += dueAmount;
+                                groupAcademy += acShare;
+                                groupTeacherNet += trShare;
+
+                                studentsRowsHTML += `
+                                    <tr class="border-b border-slate-100 last:border-0 hover:bg-white transition text-xs">
+                                        <td class="p-2.5 font-bold text-slate-800">${st.name}</td>
+                                        <td class="p-2.5 text-slate-500 font-mono">${st.startDate || '-'}</td>
+                                        <td class="p-2.5 text-center font-bold text-indigo-700">${isCurrentMode ? billing.remainingSessions + '/' + billing.totalSessions : billing.totalSessions + '/' + billing.totalSessions}</td>
+                                        <td class="p-2.5 font-bold text-slate-800">${dueAmount.toFixed(0)} ج.م</td>
+                                        <td class="p-2.5 text-rose-600 font-semibold">${acShare.toFixed(0)} ج.م</td>
+                                        <td class="p-2.5 text-emerald-600 font-bold">${trShare.toFixed(0)} ج.م</td>
+                                        <td class="p-2.5 text-center">
+                                            <button onclick="openEditStudentModal('${st.id}')" class="text-indigo-600 hover:bg-indigo-50 px-2 py-1 rounded text-[11px] font-bold"><i class="fa-solid fa-pen"></i> تعديل</button>
+                                        </td>
+                                    </tr>
+                                `;
+                            });
+                        }
+
+                        teacherGrossTotal += groupGross;
+                        teacherAcademyTotal += groupAcademy;
+                        teacherNetTotal += groupTeacherNet;
+                        const isPrivate = group.type === 'private';
+
+                        groupsHTML += `
+                            <div class="rounded-2xl border ${isPrivate ? 'bg-amber-50/30 border-amber-200' : 'bg-slate-50/70 border-slate-200'} p-4 mb-5">
+                                <div class="flex justify-between items-center gap-2 mb-3 pb-3 border-b border-slate-200/80">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-extrabold text-base text-slate-800">${group.name}</span>
+                                        ${isPrivate ? '<span class="bg-amber-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">برايفت</span>' : '<span class="bg-sky-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">عادية</span>'}
+                                    </div>
+                                    <span class="text-xs font-extrabold text-slate-700">الطلاب: ${groupStudents.length} / ${group.maxCapacity}</span>
+                                </div>
+                                <div class="overflow-x-auto bg-white rounded-xl border border-slate-200/80">
+                                    <table class="w-full text-right border-collapse">
+                                        <thead>
+                                            <tr class="bg-slate-100/80 text-slate-500 text-[11px]">
+                                                <th class="p-2">اسم الطالب</th>
+                                                <th class="p-2">تاريخ البداية</th>
+                                                <th class="p-2 text-center">الحصص</th>
+                                                <th class="p-2">المستحق</th>
+                                                <th class="p-2">الأكاديمية</th>
+                                                <th class="p-2">للمعلم</th>
+                                                <th class="p-2 text-center">إجراء</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>${studentsRowsHTML}</tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                container.innerHTML += `
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden">
+                        <div class="bg-gradient-to-l from-slate-800 via-slate-900 to-indigo-950 text-white p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="bg-indigo-500/30 text-indigo-200 text-xs font-bold px-2.5 py-0.5 rounded-lg">مادة: ${teacher.subject} (${monthlySessions} حصص)</span>
+                                    <span class="bg-emerald-500/20 text-emerald-200 text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg">حساب التحويل: ${teacher.bankAccount || teacher.phone}</span>
+                                </div>
+                                <h3 class="text-2xl font-extrabold">${teacher.name}</h3>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 w-full lg:w-auto">
+                                <div class="bg-white/10 px-4 py-2.5 rounded-xl text-center">
+                                    <span class="block text-[11px] text-slate-300">إجمالي التحصيل</span>
+                                    <span class="text-lg font-black text-white">${teacherGrossTotal.toFixed(0)} ج.م</span>
+                                </div>
+                                <div class="bg-rose-500/20 px-4 py-2.5 rounded-xl text-center">
+                                    <span class="block text-[11px] text-rose-200">للأكاديمية</span>
+                                    <span class="text-lg font-black text-rose-300">${teacherAcademyTotal.toFixed(0)} ج.م</span>
+                                </div>
+                                <div class="bg-emerald-500/20 px-4 py-2.5 rounded-xl text-center">
+                                    <span class="block text-[11px] text-emerald-200">صافي للمعلم</span>
+                                    <span class="text-lg font-black text-emerald-300">${teacherNetTotal.toFixed(0)} ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">${groupsHTML}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function exportMonthlyExcel() {
+            if (db.teachers.length === 0) {
+                showToast('لا توجد بيانات معلمين لتصديرها حالياً.', 'warning');
+                return;
+            }
+
+            let tableRowsHTML = '';
+            const isCurrentMode = billingMode === 'current';
+
+            db.teachers.forEach(teacher => {
+                const teacherGroups = db.groups.filter(g => g.teacherId === teacher.id);
+                const groupIds = teacherGroups.map(g => g.id);
+                const teacherStudents = db.students.filter(s => groupIds.includes(s.groupId));
+                let teacherNet = 0, academyShare = 0;
+
+                teacherStudents.forEach(st => {
+                    const billing = calculateStudentBilling(st, teacher);
+                    academyShare += isCurrentMode ? billing.currentAcademyCut : billing.nextAcademyCut;
+                    teacherNet += isCurrentMode ? billing.currentTeacherNet : billing.nextTeacherNet;
+                });
+
+                const phoneCode = teacher.phone || teacher.id;
+                const bankAcc = teacher.bankAccount || phoneCode;
+
+                tableRowsHTML += `
+                    <tr>
+                        <td>${phoneCode}</td>
+                        <td>${teacher.name}</td>
+                        <td>${teacher.subject}</td>
+                        <td>${bankAcc}</td>
+                        <td>${teacherStudents.length}</td>
+                        <td>${teacherNet.toFixed(2)}</td>
+                        <td>${academyShare.toFixed(2)}</td>
+                    </tr>
+                `;
+            });
+
+            const excelHTML = `<html dir="rtl"><head><meta charset="UTF-8"></head><body><table border="1"><thead><tr><th>كود المدرس</th><th>اسم المدرس</th><th>المادة</th><th>حساب التحويل</th><th>عدد الطلاب</th><th>صافي المدرس</th><th>حصة الأكاديمية</th></tr></thead><tbody>${tableRowsHTML}</tbody></table></body></html>`;
+            const blob = new Blob(['\uFEFF' + excelHTML], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `تقرير_مستحقات_الأكاديمية_${selectedBillingMonth}.xls`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('تم تصدير ملف المستحقات Excel بنجاح!');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('student-start-date');
+            if (dateInput) dateInput.valueAsDate = new Date();
+            const myDateInput = document.getElementById('my-session-date');
+            if (myDateInput) myDateInput.value = todayStr;
+            const billingMonthPicker = document.getElementById('billing-month-picker');
+            if (billingMonthPicker) billingMonthPicker.value = selectedBillingMonth;
+            const sessionsMonthPicker = document.getElementById('sessions-report-month');
+            if (sessionsMonthPicker) sessionsMonthPicker.value = selectedBillingMonth;
+
+            applySessionUI();
+            calculateLiveFeePreview();
+        });
+    </script>
+</body>
+</html>
