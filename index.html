@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منظومة أكاديمية النخبة التعليمية المتكاملة</title>
+    <title>منظومة امتياز أكاديمي المتكاملة</title>
     <!-- خط Cairo للغة العربية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
                 <div class="w-16 h-16 bg-white/15 rounded-2xl flex items-center justify-center mx-auto mb-3 backdrop-blur-sm text-3xl text-amber-300 shadow-inner border border-white/20">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
-                <h1 class="text-2xl font-extrabold">أكاديمية النخبة التعليمية</h1>
+                <h1 class="text-2xl font-extrabold">امتياز أكاديمي</h1>
                 <p class="text-xs text-indigo-100 mt-1">المنظومة السحابية الموحدة للإدارة وبوابة المعلمين</p>
                 <div id="gate-sync-status" class="mt-3 inline-flex items-center gap-1.5 text-[11px] bg-amber-500/20 text-amber-200 border border-amber-400/30 px-3 py-1 rounded-full font-bold">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
@@ -136,7 +136,7 @@
 
                     <div id="owner-name-preview-wrapper" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-900">
                         <span class="block text-rose-700 font-semibold">الإدارة العليا للأكاديمية:</span>
-                        <strong id="login-owner-current-name" class="text-sm font-extrabold block mt-0.5">المدير العام للأكاديمية</strong>
+                        <strong id="login-owner-current-name" class="text-sm font-extrabold block mt-0.5">المدير العام لامتياز أكاديمي</strong>
                     </div>
 
                     <div>
@@ -146,7 +146,7 @@
                             <i class="fa-solid fa-lock absolute left-3.5 top-3 text-slate-400"></i>
                         </div>
                         <p class="text-[10px] text-slate-500 mt-1.5">
-                            الفرعي: <strong class="font-mono text-sky-700">1234</strong> | المحاسب العام: <strong class="font-mono text-amber-700">admin123</strong> | المدير العام: <strong class="font-mono text-rose-700">owner2026</strong>
+                            كل محاسب فرعي له <strong>كلمة سر شخصية مستقلة</strong> خاصة به وحده وموقّع على استلامها.
                         </p>
                     </div>
                 </div>
@@ -170,7 +170,7 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-lg sm:text-xl font-extrabold tracking-wide">أكاديمية النخبة التعليمية</h1>
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-wide">امتياز أكاديمي</h1>
                             <span id="sync-status-badge" class="bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-[10px] px-2.5 py-0.5 rounded-full flex items-center gap-1 font-bold">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> متصل سحابياً
                             </span>
@@ -416,7 +416,7 @@
 
                 <div id="printable-sessions-area" class="space-y-6">
                     <div class="hidden print:block text-center border-b-2 border-slate-800 pb-4 mb-6">
-                        <h1 class="text-2xl font-extrabold">التقرير الشهري لحصص المعلمين - أكاديمية النخبة التعليمية</h1>
+                        <h1 class="text-2xl font-extrabold">التقرير الشهري لحصص المعلمين - امتياز أكاديمي</h1>
                         <p id="print-sessions-period" class="text-sm text-slate-600 mt-1"></p>
                     </div>
 
@@ -621,19 +621,22 @@
 
                     <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 border-b pb-3">
-                            <h3 class="text-lg font-bold text-slate-800">قائمة المعلمين والمواد والمجموعات</h3>
-                            <input type="text" id="search-teacher-table-input" oninput="renderTeachersTable()" placeholder="ابحث باسم المعلم أو المادة..." class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-60">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800">قائمة المعلمين والمجموعات</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">إدارة المعلمين والحصص الشهرية والمجموعات النشطة</p>
+                            </div>
+                            <input type="text" id="search-teacher-table-input" oninput="renderTeachersTable()" placeholder="ابحث باسم المعلم أو المادة..." class="px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-64">
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-right border-collapse">
                                 <thead>
                                     <tr class="bg-slate-100 text-slate-600 text-xs">
-                                        <th class="p-3 rounded-r-xl">اسم المعلم (وكود الدخول)</th>
-                                        <th class="p-3">المادة التدريسية</th>
+                                        <th class="p-3 rounded-r-xl">اسم المعلم</th>
+                                        <th class="p-3">المادة</th>
                                         <th class="p-3">حساب التحويل</th>
-                                        <th class="p-3 text-center">الحصص/شهر</th>
+                                        <th class="p-3 text-center">الحصص</th>
                                         <th class="p-3">المجموعات</th>
-                                        <th class="p-3 rounded-l-xl text-center">تعديل / حذف</th>
+                                        <th class="p-3 rounded-l-xl text-center">إجراءات</th>
                                     </tr>
                                 </thead>
                                 <tbody id="teachers-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -644,11 +647,38 @@
             </section>
 
             <!-- ==================================================== -->
-            <!-- التبويب 4: تسجيل الطلاب والرسوم                       -->
+            <!-- التبويب 4: تسجيل الطلاب والاشتراكات والإيصالات        -->
             <!-- ==================================================== -->
-            <section id="section-students" class="tab-section hidden space-y-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit">
+            <section id="section-students" class="tab-section hidden space-y-6">
+                <!-- شريط فحص الإيصالات وتجديد الاشتراكات الجماعي -->
+                <div class="bg-gradient-to-l from-slate-900 via-indigo-950 to-slate-900 text-white p-5 rounded-2xl shadow-md border border-indigo-500/30 space-y-3">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold">مركز فحص وتسجيل الإيصالات والتحويلات</h3>
+                                <p class="text-xs text-indigo-200">استعلم فوراً عن أي رقم إيصال أو شيك أو فودافون كاش لكشف التكرار، أو جدد اشتراك الطلاب الحاليين</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+                            <div class="relative flex-grow sm:w-64">
+                                <input type="text" id="quick-receipt-verify-input" oninput="verifyReceiptLiveLookup()" placeholder="افحص رقم الإيصال / التحويل..." class="w-full px-3.5 py-2 pr-9 rounded-xl bg-white/10 border border-white/20 text-white placeholder-indigo-200 text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-amber-400">
+                                <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-amber-300 text-xs"></i>
+                            </div>
+                            <button type="button" onclick="openBulkReceiptModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>تجديد اشتراك الطلاب</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="quick-receipt-verify-result" class="hidden"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- نموذج تسجيل طالب جديد -->
+                    <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                         <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 border-b pb-3">
                             <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm">
                                 <i class="fa-solid fa-user-plus"></i>
@@ -657,77 +687,129 @@
                         </h3>
                         <form id="form-add-student" onsubmit="handleAddStudent(event)" class="space-y-4">
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">اسم الطالب بالكامل *</label>
-                                <input type="text" id="student-name" required placeholder="مثال: أحمد محمود عبد الله" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اسم الطالب بالكامل *</label>
+                                <input type="text" id="student-name" required placeholder="مثال: أحمد محمود عبد الله" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-sm font-bold text-slate-700 mb-1">رقم هاتف الطالب / ولي الأمر</label>
-                                    <input type="tel" id="student-phone" placeholder="01xxxxxxxxx" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
+                                    <input type="tel" id="student-phone" placeholder="01xxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-slate-700 mb-1">تاريخ البداية *</label>
-                                    <input type="date" id="student-start-date" onchange="calculateLiveFeePreview()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ البداية *</label>
+                                    <input type="date" id="student-start-date" onchange="calculateLiveFeePreview()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-xs font-bold">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">اختر المعلم والمادة *</label>
-                                <select id="student-teacher-select" onchange="updateAvailableGroupsForStudent(); calculateLiveFeePreview();" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none bg-white text-sm">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اختر المعلم والمادة *</label>
+                                <select id="student-teacher-select" onchange="updateAvailableGroupsForStudent(); calculateLiveFeePreview();" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-white font-bold">
                                     <option value="">-- اختر المعلم أولاً --</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">اختر المجموعة *</label>
-                                <select id="student-group-select" disabled required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-100 text-sm">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اختر المجموعة *</label>
+                                <select id="student-group-select" disabled required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold">
                                     <option value="">-- اختر المجموعة --</option>
                                 </select>
                                 <p id="group-capacity-hint" class="text-[11px] text-slate-500 mt-1"></p>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <!-- بيانات الإيصال / التحويل -->
+                            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 space-y-2.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-extrabold text-amber-900 mb-1">رقم الإيصال / التحويل</label>
+                                        <input type="text" id="student-receipt-number" oninput="checkAddStudentReceiptDuplicate()" placeholder="وصل / شيك / فودافون" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-mono font-bold outline-none focus:ring-2 focus:ring-amber-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-extrabold text-amber-900 mb-1">ملاحظات الإيصال</label>
+                                        <input type="text" id="student-receipt-notes" placeholder="مثال: له ولأخيه يوسف" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                                    </div>
+                                </div>
+                                <div id="add-receipt-duplicate-alert" class="hidden bg-rose-50 border border-rose-300 rounded-lg p-2.5 text-xs text-rose-900 space-y-1.5">
+                                    <div class="font-extrabold text-rose-700 flex items-center gap-1">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        <span>تحذير: رقم الإيصال مسجل مسبقاً!</span>
+                                    </div>
+                                    <div id="add-receipt-duplicate-details" class="text-[11px] space-y-0.5"></div>
+                                    <label class="flex items-center gap-2 font-bold text-slate-800 pt-1 cursor-pointer">
+                                        <input type="checkbox" id="allow-duplicate-receipt-checkbox" class="w-4 h-4 rounded text-rose-600">
+                                        <span>تأكيد السماح بتكرار الإيصال (للإخوة المشتركين)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">قيمة الاشتراك الشهري (ج.م) *</label>
-                                    <input type="number" id="student-fee" min="0" step="any" required placeholder="400" oninput="calculateLiveFeePreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">الاشتراك الشهري (ج.م) *</label>
+                                    <input type="number" id="student-fee" min="0" step="any" oninput="calculateLiveFeePreview()" required placeholder="400" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">نسبة الأكاديمية (%) *</label>
-                                    <input type="number" id="student-academy-percent" min="0" max="100" step="any" value="10" required oninput="calculateLiveFeePreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-indigo-600">
+                                    <input type="number" id="student-academy-percent" min="0" max="100" step="any" value="10" oninput="calculateLiveFeePreview()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-rose-600">
                                 </div>
                             </div>
 
-                            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 text-xs space-y-1.5">
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 text-xs">
                                 <div class="flex justify-between">
-                                    <span class="text-slate-600">الحصص المتبقية بالشهر الحالي:</span>
+                                    <span class="text-slate-500 font-semibold">الحصص المتبقية بالشهر:</span>
                                     <strong id="preview-remaining-sessions" class="text-indigo-700">-</strong>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-slate-600">المستحق للشهر الحالي (الجزئي):</span>
+                                    <span class="text-slate-500 font-semibold">المستحق للشهر الحالي:</span>
                                     <strong id="preview-current-due" class="text-amber-700">0 ج.م</strong>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-slate-600">الاشتراك الشهري التالي:</span>
+                                    <span class="text-slate-500 font-semibold">الاشتراك الشهري الكامل:</span>
                                     <strong id="preview-next-due" class="text-slate-800">0 ج.م</strong>
                                 </div>
-                                <div class="border-t border-indigo-200/60 pt-1.5 flex justify-between">
-                                    <span class="text-rose-700">حصة الأكاديمية (الحالي):</span>
-                                    <strong id="preview-academy-share" class="text-rose-700">0 ج.م</strong>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-emerald-700">صافي المعلم (الحالي):</span>
-                                    <strong id="preview-teacher-share" class="text-emerald-700">0 ج.م</strong>
+                                <div class="flex justify-between pt-1 border-t border-slate-200">
+                                    <span class="text-rose-600 font-bold">حصة الأكاديمية: <strong id="preview-academy-share">0 ج.م</strong></span>
+                                    <span class="text-emerald-600 font-bold">صافي المعلم: <strong id="preview-teacher-share">0 ج.م</strong></span>
                                 </div>
                             </div>
 
-                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-check-circle"></i> تسجيل الطالب واعتماد الاشتراك
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-circle-check"></i> اعتماد وتسجيل الطالب
                             </button>
                         </form>
                     </div>
 
+                    <!-- جدول سجل الطلاب والاشتراكات والإيصالات -->
                     <div class="lg:col-span-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 border-b pb-3">
-                            <h3 class="text-lg font-bold text-slate-800">سجل الطلاب والاشتراكات</h3>
-                            <input type="text" id="search-student-input" oninput="renderStudentsTable()" placeholder="ابحث باسم الطالب..." class="px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-64">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800">سجل الطلاب والاشتراكات والإيصالات</h3>
+                                <p id="next-month-renewals-summary" class="text-xs font-bold text-emerald-700 mt-0.5"></p>
+                                <p id="unpaid-renewals-summary" class="text-xs font-bold text-rose-700 mt-0.5"></p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                                <button type="button" id="btn-filter-current-month-renewals" onclick="toggleCurrentMonthRenewalsFilter()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                    <span id="label-paid-current-month">مجددو الشهر الحالي</span>
+                                </button>
+                                <button type="button" id="btn-filter-next-month-renewals" onclick="toggleNextMonthRenewalsFilter()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-calendar-plus"></i>
+                                    <span id="label-paid-next-month">مجددو الشهر التالي</span>
+                                </button>
+                                <button type="button" id="btn-filter-unpaid-current-month" onclick="toggleUnpaidRenewalsFilter('current')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-clock"></i>
+                                    <span id="label-unpaid-current-month">لم يجددوا الشهر الحالي</span>
+                                </button>
+                                <button type="button" id="btn-filter-unpaid-next-month" onclick="toggleUnpaidRenewalsFilter('next')" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-calendar-xmark"></i>
+                                    <span id="label-unpaid-next-month">لم يجددوا الشهر الجديد</span>
+                                </button>
+                                <button type="button" id="btn-undo-current-month-renewals" onclick="openUndoMonthRenewalModal('current')" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    <span>إلغاء تجديد الشهر الحالي</span>
+                                </button>
+                                <button type="button" id="btn-undo-next-month-renewals" onclick="openUndoMonthRenewalModal('next')" class="bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    <span>إلغاء تجديد الشهر التالي</span>
+                                </button>
+                                <input type="text" id="search-student-input" oninput="renderStudentsTable()" placeholder="ابحث باسم الطالب أو رقم الإيصال..." class="px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-64">
+                            </div>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-right border-collapse">
@@ -736,6 +818,7 @@
                                         <th class="p-3 rounded-r-xl">اسم الطالب</th>
                                         <th class="p-3">تاريخ البداية</th>
                                         <th class="p-3">المعلم والمجموعة</th>
+                                        <th class="p-3">الإيصال والملاحظات</th>
                                         <th class="p-3">مستحق الحالي</th>
                                         <th class="p-3">الشهر الكامل</th>
                                         <th class="p-3">حصة الأكاديمية</th>
@@ -804,53 +887,67 @@
                                     <label class="block text-xs font-bold text-slate-700 mb-1">اسم المحاسب العام (المشرف المالي) *</label>
                                     <input type="text" id="setting-admin-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
                                 </div>
-                                <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">كلمة سر المحاسب العام *</label>
+                                    <input type="text" id="setting-admin-pass" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-amber-700">
+                                </div>
+                                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs shadow transition">
+                                    حفظ إعدادات المحاسب العام
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="text-base font-extrabold text-indigo-700 mb-4 flex items-center gap-2 border-b pb-3">
+                                <i class="fa-solid fa-user-plus"></i> إضافة محاسب فرعي بكلمة سر مستقلة
+                            </h3>
+                            <form onsubmit="handleAddAuthorizedAccountant(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم المحاسب والفرع *</label>
+                                    <input type="text" id="new-acc-name" required placeholder="مثال: محاسب 3 - فرع طلخا" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">كلمة سر المحاسب العام *</label>
-                                        <input type="text" id="setting-admin-pass" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-amber-700">
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
+                                        <input type="tel" id="new-acc-phone" placeholder="01xxxxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">كلمة السر الموحدة للفرعيين *</label>
-                                        <input type="text" id="setting-accountant-pass" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold text-sky-700">
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">كلمة السر الخاصة به *</label>
+                                        <div class="flex gap-1.5">
+                                            <input type="text" id="new-acc-password" required placeholder="مثال: 7492" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-indigo-50/40 text-sm font-mono font-extrabold text-indigo-800">
+                                            <button type="button" onclick="generateRandomAccountantPass('new-acc-password')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0" title="توليد رقم سري عشوائي">
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
-                                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
-                                    حفظ بيانات المحاسب العام وكلمات المرور
+                                <label class="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl p-2.5 cursor-pointer">
+                                    <input type="checkbox" id="new-acc-signed" class="w-4 h-4 mt-0.5 rounded text-emerald-600">
+                                    <span class="text-[11px] font-bold text-amber-950 leading-relaxed">
+                                        أقرّ بأن المحاسب استلم كلمة السر الخاصة به شخصياً ووقّع على إقرار المسؤولية الكاملة عن أي إدخال أو تعديل يتم من حسابه.
+                                    </span>
+                                </label>
+                                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+                                    إضافة المحاسب واعتماد كلمة سره
                                 </button>
                             </form>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
-                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 border-b pb-3">
-                            <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-users-gear"></i>
-                            </span>
-                            المحاسبون الفرعيون المخولون للعمل على النظام
-                        </h3>
-
-                        <form onsubmit="handleAddAuthorizedAccountant(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                            <div class="sm:col-span-5">
-                                <input type="text" id="new-acc-name" required placeholder="اسم المحاسب / الفرع..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
-                            </div>
-                            <div class="sm:col-span-4">
-                                <input type="tel" id="new-acc-phone" placeholder="رقم الهاتف (اختياري)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                            </div>
-                            <div class="sm:col-span-3">
-                                <button type="submit" class="w-full h-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 px-3 rounded-xl text-xs shadow transition flex items-center justify-center gap-1">
-                                    <i class="fa-solid fa-plus"></i> إضافة محاسب
-                                </button>
-                            </div>
-                        </form>
-
+                    <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="mb-4 border-b pb-3">
+                            <h3 class="text-lg font-bold text-slate-800">قائمة المحاسبين المعتمدين وكلمات السر</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">لكل محاسب كلمة سر مستقلة لا يمكن لغيره استخدامها، مع سجل توقيع الاستلام</p>
+                        </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-right border-collapse">
                                 <thead>
                                     <tr class="bg-slate-100 text-slate-600 text-xs">
-                                        <th class="p-3 rounded-r-xl">اسم المحاسب / الفرع</th>
-                                        <th class="p-3">رقم الهاتف</th>
+                                        <th class="p-3 rounded-r-xl">الاسم والفرع</th>
+                                        <th class="p-3">كلمة السر الخاصة</th>
+                                        <th class="p-3 text-center">إقرار الاستلام والتوقيع</th>
                                         <th class="p-3 text-center">الحالة</th>
-                                        <th class="p-3 rounded-l-xl text-center">تعطيل / تعديل / حذف</th>
+                                        <th class="p-3 rounded-l-xl text-center">إجراءات</th>
                                     </tr>
                                 </thead>
                                 <tbody id="authorized-accountants-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -862,55 +959,28 @@
         </div>
 
         <!-- ============================================================ -->
-        <!-- النوافذ المنبثقة (Modals) للإدارة فقط                       -->
+        <!-- جميع النوافذ المنبثقة (Modals)                                -->
         <!-- ============================================================ -->
-        <!-- نافذة تفاصيل وحذف حصص مجموعة معينة -->
+
+        <!-- 1. نافذة تفاصيل حصص المجموعة -->
         <div id="modal-group-sessions-detail" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100">
-                <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+                <div class="bg-indigo-700 text-white px-6 py-4 flex justify-between items-center">
                     <div>
-                        <h3 id="detail-sessions-title" class="text-lg font-bold text-slate-800">تفاصيل الحصص</h3>
-                        <p id="detail-sessions-subtitle" class="text-xs text-slate-500"></p>
+                        <h3 id="detail-sessions-title" class="text-base font-extrabold">تفاصيل حصص المجموعة</h3>
+                        <p id="detail-sessions-subtitle" class="text-xs text-indigo-200"></p>
                     </div>
-                    <button onclick="closeSessionsDetailModal()" class="text-slate-400 hover:text-slate-600 p-1">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
+                    <button type="button" onclick="closeSessionsDetailModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <div id="detail-sessions-list" class="space-y-2.5 max-h-80 overflow-y-auto mb-4"></div>
-                <button onclick="closeSessionsDetailModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl transition">إغلاق</button>
+                <div id="detail-sessions-list" class="p-6 max-h-80 overflow-y-auto space-y-2.5"></div>
             </div>
         </div>
 
-        <!-- نافذة تعديل بيانات المحاسب الفرعي -->
-        <div id="edit-accountant-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-                <div class="bg-sky-700 text-white px-6 py-4 flex justify-between items-center">
-                    <h3 class="text-base font-extrabold flex items-center gap-2"><i class="fa-solid fa-user-pen"></i> تعديل بيانات المحاسب الفرعي</h3>
-                    <button type="button" onclick="closeEditAccountantModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-                <form onsubmit="handleUpdateAuthorizedAccountant(event)" class="p-6 space-y-4">
-                    <input type="hidden" id="edit-acc-id">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم المحاسب / الفرع *</label>
-                        <input type="text" id="edit-acc-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
-                        <input type="tel" id="edit-acc-phone" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-                    </div>
-                    <div class="flex justify-end gap-3 pt-2">
-                        <button type="button" onclick="closeEditAccountantModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white shadow">حفظ التعديل</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <!-- نافذة تعديل بيانات المعلم -->
+        <!-- 2. نافذة تعديل معلم -->
         <div id="edit-teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
             <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
                 <div class="bg-indigo-700 text-white px-6 py-4 flex justify-between items-center">
-                    <h3 class="text-base font-extrabold flex items-center gap-2"><i class="fa-solid fa-user-pen"></i> تعديل بيانات المعلم والمادة</h3>
+                    <h3 class="text-base font-extrabold">تعديل بيانات المعلم</h3>
                     <button type="button" onclick="closeEditTeacherModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <form onsubmit="handleUpdateTeacher(event)" class="p-6 space-y-4">
@@ -921,83 +991,307 @@
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">المادة التدريسية *</label>
-                            <input type="text" id="edit-teacher-subject" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المادة *</label>
+                            <input type="text" id="edit-teacher-subject" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">عدد حصص الشهر *</label>
-                            <input type="number" id="edit-teacher-sessions" min="1" max="31" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-indigo-700">
+                            <input type="number" id="edit-teacher-sessions" min="1" max="31" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف (كود دخول المعلم) *</label>
-                        <input type="tel" id="edit-teacher-phone" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف (كود الدخول) *</label>
+                        <input type="tel" id="edit-teacher-phone" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم الحساب البنكي / المحفظة (للتحويل الشهري) *</label>
-                        <input type="text" id="edit-teacher-account" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رقم حساب التحويل *</label>
+                        <input type="text" id="edit-teacher-account" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
                     </div>
-                    <div class="flex justify-end gap-3 pt-2">
+                    <div class="flex justify-end gap-2 pt-2">
                         <button type="button" onclick="closeEditTeacherModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow">حفظ التعديل</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow">حفظ التعديلات</button>
                     </div>
                 </form>
             </div>
         </div>
 
-        <!-- نافذة تعديل بيانات الطالب -->
+        <!-- 3. نافذة تعديل طالب -->
         <div id="edit-student-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 my-auto">
                 <div class="bg-indigo-700 text-white px-6 py-4 flex justify-between items-center">
-                    <h3 class="text-lg font-extrabold flex items-center gap-2"><i class="fa-solid fa-user-pen"></i> تعديل بيانات الطالب والاشتراك</h3>
+                    <h3 class="text-base font-extrabold">تعديل بيانات واشتراك الطالب</h3>
                     <button type="button" onclick="closeEditStudentModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <form id="form-edit-student" onsubmit="handleUpdateStudent(event)" class="p-6 space-y-4">
+                <form onsubmit="handleUpdateStudent(event)" class="p-6 space-y-4 max-h-[85vh] overflow-y-auto">
                     <input type="hidden" id="edit-student-id">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم الطالب بالكامل *</label>
-                        <input type="text" id="edit-student-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">اسم الطالب *</label>
+                            <input type="text" id="edit-student-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                        </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
                             <input type="tel" id="edit-student-phone" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                         </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ البداية *</label>
-                            <input type="date" id="edit-student-start-date" onchange="calculateEditFeePreview()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            <input type="date" id="edit-student-start-date" onchange="calculateEditFeePreview()" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المعلم *</label>
+                            <select id="edit-student-teacher" onchange="updateEditGroupsDropdown(); calculateEditFeePreview();" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">المجموعة *</label>
+                            <select id="edit-student-group" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الإيصال</label>
+                            <input type="text" id="edit-student-receipt" oninput="checkEditStudentReceiptDuplicate()" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات الإيصال</label>
+                            <input type="text" id="edit-student-receipt-notes" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs">
+                        </div>
+                        <div id="edit-receipt-duplicate-alert" class="hidden sm:col-span-2 bg-rose-50 border border-rose-300 rounded-lg p-2.5 text-xs text-rose-900 space-y-1.5">
+                            <div class="font-extrabold text-rose-700">تنبيه: رقم الإيصال مسجل لطلاب آخرين!</div>
+                            <div id="edit-receipt-duplicate-details" class="text-[11px]"></div>
+                            <label class="flex items-center gap-2 font-bold text-slate-800">
+                                <input type="checkbox" id="edit-allow-duplicate-receipt" class="w-4 h-4">
+                                <span>السماح بالتكرار (إخوة مشتركين)</span>
+                            </label>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">المعلم *</label>
-                            <select id="edit-student-teacher" onchange="updateEditGroupsDropdown(); calculateEditFeePreview();" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">المجموعة *</label>
-                            <select id="edit-student-group" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">اشتراك الشهر الكامل (ج.م) *</label>
-                            <input type="number" id="edit-student-fee" min="0" step="any" oninput="calculateEditFeePreview()" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">قيمة الاشتراك الشهري *</label>
+                            <input type="number" id="edit-student-fee" min="0" step="any" oninput="calculateEditFeePreview()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">نسبة الأكاديمية (%) *</label>
-                            <input type="number" id="edit-student-percent" min="0" max="100" step="any" oninput="calculateEditFeePreview()" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-indigo-600">
-                        </div>
-                        <div class="col-span-2 pt-2 border-t border-slate-200 text-xs flex justify-between items-center">
-                            <span>الحصص المتبقية: <strong id="edit-preview-sessions" class="text-indigo-700">-</strong></span>
-                            <span>المستحق الحالي: <strong id="edit-preview-due" class="text-amber-600">0 ج.م</strong></span>
-                            <span>للمعلم: <strong id="edit-preview-teacher" class="text-emerald-600">0 ج.م</strong></span>
+                            <input type="number" id="edit-student-percent" min="0" max="100" step="any" oninput="calculateEditFeePreview()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
                         </div>
                     </div>
-                    <div class="flex justify-end gap-3 pt-2">
-                        <button type="button" onclick="closeEditStudentModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
-                        <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow flex items-center gap-2"><i class="fa-solid fa-check"></i> حفظ التعديلات</button>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex justify-between text-xs font-bold">
+                        <span>الحصص: <strong id="edit-preview-sessions" class="text-indigo-700">-</strong></span>
+                        <span>المستحق: <strong id="edit-preview-due" class="text-amber-700">0 ج.م</strong></span>
+                        <span>صافي المعلم: <strong id="edit-preview-teacher" class="text-emerald-700">0 ج.م</strong></span>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeEditStudentModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow">حفظ التعديلات</button>
                     </div>
                 </form>
+            </div>
+        </div>
+
+        <!-- 4. نافذة تعديل محاسب -->
+        <div id="edit-accountant-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+                <div class="bg-indigo-700 text-white px-6 py-4 flex justify-between items-center">
+                    <h3 class="text-base font-extrabold">تعديل بيانات وكلمة سر المحاسب</h3>
+                    <button type="button" onclick="closeEditAccountantModal()" class="text-white/80 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form onsubmit="handleUpdateAuthorizedAccountant(event)" class="p-6 space-y-4">
+                    <input type="hidden" id="edit-acc-id">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اسم المحاسب والفرع *</label>
+                        <input type="text" id="edit-acc-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
+                            <input type="tel" id="edit-acc-phone" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">كلمة السر الخاصة به *</label>
+                            <div class="flex gap-1.5">
+                                <input type="text" id="edit-acc-password" required class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-indigo-50/40 text-sm font-mono font-extrabold text-indigo-800">
+                                <button type="button" onclick="generateRandomAccountantPass('edit-acc-password')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0" title="توليد رقم سري جديد">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl p-2.5 cursor-pointer">
+                        <input type="checkbox" id="edit-acc-signed" class="w-4 h-4 mt-0.5 rounded text-emerald-600">
+                        <span class="text-[11px] font-bold text-amber-950 leading-relaxed">
+                            موقّع على إقرار استلام كلمة السر والمسؤولية الشخصية عن الحساب.
+                        </span>
+                    </label>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeEditAccountantModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow">حفظ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 5. نافذة تجديد اشتراك الطلاب (فردي أو جماعي للشهر القادم) -->
+        <div id="bulk-receipt-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-amber-300 my-auto">
+                <div class="bg-gradient-to-l from-amber-600 to-amber-500 text-slate-950 px-6 py-4 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-rotate"></i> تجديد اشتراك الطلاب المسجلين مسبقاً
+                        </h3>
+                        <p class="text-xs font-bold text-amber-950/80">حدد الطلاب أو اضغط "تجديد للجميع تلقائياً" مع إمكانية تعديل أي مبلغ يدوياً</p>
+                    </div>
+                    <button type="button" onclick="closeBulkReceiptModal()" class="text-slate-900 hover:text-black text-xl">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="handleApplyBulkReceipt(event)" class="p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الإيصال / التحويل *</label>
+                            <input type="text" id="bulk-receipt-number" required oninput="checkBulkReceiptDuplicate()" placeholder="مثال: VF-202701" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">شهر التجديد *</label>
+                            <input type="month" id="bulk-renewal-month" required onchange="renderBulkStudentsChecklist()" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-bold text-indigo-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات التجديد</label>
+                            <input type="text" id="bulk-receipt-notes" placeholder="مثال: تجديد اشتراك شهري" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-semibold">
+                        </div>
+                    </div>
+
+                    <div id="bulk-receipt-warning" class="hidden bg-rose-50 border border-rose-300 rounded-xl p-3 text-xs text-rose-800"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-3 rounded-xl border border-slate-200">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="selectAllStudentsForRenewal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-check-double"></i>
+                                <span>تجديد للجميع تلقائياً</span>
+                            </button>
+                            <button type="button" onclick="clearAllStudentsRenewalSelection()" class="bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold px-3 py-2 rounded-xl text-xs transition">
+                                إلغاء تحديد الكل
+                            </button>
+                        </div>
+                        <input type="text" id="bulk-student-filter" oninput="renderBulkStudentsChecklist()" placeholder="ابحث باسم الطالب أو هاتفه..." class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold w-full sm:w-56">
+                    </div>
+
+                    <div id="bulk-students-checklist" class="max-h-72 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-white"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+                        <div class="text-xs font-bold text-slate-700">
+                            المحددون: <strong id="bulk-selected-count" class="text-indigo-700 text-sm">0</strong> طالب
+                            | الإجمالي: <strong id="bulk-total-amount" class="text-emerald-700 text-sm">0 ج.م</strong>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="closeBulkReceiptModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إغلاق</button>
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs shadow transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check"></i> اعتماد تجديد الاشتراك وربط الإيصال
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 6. نافذة تأكيد تجديد الاشتراك (نعم / لا) -->
+        <div id="confirm-renewal-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-amber-400">
+                <div class="bg-amber-500 text-slate-950 px-6 py-4 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-950/15 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold">تأكيد تجديد الاشتراك</h3>
+                        <p class="text-[11px] font-bold text-slate-900/80">مراجعة البيانات قبل الاعتماد النهائي</p>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4">
+                    <p class="text-lg font-extrabold text-slate-900 text-center">أنت عاوز تجدد الاشتراك متأكد؟</p>
+                    <div id="confirm-renewal-summary" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1.5 text-slate-700"></div>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <button type="button" onclick="confirmRenewalDecision(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-check"></i>
+                            <span>نعم</span>
+                        </button>
+                        <button type="button" onclick="confirmRenewalDecision(false)" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-xmark"></i>
+                            <span>لا</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. نافذة تحذير السداد المسبق لنفس الشهر وترحيل المبلغ للشهر القادم (أيوة / لا) -->
+        <div id="already-paid-shift-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-rose-500">
+                <div class="bg-rose-600 text-white px-6 py-4 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold">تنبيه: الطالب مسدد لنفس الشهر مسبقاً!</h3>
+                        <p class="text-[11px] font-bold text-rose-100">تجنب تكرار الدفع في نفس الشهر</p>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div id="already-paid-students-list" class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-900 space-y-1 font-bold"></div>
+                    <p id="already-paid-question-text" class="text-base font-extrabold text-slate-900 text-center leading-relaxed">
+                        الطالب مسدد بالفعل لنفس الشهر، عاوز تضيف المبلغ لحساب الطالب للشهر القادم؟
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <button type="button" onclick="handleAlreadyPaidShiftDecision(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                            <span>أيوة (للشهر القادم)</span>
+                        </button>
+                        <button type="button" onclick="handleAlreadyPaidShiftDecision(false)" class="bg-slate-600 hover:bg-slate-700 text-white font-extrabold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-xmark"></i>
+                            <span>لا</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. نافذة إلغاء تجديد اشتراك الشهر (الحالي أو التالي - فردي أو جماعي) -->
+        <div id="undo-renewal-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-rose-200 my-auto">
+                <div class="bg-gradient-to-l from-rose-700 to-rose-600 text-white px-6 py-4 flex justify-between items-center">
+                    <div>
+                        <h3 id="undo-renewal-modal-title" class="text-lg font-extrabold flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> إلغاء تجديد الاشتراك
+                        </h3>
+                        <p id="undo-renewal-subtitle" class="text-[11px] font-bold text-rose-100 mt-0.5">حدد الطلاب الذين تريد التراجع عن تجديد اشتراكهم</p>
+                    </div>
+                    <button type="button" onclick="closeUndoRenewalModal()" class="text-white/80 hover:text-white text-xl">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-50 border border-rose-200 rounded-xl px-4 py-2.5 text-xs">
+                        <span class="font-bold text-rose-900">اختر الطلاب المراد إلغاء تجديدهم:</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="toggleAllUndoRenewalBoxes(true)" class="bg-white hover:bg-rose-100 text-rose-700 border border-rose-300 font-extrabold px-2.5 py-1 rounded-lg transition">تحديد الكل</button>
+                            <button type="button" onclick="toggleAllUndoRenewalBoxes(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-2.5 py-1 rounded-lg transition">إلغاء التحديد</button>
+                        </div>
+                    </div>
+                    <div id="undo-renewal-students-list" class="max-h-64 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50/50"></div>
+                    <div id="undo-renewal-confirm-box" class="hidden bg-amber-50 border-2 border-amber-400 rounded-xl p-4 space-y-3">
+                        <p id="undo-renewal-confirm-text" class="text-sm font-extrabold text-slate-900 text-center">متأكد من إلغاء تجديد الاشتراك للطلاب المحددين؟</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="executeUndoNextMonthRenewals()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow transition">نعم، إلغاء التجديد</button>
+                            <button type="button" onclick="cancelUndoRenewalConfirm()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py-2.5 px-4 rounded-xl text-xs transition">تراجع</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+                        <button type="button" onclick="closeUndoRenewalModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">إغلاق</button>
+                        <button type="button" onclick="promptUndoRenewalConfirm()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash-can-arrow-up"></i> إلغاء التجديد للمحددين
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -1060,7 +1354,7 @@
 
                     if (gateStatus) {
                         gateStatus.className = "mt-3 inline-flex items-center gap-1.5 text-[11px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-full font-bold";
-                        gateStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>متصل بقاعدة الأكاديمية (${(window.db.teachers || []).length} معلم)</span>`;
+                        gateStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>متصل بقاعدة الأكاديمية (${((window.db && window.db.teachers) || []).length} معلم)</span>`;
                     }
 
                     if (typeof window.applySessionUI === 'function') window.applySessionUI();
@@ -1088,10 +1382,12 @@
         }
 
         window.pushToCloud = async function(actorName) {
-            if (!isCloudReady || !cloudDocRef) return;
+            if (!isCloudReady || !cloudDocRef || !window.db) return;
             try {
+                const serializedPayload = JSON.stringify(window.db);
+                if (!serializedPayload) return;
                 await setDoc(cloudDocRef, {
-                    payload: JSON.stringify(window.db),
+                    payload: serializedPayload,
                     lastUpdatedBy: actorName || 'النظام',
                     updatedAt: Date.now()
                 });
@@ -1133,12 +1429,12 @@
         // 1. البيانات الافتراضية وتهيئة المتغيرات
         // ==========================================
         const defaultData = {
-            owner: { name: 'المدير العام للأكاديمية' },
+            owner: { name: 'المدير العام لامتياز أكاديمي' },
             systemLocked: false,
             supervisor: { name: 'المراجع وكبير المحاسبين', active: true },
             authorizedAccountants: [
-                { id: 'ACC1', name: 'محاسب 1 - فرع الدقهلية', phone: '01000000001', active: true, addedAt: '2026-12-01' },
-                { id: 'ACC2', name: 'محاسب 2 - فرع المنصورة', phone: '01000000002', active: true, addedAt: '2026-12-01' }
+                { id: 'ACC1', name: 'محاسب 1 - فرع الدقهلية', phone: '01000000001', password: '1101', signedReceipt: true, signedAt: '2026-12-01', active: true, addedAt: '2026-12-01' },
+                { id: 'ACC2', name: 'محاسب 2 - فرع المنصورة', phone: '01000000002', password: '2202', signedReceipt: true, signedAt: '2026-12-01', active: true, addedAt: '2026-12-01' }
             ],
             passwords: { accountant: '1234', admin: 'admin123', owner: 'owner2026' },
             teachers: [
@@ -1153,12 +1449,12 @@
                 { id: 'G4', teacherId: 'T3', name: 'مجموعة التأسيس (الخميس)', type: 'regular', maxCapacity: 10, createdBy: 'النظام' }
             ],
             students: [
-                { id: 'S1', name: 'يوسف محمد علي', phone: '01099887766', groupId: 'G1', startDate: '2026-12-01', fee: 400, academyPercent: 10, createdBy: 'محاسب 1 - فرع الدقهلية' },
-                { id: 'S2', name: 'مريم خالد إبراهيم', phone: '01055443322', groupId: 'G1', startDate: '2026-12-16', fee: 400, academyPercent: 10, createdBy: 'محاسب 1 - فرع الدقهلية' },
-                { id: 'S3', name: 'عمر حسام الدين', phone: '01144556677', groupId: 'G1', startDate: '2026-12-01', fee: 400, academyPercent: 10, createdBy: 'محاسب 2 - فرع المنصورة' },
-                { id: 'S4', name: 'كريم محمود سعيد', phone: '01288776655', groupId: 'G2', startDate: '2026-12-11', fee: 1200, academyPercent: 15, createdBy: 'محاسب 1 - فرع الدقهلية' },
-                { id: 'S5', name: 'نور الهدى مصطفى', phone: '01511223344', groupId: 'G3', startDate: '2026-12-01', fee: 600, academyPercent: 10, createdBy: 'محاسب 2 - فرع المنصورة' },
-                { id: 'S6', name: 'زياد وائل سامي', phone: '01033221100', groupId: 'G3', startDate: '2026-12-21', fee: 600, academyPercent: 10, createdBy: 'محاسب 2 - فرع المنصورة' }
+                { id: 'S1', name: 'يوسف محمد علي', phone: '01099887766', groupId: 'G1', startDate: '2026-12-01', fee: 400, academyPercent: 10, receiptNumber: 'VF-102030', receiptNotes: 'تحويل مشترك له ولأخته مريم', createdBy: 'محاسب 1 - فرع الدقهلية', createdAt: '2026-12-01' },
+                { id: 'S2', name: 'مريم خالد إبراهيم', phone: '01055443322', groupId: 'G1', startDate: '2026-12-16', fee: 400, academyPercent: 10, receiptNumber: 'VF-102030', receiptNotes: 'تحويل مشترك مع أخيها يوسف', createdBy: 'محاسب 1 - فرع الدقهلية', createdAt: '2026-12-01' },
+                { id: 'S3', name: 'عمر حسام الدين', phone: '01144556677', groupId: 'G1', startDate: '2026-12-01', fee: 400, academyPercent: 10, receiptNumber: 'REC-551', receiptNotes: 'ايصال نقدي فرع المنصورة', createdBy: 'محاسب 2 - فرع المنصورة', createdAt: '2026-12-02' },
+                { id: 'S4', name: 'كريم محمود سعيد', phone: '01288776655', groupId: 'G2', startDate: '2026-12-11', fee: 1200, academyPercent: 15, receiptNumber: 'CHK-8841', receiptNotes: 'شيك بنكي شهر ديسمبر', createdBy: 'محاسب 1 - فرع الدقهلية', createdAt: '2026-12-05' },
+                { id: 'S5', name: 'نور الهدى مصطفى', phone: '01511223344', groupId: 'G3', startDate: '2026-12-01', fee: 600, academyPercent: 10, receiptNumber: 'VF-998877', receiptNotes: '', createdBy: 'محاسب 2 - فرع المنصورة', createdAt: '2026-12-03' },
+                { id: 'S6', name: 'زياد وائل سامي', phone: '01033221100', groupId: 'G3', startDate: '2026-12-21', fee: 600, academyPercent: 10, receiptNumber: '', receiptNotes: '', createdBy: 'محاسب 2 - فرع المنصورة', createdAt: '2026-12-08' }
             ]
         };
 
@@ -1166,12 +1462,20 @@
             const parsed = JSON.parse(oldRaw);
             if (!parsed.passwords) parsed.passwords = { accountant: '1234', admin: 'admin123', owner: 'owner2026' };
             if (!parsed.passwords.owner) parsed.passwords.owner = 'owner2026';
-            if (!parsed.owner) parsed.owner = { name: 'المدير العام للأكاديمية' };
+            if (!parsed.owner) parsed.owner = { name: 'المدير العام لامتياز أكاديمي' };
             if (parsed.systemLocked === undefined) parsed.systemLocked = false;
             if (!parsed.supervisor) parsed.supervisor = { name: 'المراجع وكبير المحاسبين', active: true };
             if (parsed.supervisor.active === undefined) parsed.supervisor.active = true;
             if (!parsed.authorizedAccountants || !Array.isArray(parsed.authorizedAccountants)) {
                 parsed.authorizedAccountants = defaultData.authorizedAccountants;
+            } else {
+                const fallbackPass = (parsed.passwords && parsed.passwords.accountant) || '1234';
+                parsed.authorizedAccountants = parsed.authorizedAccountants.map((acc, index) => ({
+                    ...acc,
+                    password: acc.password ? String(acc.password) : `${fallbackPass}-${index + 1}`,
+                    signedReceipt: Boolean(acc.signedReceipt),
+                    signedAt: acc.signedAt || ''
+                }));
             }
             parsed.teachers = (parsed.teachers || []).map(t => ({
                 ...t,
@@ -1184,6 +1488,9 @@
                 startDate: s.startDate || new Date().toISOString().split('T')[0],
                 fee: Number(s.fee) || 0,
                 academyPercent: s.academyPercent !== undefined ? Number(s.academyPercent) : 10,
+                receiptNumber: s.receiptNumber || '',
+                receiptNotes: s.receiptNotes || '',
+                renewals: Array.isArray(s.renewals) ? s.renewals : [],
                 createdBy: s.createdBy || 'محاسب الفرع'
             }));
             return parsed;
@@ -1198,7 +1505,9 @@
         let billingMode = 'current';
         let selectedBillingMonth = new Date().toISOString().slice(0, 7);
         const todayStr = new Date().toISOString().slice(0, 10);
-
+        let filterPaidPeriod = null; // null | 'current' | 'next'
+        let filterUnpaidPeriod = null; // null | 'current' | 'next'
+        let activeUndoTargetMonth = null;
         function saveDB() {
             window.db = db;
             localStorage.setItem('academy_db_v3', JSON.stringify(db));
@@ -1250,18 +1559,19 @@
                     });
                 if (prevT) teacherSelect.value = prevT;
             }
-
-            // 2. قائمة المحاسبين في شاشة الدخول
+            // 2. قائمة المحاسبين في شاشة الدخول (حسب المحاسبين الحاليين فقط)
             const accSelect = document.getElementById('login-accountant-select');
             if (accSelect) {
                 const prevA = accSelect.value;
                 accSelect.innerHTML = '<option value="">-- اختر اسمك من قائمة المحاسبين --</option>';
                 (db.authorizedAccountants || []).forEach(acc => {
-                    if (acc.active !== false) {
+                    if (acc && acc.active !== false) {
                         accSelect.innerHTML += `<option value="${acc.id}">${acc.name}</option>`;
                     }
                 });
-                if (prevA) accSelect.value = prevA;
+                if (prevA && (db.authorizedAccountants || []).some(a => a.id === prevA && a.active !== false)) {
+                    accSelect.value = prevA;
+                }
             }
 
             const adminPreview = document.getElementById('login-admin-current-name');
@@ -1358,8 +1668,13 @@
                         showToast('تم إيقاف هذا الحساب من قبل المدير العام.', 'error');
                         return;
                     }
-                    if (password !== db.passwords.accountant) {
-                        showToast('كلمة مرور المحاسب الفرعي غير صحيحة!', 'error');
+                    const normalizeDigits = (str) => String(str || '').trim()
+                        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+                    const enteredPass = normalizeDigits(password);
+                    const expectedAccPassword = normalizeDigits(accObj.password || db.passwords.accountant || '');
+                    if (!enteredPass || enteredPass !== expectedAccPassword) {
+                        showToast(`كلمة المرور غير صحيحة لحساب "${accObj.name}"! تأكد من إدخال الرقم السري الخاص بهذا المحاسب فقط.`, 'error');
                         return;
                     }
                     window.currentSession = { role: 'accountant', id: accObj.id, name: accObj.name };
@@ -1678,7 +1993,7 @@
             const [year, month] = selectedMonth.split('-').map(Number);
             const lastDay = new Date(year, month, 0).getDate();
             document.getElementById('sessions-closing-title').textContent = `موعد تقفيل ومحاسبة شهر (${month}/${year}): يوم ${lastDay}/${month}/${year}`;
-            document.getElementById('print-sessions-period').textContent = `عن شهر: ${selectedMonth} | تاريخ الاستخراج: ${todayStr}`;
+            document.getElementById('print-sessions-period').textContent = `عن شهر: ${selectedMonth} | تاريخ الاستخراج: ${todayStr} | امتياز أكاديمي`;
 
             const now = new Date();
             const endOfSelectedMonth = new Date(year, month - 1, lastDay, 23, 59, 59);
@@ -1852,13 +2167,11 @@
             const ownerPass = document.getElementById('setting-owner-pass');
             const adminName = document.getElementById('setting-admin-name');
             const adminPass = document.getElementById('setting-admin-pass');
-            const accPass = document.getElementById('setting-accountant-pass');
 
             if (ownerName && db.owner) ownerName.value = db.owner.name || '';
             if (ownerPass && db.passwords) ownerPass.value = db.passwords.owner || '';
             if (adminName && db.supervisor) adminName.value = db.supervisor.name || '';
             if (adminPass && db.passwords) adminPass.value = db.passwords.admin || '';
-            if (accPass && db.passwords) accPass.value = db.passwords.accountant || '';
 
             const lockBadge = document.getElementById('system-lock-badge');
             const lockBtn = document.getElementById('toggle-global-lock-btn');
@@ -1918,9 +2231,215 @@
             e.preventDefault();
             db.supervisor.name = document.getElementById('setting-admin-name').value.trim();
             db.passwords.admin = document.getElementById('setting-admin-pass').value.trim();
-            db.passwords.accountant = document.getElementById('setting-accountant-pass').value.trim();
             saveDB();
-            showToast('تم حفظ بيانات المحاسب العام وكلمات المرور بنجاح!');
+            showToast('تم حفظ بيانات وكلمة سر المحاسب العام بنجاح!');
+        }
+
+        function generateRandomAccountantPass(targetInputId) {
+            const input = document.getElementById(targetInputId);
+            if (!input) return;
+            const randomPin = Math.floor(100000 + Math.random() * 900000).toString();
+            input.value = randomPin;
+        }
+
+        function handleAddAuthorizedAccountant(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-acc-name').value.trim();
+            const phone = document.getElementById('new-acc-phone').value.trim() || '-';
+            const password = (document.getElementById('new-acc-password')?.value || '').trim();
+            const signedReceipt = Boolean(document.getElementById('new-acc-signed')?.checked);
+
+            if (!name || !password) {
+                showToast('يرجى إدخال اسم المحاسب وكلمة السر الخاصة به.', 'error');
+                return;
+            }
+
+            const duplicatePass = (db.authorizedAccountants || []).find(a => String(a.password).trim() === password);
+            if (duplicatePass) {
+                showToast(`كلمة السر "${password}" مستخدمة بالفعل للمحاسب "${duplicatePass.name}"! اختر رقم سري مختلف لكل محاسب.`, 'error');
+                return;
+            }
+
+            db.authorizedAccountants.push({
+                id: 'ACC' + Date.now().toString().slice(-4),
+                name,
+                phone,
+                password,
+                signedReceipt,
+                signedAt: signedReceipt ? todayStr : '',
+                active: true,
+                addedAt: todayStr
+            });
+            saveDB();
+            e.target.reset();
+            showToast(`تمت إضافة المحاسب "${name}" بكلمة سر مستقلة!`);
+        }
+
+        function toggleAccountantSignature(id) {
+            const idx = db.authorizedAccountants.findIndex(a => a.id === id);
+            if (idx === -1) return;
+            const nextState = !db.authorizedAccountants[idx].signedReceipt;
+            db.authorizedAccountants[idx].signedReceipt = nextState;
+            db.authorizedAccountants[idx].signedAt = nextState ? todayStr : '';
+            saveDB();
+            showToast(nextState ? 'تم توثيق توقيع المحاسب على استلام كلمة السر والمسؤولية.' : 'تم إلغاء حالة التوقيع.');
+        }
+
+        function printAccountantPledge(id) {
+            const acc = (db.authorizedAccountants || []).find(a => a.id === id);
+            if (!acc) return;
+            const pledgeWindow = window.open('', '_blank', 'width=750,height=650');
+            if (!pledgeWindow) {
+                showToast('يرجى السماح بفتح النوافذ المنبثقة لطباعة الإقرار.', 'warning');
+                return;
+            }
+            pledgeWindow.document.write(`
+                <html lang="ar" dir="rtl">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>إقرار استلام كلمة مرور ومسؤولية حساب - ${acc.name}</title>
+                    <style>
+                        body { font-family: Tahoma, Arial, sans-serif; padding: 40px; line-height: 1.9; color: #0f172a; }
+                        .box { border: 2px solid #1e293b; border-radius: 12px; padding: 30px; max-width: 650px; margin: auto; }
+                        h2 { text-align: center; margin-bottom: 5px; color: #1e1b4b; }
+                        .sub { text-align: center; font-size: 13px; color: #475569; margin-bottom: 25px; border-bottom: 1px solid #cbd5e1; padding-bottom: 15px; }
+                        .cred { background: #f8fafc; border: 1px dashed #64748b; padding: 15px; border-radius: 8px; margin: 20px 0; font-size: 15px; }
+                        .signs { display: flex; justify-content: space-between; margin-top: 50px; font-weight: bold; }
+                        @media print { button { display: none; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="box">
+                        <h2>امتياز أكاديمي — الإدارة المالية</h2>
+                        <div class="sub">إقرار استلام كلمة مرور ومسؤولية استخدام النظام المحاسبي</div>
+                        <p>أقر أنا الموقع أدناه / <strong>${acc.name}</strong> (هاتف: <strong>${acc.phone || '-'}</strong>)، بأنني قد استلمت اليوم الموافق <strong>${todayStr}</strong> بيانات الدخول وكلمة السر الشخصية الخاصة بحسابي على منظومة امتياز أكاديمي.</p>
+                        <div class="cred">
+                            <div><strong>اسم الحساب المعتمد:</strong> ${acc.name}</div>
+                            <div><strong>كلمة السر الشخصية المسلمة:</strong> <span style="font-family:monospace;font-size:18px;letter-spacing:2px;">${acc.password}</span></div>
+                        </div>
+                        <p><strong>وأتعهد بالآتي:</strong></p>
+                        <ul>
+                            <li>الحفاظ على سرية كلمة المرور وعدم مشاركتها مع أي زميل أو طرف آخر.</li>
+                            <li>تحمل المسؤولية الكاملة أمام إدارة الأكاديمية عن كافة العمليات المالية والإيصالات والتعديلات التي تُسجّل باسم حسابي.</li>
+                            <li>إبلاغ الإدارة العامة فوراً في حال الاشتباه في انكشاف كلمة السر لتغييرها.</li>
+                        </ul>
+                        <div class="signs">
+                            <div>توقيع المحاسب المستلم:<br><br>.................................</div>
+                            <div>اعتماد المدير العام:<br><br>.................................</div>
+                        </div>
+                        <div style="text-align:center;margin-top:30px;">
+                            <button onclick="window.print()" style="padding:10px 25px;font-size:14px;font-weight:bold;cursor:pointer;">طباعة الإقرار للتوقيع</button>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            pledgeWindow.document.close();
+        }
+
+        function renderAuthorizedAccountantsTable() {
+            const tbody = document.getElementById('authorized-accountants-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            (db.authorizedAccountants || []).forEach(acc => {
+                const isActive = acc.active !== false;
+                const isSigned = Boolean(acc.signedReceipt);
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3">
+                            <div class="font-bold text-slate-800">${acc.name}</div>
+                            <div class="font-mono text-[11px] text-slate-500">${acc.phone || '-'}</div>
+                        </td>
+                        <td class="p-3">
+                            <span class="bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold tracking-wider">
+                                ${acc.password || '-'}
+                            </span>
+                        </td>
+                        <td class="p-3 text-center">
+                            <div class="flex flex-col items-center gap-1">
+                                <button type="button" onclick="toggleAccountantSignature('${acc.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${isSigned ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-100 text-amber-900 border border-amber-300'}">
+                                    ${isSigned ? `<i class="fa-solid fa-signature ml-1"></i>موقّع (${acc.signedAt || 'مؤكد'})` : `<i class="fa-regular fa-clock ml-1"></i>بانتظار التوقيع`}
+                                </button>
+                                <button type="button" onclick="printAccountantPledge('${acc.id}')" class="text-[10px] font-bold text-indigo-600 hover:underline">
+                                    <i class="fa-solid fa-print ml-0.5"></i>طباعة إقرار الاستلام
+                                </button>
+                            </div>
+                        </td>
+                        <td class="p-3 text-center">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${isActive ? 'نشط' : 'موقوف'}
+                            </span>
+                        </td>
+                        <td class="p-3 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button onclick="toggleAccountantStatus('${acc.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${isActive ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                                    ${isActive ? 'إيقاف' : 'تفعيل'}
+                                </button>
+                                <button onclick="openEditAccountantModal('${acc.id}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteAuthorizedAccountant('${acc.id}')" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg" title="حذف"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function toggleAccountantStatus(id) {
+            const idx = db.authorizedAccountants.findIndex(a => a.id === id);
+            if (idx === -1) return;
+            db.authorizedAccountants[idx].active = !(db.authorizedAccountants[idx].active !== false);
+            saveDB();
+            showToast('تم تحديث حالة المحاسب.');
+        }
+
+        function openEditAccountantModal(id) {
+            const acc = db.authorizedAccountants.find(a => a.id === id);
+            if (!acc) return;
+            document.getElementById('edit-acc-id').value = acc.id;
+            document.getElementById('edit-acc-name').value = acc.name;
+            document.getElementById('edit-acc-phone').value = acc.phone === '-' ? '' : acc.phone;
+            document.getElementById('edit-acc-password').value = acc.password || '';
+            document.getElementById('edit-acc-signed').checked = Boolean(acc.signedReceipt);
+            document.getElementById('edit-accountant-modal').classList.remove('hidden');
+        }
+
+        function closeEditAccountantModal() {
+            document.getElementById('edit-accountant-modal').classList.add('hidden');
+        }
+
+        function handleUpdateAuthorizedAccountant(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-acc-id').value;
+            const name = document.getElementById('edit-acc-name').value.trim();
+            const phone = document.getElementById('edit-acc-phone').value.trim() || '-';
+            const password = (document.getElementById('edit-acc-password')?.value || '').trim();
+            const signedReceipt = Boolean(document.getElementById('edit-acc-signed')?.checked);
+
+            if (!password) {
+                showToast('يرجى إدخال كلمة السر الخاصة بالمحاسب.', 'error');
+                return;
+            }
+
+            const duplicatePass = (db.authorizedAccountants || []).find(a => a.id !== id && String(a.password).trim() === password);
+            if (duplicatePass) {
+                showToast(`كلمة السر "${password}" مستخدمة بالفعل للمحاسب "${duplicatePass.name}"!`, 'error');
+                return;
+            }
+
+            const idx = db.authorizedAccountants.findIndex(a => a.id === id);
+            if (idx === -1) return;
+            const prevSignedAt = db.authorizedAccountants[idx].signedAt;
+            db.authorizedAccountants[idx] = {
+                ...db.authorizedAccountants[idx],
+                name,
+                phone,
+                password,
+                signedReceipt,
+                signedAt: signedReceipt ? (prevSignedAt || todayStr) : ''
+            };
+            saveDB();
+            closeEditAccountantModal();
+            showToast('تم تحديث بيانات وكلمة سر المحاسب بنجاح!');
         }
 
         function handleAddAuthorizedAccountant(e) {
@@ -1995,12 +2514,37 @@
             const id = document.getElementById('edit-acc-id').value;
             const name = document.getElementById('edit-acc-name').value.trim();
             const phone = document.getElementById('edit-acc-phone').value.trim() || '-';
+            const rawPassword = (document.getElementById('edit-acc-password')?.value || '').trim();
+            const password = rawPassword
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+            const signedReceipt = Boolean(document.getElementById('edit-acc-signed')?.checked);
+
+            if (!password) {
+                showToast('يرجى إدخال كلمة السر الخاصة بالمحاسب.', 'error');
+                return;
+            }
+
+            const duplicatePass = (db.authorizedAccountants || []).find(a => a.id !== id && String(a.password).trim() === password);
+            if (duplicatePass) {
+                showToast(`كلمة السر "${password}" مستخدمة بالفعل للمحاسب "${duplicatePass.name}"!`, 'error');
+                return;
+            }
+
             const idx = db.authorizedAccountants.findIndex(a => a.id === id);
             if (idx === -1) return;
-            db.authorizedAccountants[idx] = { ...db.authorizedAccountants[idx], name, phone };
+            const prevSignedAt = db.authorizedAccountants[idx].signedAt;
+            db.authorizedAccountants[idx] = {
+                ...db.authorizedAccountants[idx],
+                name,
+                phone,
+                password,
+                signedReceipt,
+                signedAt: signedReceipt ? (prevSignedAt || todayStr) : ''
+            };
             saveDB();
             closeEditAccountantModal();
-            showToast('تم تحديث بيانات المحاسب بنجاح!');
+            showToast(`تم تحديث بيانات وكلمة سر المحاسب "${name}" بنجاح!`);
         }
 
         function deleteAuthorizedAccountant(id) {
@@ -2030,31 +2574,49 @@
 
             let remainingSessions = totalSessions;
             let isFirstMonthPartial = false;
+            let currentMonthDue = 0;
 
-            if (student.startDate) {
-                const startMonthStr = student.startDate.slice(0, 7);
-                if (startMonthStr === activeMonth) {
-                    const parts = student.startDate.split('-');
-                    if (parts.length === 3) {
-                        const year = parseInt(parts[0], 10);
-                        const month = parseInt(parts[1], 10);
-                        const day = parseInt(parts[2], 10);
-                        const daysInMonth = new Date(year, month, 0).getDate();
-                        const remainingDaysRatio = Math.max(0, (daysInMonth - day + 1) / daysInMonth);
-                        remainingSessions = Math.max(1, Math.min(totalSessions, Math.round(remainingDaysRatio * totalSessions)));
-                        isFirstMonthPartial = remainingSessions < totalSessions;
-                    }
-                } else if (startMonthStr > activeMonth) {
-                    remainingSessions = 0;
+            const startMonthStr = student.startDate ? student.startDate.slice(0, 7) : '';
+            const renewalForActiveMonth = Array.isArray(student.renewals)
+                ? student.renewals.find(r => r.month === activeMonth)
+                : null;
+            const hasNoteTagForMonth = String(student.receiptNotes || '').includes(`[تجديد ${activeMonth}]`);
+
+            if (renewalForActiveMonth) {
+                // الطالب مجدد اشتراكه لهذا الشهر بمبلغ محدد
+                currentMonthDue = Number(renewalForActiveMonth.amount) || 0;
+                remainingSessions = totalSessions;
+            } else if (hasNoteTagForMonth) {
+                currentMonthDue = fullMonthlyFee;
+                remainingSessions = totalSessions;
+            } else if (startMonthStr === activeMonth) {
+                // طالب جديد بدأ في نفس الشهر المختار
+                const parts = student.startDate.split('-');
+                if (parts.length === 3) {
+                    const year = parseInt(parts[0], 10);
+                    const month = parseInt(parts[1], 10);
+                    const day = parseInt(parts[2], 10);
+                    const daysInMonth = new Date(year, month, 0).getDate();
+                    const remainingDaysRatio = Math.max(0, (daysInMonth - day + 1) / daysInMonth);
+                    remainingSessions = Math.max(1, Math.min(totalSessions, Math.round(remainingDaysRatio * totalSessions)));
+                    isFirstMonthPartial = remainingSessions < totalSessions;
                 }
+                currentMonthDue = (fullMonthlyFee / totalSessions) * remainingSessions;
+            } else if (startMonthStr && startMonthStr < activeMonth) {
+                // طالب قديم من شهر سابق ولم يجدد اشتراكه في الشهر الحالي بعد -> المسدد للشهر الحالي = 0
+                remainingSessions = 0;
+                currentMonthDue = 0;
+            } else if (startMonthStr && startMonthStr > activeMonth) {
+                remainingSessions = 0;
+                currentMonthDue = 0;
             }
 
-            const currentMonthDue = (fullMonthlyFee / totalSessions) * remainingSessions;
-            const currentAcademyCut = (currentMonthDue * academyPercent) / 100;
-            const currentTeacherNet = currentMonthDue - currentAcademyCut;
+            // حساب النسب بدقة تامة (بدون تقريب مبكر يسبب فرقاً في التوتال)
+            const currentAcademyCut = Math.round(((currentMonthDue * academyPercent) / 100) * 100) / 100;
+            const currentTeacherNet = Math.round((currentMonthDue - currentAcademyCut) * 100) / 100;
 
-            const nextAcademyCut = (fullMonthlyFee * academyPercent) / 100;
-            const nextTeacherNet = fullMonthlyFee - nextAcademyCut;
+            const nextAcademyCut = Math.round(((fullMonthlyFee * academyPercent) / 100) * 100) / 100;
+            const nextTeacherNet = Math.round((fullMonthlyFee - nextAcademyCut) * 100) / 100;
 
             return {
                 totalSessions,
@@ -2068,6 +2630,11 @@
                 nextAcademyCut,
                 nextTeacherNet
             };
+        }
+
+        function formatMoneyExact(val) {
+            const num = Math.round((Number(val) || 0) * 100) / 100;
+            return Number.isInteger(num) ? `${num}` : num.toFixed(2);
         }
 
         function setBillingMode(mode) {
@@ -2280,19 +2847,30 @@
         }
 
         function calculateLiveFeePreview() {
-            const fee = parseFloat(document.getElementById('student-fee').value) || 0;
-            const percent = parseFloat(document.getElementById('student-academy-percent').value) || 0;
-            const startDate = document.getElementById('student-start-date').value;
-            const teacherId = document.getElementById('student-teacher-select').value;
+            const feeEl = document.getElementById('student-fee');
+            const percentEl = document.getElementById('student-academy-percent');
+            const startDateEl = document.getElementById('student-start-date');
+            const teacherIdEl = document.getElementById('student-teacher-select');
+            if (!feeEl || !percentEl || !startDateEl || !teacherIdEl) return;
+
+            const fee = parseFloat(feeEl.value) || 0;
+            const percent = parseFloat(percentEl.value) || 0;
+            const startDate = startDateEl.value;
+            const teacherId = teacherIdEl.value;
             const teacher = db.teachers.find(t => t.id === teacherId);
 
             const previewMonth = startDate ? startDate.slice(0, 7) : selectedBillingMonth;
             const billing = calculateStudentBilling({ fee, academyPercent: percent, startDate }, teacher, previewMonth);
-            document.getElementById('preview-remaining-sessions').textContent = `${billing.remainingSessions} من ${billing.totalSessions} حصص`;
-            document.getElementById('preview-current-due').textContent = `${billing.currentMonthDue.toFixed(0)} ج.م`;
-            document.getElementById('preview-next-due').textContent = `${billing.fullMonthlyFee.toFixed(0)} ج.م`;
-            document.getElementById('preview-academy-share').textContent = `${billing.currentAcademyCut.toFixed(0)} ج.م`;
-            document.getElementById('preview-teacher-share').textContent = `${billing.currentTeacherNet.toFixed(0)} ج.م`;
+            const remEl = document.getElementById('preview-remaining-sessions');
+            const curEl = document.getElementById('preview-current-due');
+            const nextEl = document.getElementById('preview-next-due');
+            const acEl = document.getElementById('preview-academy-share');
+            const trEl = document.getElementById('preview-teacher-share');
+            if (remEl) remEl.textContent = `${billing.remainingSessions} من ${billing.totalSessions} حصص`;
+            if (curEl) curEl.textContent = `${billing.currentMonthDue.toFixed(0)} ج.م`;
+            if (nextEl) nextEl.textContent = `${billing.fullMonthlyFee.toFixed(0)} ج.م`;
+            if (acEl) acEl.textContent = `${billing.currentAcademyCut.toFixed(0)} ج.م`;
+            if (trEl) trEl.textContent = `${billing.currentTeacherNet.toFixed(0)} ج.م`;
         }
 
         function handleAddStudent(e) {
@@ -2303,11 +2881,24 @@
             const groupId = document.getElementById('student-group-select').value;
             const fee = parseFloat(document.getElementById('student-fee').value) || 0;
             const academyPercent = parseFloat(document.getElementById('student-academy-percent').value) || 0;
+            const receiptNumber = (document.getElementById('student-receipt-number')?.value || '').trim();
+            const receiptNotes = (document.getElementById('student-receipt-notes')?.value || '').trim();
 
             const group = db.groups.find(g => g.id === groupId);
             if (!group) {
                 showToast('يرجى اختيار مجموعة صالحة.', 'error');
                 return;
+            }
+
+            // التحقق من تكرار رقم الإيصال قبل الحفظ
+            if (receiptNumber) {
+                const existingMatches = findStudentsByReceipt(receiptNumber);
+                const allowDup = document.getElementById('allow-duplicate-receipt-checkbox')?.checked;
+                if (existingMatches.length > 0 && !allowDup) {
+                    checkAddStudentReceiptDuplicate();
+                    showToast(`رقم الإيصال "${receiptNumber}" مسجل مسبقاً! فعّل خيار السماح إذا كان يخص إخوة مشتركين.`, 'error');
+                    return;
+                }
             }
 
             const currentCount = db.students.filter(s => s.groupId === groupId).length;
@@ -2318,6 +2909,34 @@
 
             const creatorName = window.currentSession ? window.currentSession.name : 'محاسب الفرع';
             const nowTime = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+            const startMonthStr = (startDate || todayStr).slice(0, 7);
+
+            // فحص إذا كان الطالب مسجلاً مسبقاً ومسدد لنفس الشهر
+            const existingSameStudent = (db.students || []).find(s =>
+                s.name.trim().toLowerCase() === name.toLowerCase() &&
+                s.groupId === groupId &&
+                isStudentPaidForMonth(s, startMonthStr)
+            );
+
+            if (existingSameStudent) {
+                const nextMonthStr = getNextMonthStr(startMonthStr);
+                pendingAlreadyPaidShift = {
+                    type: 'new_payment_for_existing',
+                    studentId: existingSameStudent.id,
+                    studentName: existingSameStudent.name,
+                    currentMonth: startMonthStr,
+                    nextMonth: nextMonthStr,
+                    amount: fee,
+                    receiptNumber: receiptNumber || existingSameStudent.receiptNumber || 'بدون إيصال',
+                    receiptNotes: receiptNotes || `سداد إضافي مرحّل لشهر ${nextMonthStr}`
+                };
+                openAlreadyPaidShiftModal(
+                    [existingSameStudent.name],
+                    startMonthStr,
+                    nextMonthStr
+                );
+                return;
+            }
 
             db.students.push({
                 id: 'S' + Date.now().toString().slice(-5),
@@ -2327,6 +2946,9 @@
                 startDate,
                 fee,
                 academyPercent,
+                receiptNumber,
+                receiptNotes,
+                renewals: [],
                 createdBy: creatorName,
                 createdAt: nowTime
             });
@@ -2336,9 +2958,637 @@
             const dateInput = document.getElementById('student-start-date');
             if (dateInput) dateInput.valueAsDate = new Date();
             document.getElementById('student-academy-percent').value = 10;
+            const dupAlert = document.getElementById('add-receipt-duplicate-alert');
+            if (dupAlert) dupAlert.classList.add('hidden');
+            const dupCheck = document.getElementById('allow-duplicate-receipt-checkbox');
+            if (dupCheck) dupCheck.checked = false;
             updateAvailableGroupsForStudent();
             calculateLiveFeePreview();
-            showToast(`تم تسجيل الطالب "${name}" واعتماد حسابه المالي!`);
+            showToast(`تم تسجيل الطالب "${name}" واعتماد حسابه وإيصاله!`);
+        }
+
+        // ==========================================
+        // نظام إدارة الإيصالات وكشف التكرار وربط الإخوة
+        // ==========================================
+        function normalizeReceipt(val) {
+            return String(val || '').trim().toLowerCase().replace(/\s+/g, '');
+        }
+
+        function findStudentsByReceipt(receiptNum, excludeStudentId = null) {
+            const target = normalizeReceipt(receiptNum);
+            if (!target) return [];
+            return (db.students || []).filter(s =>
+                s.id !== excludeStudentId &&
+                s.receiptNumber &&
+                normalizeReceipt(s.receiptNumber) === target
+            );
+        }
+
+        function isStudentPaidForMonth(student, targetMonth) {
+            if (!student || !targetMonth) return false;
+            if (Array.isArray(student.renewals) && student.renewals.some(r => r.month === targetMonth)) {
+                return true;
+            }
+            if (student.startDate && student.startDate.slice(0, 7) === targetMonth && Number(student.fee) > 0) {
+                return true;
+            }
+            const noteStr = String(student.receiptNotes || '');
+            if (noteStr.includes(`[تجديد ${targetMonth}]`)) {
+                return true;
+            }
+            return false;
+        }
+
+        let pendingAlreadyPaidShift = null;
+
+        function openAlreadyPaidShiftModal(studentNames, currentMonth, nextMonth) {
+            const listEl = document.getElementById('already-paid-students-list');
+            const qEl = document.getElementById('already-paid-question-text');
+            if (listEl) {
+                listEl.innerHTML = studentNames.map(n => `<div>• <strong>${n}</strong> — مسدد بالفعل لشهر (${currentMonth})</div>`).join('');
+            }
+            if (qEl) {
+                qEl.textContent = `الطالب مسدد بالفعل لشهر (${currentMonth})، عاوز تضيف المبلغ لحساب الطالب للشهر القادم (${nextMonth})؟`;
+            }
+            document.getElementById('already-paid-shift-modal').classList.remove('hidden');
+        }
+
+        function handleAlreadyPaidShiftDecision(isYes) {
+            document.getElementById('already-paid-shift-modal').classList.add('hidden');
+            if (!isYes || !pendingAlreadyPaidShift) {
+                pendingAlreadyPaidShift = null;
+                showToast('تم إلغاء إضافة المبلغ دون تكرار السداد.', 'warning');
+                return;
+            }
+
+            const payload = pendingAlreadyPaidShift;
+            pendingAlreadyPaidShift = null;
+            const modifierName = window.currentSession ? window.currentSession.name : 'محاسب الفرع';
+            const nowTime = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+
+            if (payload.type === 'new_payment_for_existing') {
+                const nextMonth = payload.nextMonth;
+                db.students = db.students.map(s => {
+                    if (s.id !== payload.studentId) return s;
+                    const existingRenewals = Array.isArray(s.renewals) ? s.renewals : [];
+                    return {
+                        ...s,
+                        fee: payload.amount,
+                        receiptNumber: payload.receiptNumber,
+                        receiptNotes: `[تجديد ${nextMonth}] ${payload.receiptNotes}`,
+                        renewals: [
+                            ...existingRenewals,
+                            {
+                                id: 'RNW' + Date.now().toString().slice(-5) + '_' + s.id,
+                                month: targetMonth,
+                                amount: renewalAmount,
+                                previousFee: Number(s.fee) || 0,
+                                previousReceiptNumber: s.receiptNumber || '',
+                                previousReceiptNotes: s.receiptNotes || '',
+                                receiptNumber,
+                                notes: receiptNotes,
+                                renewedBy: modifierName,
+                                renewedAt: nowTime
+                            }
+                        ],
+                        lastModifiedBy: modifierName,
+                        lastModifiedAt: nowTime
+                    };
+                });
+
+                saveDB();
+                closeBulkReceiptModal();
+                verifyReceiptLiveLookup();
+                showToast(`تم ترحيل وإضافة المبلغ للشهر القادم (${nextMonth}) لعدد (${shiftIdsSet.size}) طالب بنجاح!`);
+            }
+        }
+
+        function checkAddStudentReceiptDuplicate() {
+            const input = document.getElementById('student-receipt-number');
+            const alertBox = document.getElementById('add-receipt-duplicate-alert');
+            const detailsBox = document.getElementById('add-receipt-duplicate-details');
+            const checkbox = document.getElementById('allow-duplicate-receipt-checkbox');
+            if (!input || !alertBox) return;
+
+            const matches = findStudentsByReceipt(input.value);
+            if (matches.length > 0) {
+                alertBox.classList.remove('hidden');
+                detailsBox.innerHTML = formatReceiptMatchesHTML(matches);
+            } else {
+                alertBox.classList.add('hidden');
+                if (checkbox) checkbox.checked = false;
+            }
+        }
+
+        function formatReceiptMatchesHTML(matches) {
+            return matches.map(m => {
+                const grp = (db.groups || []).find(g => g.id === m.groupId);
+                const tch = grp ? (db.teachers || []).find(t => t.id === grp.teacherId) : null;
+                return `<div>• <strong>${m.name}</strong> — مادة: ${tch ? tch.subject : '-'} | تاريخ: ${m.createdAt || m.startDate || '-'} | المحاسب: ${m.createdBy || '-'} ${m.receiptNotes ? `(${m.receiptNotes})` : ''}</div>`;
+            }).join('');
+        }
+
+        function checkEditStudentReceiptDuplicate() {
+            const input = document.getElementById('edit-student-receipt');
+            const editingId = document.getElementById('edit-student-id').value;
+            const alertBox = document.getElementById('edit-receipt-duplicate-alert');
+            const detailsBox = document.getElementById('edit-receipt-duplicate-details');
+            const checkbox = document.getElementById('edit-allow-duplicate-receipt');
+            if (!input || !alertBox) return;
+
+            const matches = findStudentsByReceipt(input.value, editingId);
+            if (matches.length > 0) {
+                alertBox.classList.remove('hidden');
+                detailsBox.innerHTML = formatReceiptMatchesHTML(matches);
+            } else {
+                alertBox.classList.add('hidden');
+                if (checkbox) checkbox.checked = false;
+            }
+        }
+
+        function verifyReceiptLiveLookup() {
+            const input = document.getElementById('quick-receipt-verify-input');
+            const resultBox = document.getElementById('quick-receipt-verify-result');
+            if (!input || !resultBox) return;
+
+            const query = normalizeReceipt(input.value);
+            if (!query) {
+                resultBox.classList.add('hidden');
+                return;
+            }
+
+            resultBox.classList.remove('hidden');
+            const matches = (db.students || []).filter(s =>
+                s.receiptNumber && normalizeReceipt(s.receiptNumber).includes(query)
+            );
+
+            if (matches.length === 0) {
+                resultBox.className = 'rounded-xl p-3.5 text-xs bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 flex items-center gap-2';
+                resultBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-300 text-base"></i><span><strong>إيصال جديد غير مسجل مسبقاً:</strong> لم يتم العثور على أي طالب مسجل برقم الإيصال "${input.value.trim()}". يمكنك اعتماده بأمان.</span>`;
+            } else {
+                const rows = matches.map(m => {
+                    const grp = (db.groups || []).find(g => g.id === m.groupId);
+                    const tch = grp ? (db.teachers || []).find(t => t.id === grp.teacherId) : null;
+                    return `<li class="py-1 border-b border-rose-400/20 last:border-0">
+                        <strong class="text-amber-300">${m.name}</strong> — رقم الإيصال: <span class="font-mono bg-white/10 px-1.5 py-0.5 rounded">${m.receiptNumber}</span>
+                        | المادة: ${tch ? tch.subject : '-'} | تاريخ التسجيل: ${m.createdAt || m.startDate || '-'} | المحاسب: ${m.createdBy || '-'}
+                        ${m.receiptNotes ? `<br><span class="text-indigo-200">ملاحظة: ${m.receiptNotes}</span>` : ''}
+                    </li>`;
+                }).join('');
+
+                resultBox.className = 'rounded-xl p-3.5 text-xs bg-rose-500/25 border border-rose-400/50 text-white space-y-1.5';
+                resultBox.innerHTML = `
+                    <div class="font-extrabold text-amber-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>تحذير: تم العثور على (${matches.length}) سجل مسجل بهذا الإيصال مسبقاً!</span>
+                    </div>
+                    <ul class="pr-4 list-disc space-y-1">${rows}</ul>
+                `;
+            }
+        }
+
+        function openBulkReceiptModal() {
+            document.getElementById('bulk-receipt-number').value = '';
+            const nextMonth = getNextMonthStr(selectedBillingMonth);
+            document.getElementById('bulk-renewal-month').value = nextMonth;
+            document.getElementById('bulk-receipt-notes').value = `تجديد اشتراك شهر ${nextMonth}`;
+            document.getElementById('bulk-student-filter').value = '';
+            document.getElementById('bulk-receipt-warning').classList.add('hidden');
+            renderBulkStudentsChecklist();
+            document.getElementById('bulk-receipt-modal').classList.remove('hidden');
+        }
+
+        function getNextMonthStr(ymStr) {
+            const parts = String(ymStr || '').split('-').map(Number);
+            if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+                let y = parts[0];
+                let m = parts[1] + 1;
+                if (m > 12) {
+                    m = 1;
+                    y += 1;
+                }
+                return `${y}-${String(m).padStart(2, '0')}`;
+            }
+            const now = new Date();
+            now.setMonth(now.getMonth() + 1);
+            return now.toISOString().slice(0, 7);
+        }
+
+        function selectAllStudentsForRenewal() {
+            document.querySelectorAll('input[name="bulk-student-cb"]').forEach(cb => {
+                cb.checked = true;
+                const amtEl = document.getElementById(`bulk-amount-${cb.value}`);
+                if (amtEl) {
+                    amtEl.disabled = false;
+                    const prevFee = parseFloat(amtEl.dataset.prevFee) || 0;
+                    if (amtEl.value === '' || amtEl.value === undefined) {
+                        amtEl.value = prevFee;
+                    }
+                }
+            });
+            updateBulkSelectedCount();
+            showToast('تم تحديد جميع الطلاب وتعبئة مبالغهم السابقة تلقائياً للشهر القادم!');
+        }
+
+        function clearAllStudentsRenewalSelection() {
+            document.querySelectorAll('input[name="bulk-student-cb"]').forEach(cb => {
+                cb.checked = false;
+                const amtEl = document.getElementById(`bulk-amount-${cb.value}`);
+                if (amtEl) amtEl.disabled = true;
+            });
+            updateBulkSelectedCount();
+        }
+
+        function removeStudentFromRenewalList(studentId) {
+            const st = (db.students || []).find(s => s.id === studentId);
+            db.students = (db.students || []).filter(s => s.id !== studentId);
+            saveDB();
+            renderBulkStudentsChecklist();
+            showToast(`تم حذف الطالب "${st ? st.name : ''}" لأنه لن يجدد الاشتراك.`, 'warning');
+        }
+
+        function closeBulkReceiptModal() {
+            document.getElementById('bulk-receipt-modal').classList.add('hidden');
+        }
+
+        function checkBulkReceiptDuplicate() {
+            const num = document.getElementById('bulk-receipt-number').value;
+            const warn = document.getElementById('bulk-receipt-warning');
+            const matches = findStudentsByReceipt(num);
+            if (matches.length > 0) {
+                warn.classList.remove('hidden');
+                warn.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation ml-1"></i>ملاحظة:</strong> هذا الإيصال ظهر سابقاً مع (${matches.length}) طالب: ${matches.map(m => m.name).join('، ')}. إذا كان إيصالاً جديداً للإخوة فتأكد من عدم تكراره بالخطأ.`;
+            } else {
+                warn.classList.add('hidden');
+            }
+        }
+
+        function onBulkStudentToggle(studentId, prevFee) {
+            const cb = document.querySelector(`input[name="bulk-student-cb"][value="${studentId}"]`);
+            const amountInput = document.getElementById(`bulk-amount-${studentId}`);
+            if (cb && amountInput) {
+                amountInput.disabled = !cb.checked;
+                if (cb.checked && (amountInput.value === '' || amountInput.value === undefined)) {
+                    amountInput.value = Number(prevFee) || 0;
+                }
+            }
+            updateBulkSelectedCount();
+        }
+
+        function renderBulkStudentsChecklist() {
+            const container = document.getElementById('bulk-students-checklist');
+            const filter = (document.getElementById('bulk-student-filter')?.value || '').trim().toLowerCase();
+            if (!container) return;
+
+            // حفظ القيم والمحددات الحالية أثناء الفلترة بالبحث
+            const existingState = {};
+            document.querySelectorAll('input[name="bulk-student-cb"]').forEach(cb => {
+                const sid = cb.value;
+                const amtEl = document.getElementById(`bulk-amount-${sid}`);
+                existingState[sid] = {
+                    checked: cb.checked,
+                    amount: amtEl ? amtEl.value : ''
+                };
+            });
+
+            const filtered = (db.students || []).filter(s =>
+                !filter || s.name.toLowerCase().includes(filter) || (s.phone && s.phone.includes(filter))
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="p-4 text-center text-xs text-slate-400">لا يوجد طلاب مسجلون مطابقون للبحث.</p>`;
+                updateBulkSelectedCount();
+                return;
+            }
+
+            container.innerHTML = filtered.map(s => {
+                const grp = (db.groups || []).find(g => g.id === s.groupId);
+                const tch = grp ? (db.teachers || []).find(t => t.id === grp.teacherId) : null;
+                const renewalsCount = (s.renewals || []).length;
+                const prevFee = Number(s.fee) || 0;
+                const saved = existingState[s.id];
+                const isChecked = saved ? saved.checked : false;
+                const inputVal = saved && saved.amount !== '' ? saved.amount : prevFee;
+                const renewalMonthVal = document.getElementById('bulk-renewal-month')?.value || getNextMonthStr(selectedBillingMonth);
+                const alreadyPaidThisMonth = isStudentPaidForMonth(s, renewalMonthVal);
+
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 hover:bg-indigo-50/60 transition ${alreadyPaidThisMonth ? 'bg-rose-50/40' : ''}">
+                        <label class="flex items-center gap-3 cursor-pointer flex-grow">
+                            <input type="checkbox" name="bulk-student-cb" value="${s.id}" ${isChecked ? 'checked' : ''} onchange="onBulkStudentToggle('${s.id}', ${prevFee})" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+                            <div>
+                                <span class="block text-xs font-extrabold text-slate-800">
+                                    ${s.name} <span class="text-[10px] text-slate-500 font-bold">(سابقاً: ${prevFee} ج.م)</span>
+                                    ${alreadyPaidThisMonth ? `<span class="bg-rose-100 text-rose-700 border border-rose-300 text-[10px] px-2 py-0.5 rounded-full mr-1">مسدد لشهر ${renewalMonthVal}</span>` : ''}
+                                </span>
+                                <span class="block text-[11px] text-slate-500">${tch ? tch.subject + ' (' + tch.name + ')' : '-'} | ${grp ? grp.name : '-'}</span>
+                                <span class="block text-[10px] text-slate-400">
+                                    ${s.receiptNumber ? `آخر وصل: <strong class="font-mono text-slate-600">${s.receiptNumber}</strong>` : 'بدون وصل سابق'}
+                                    ${renewalsCount > 0 ? ` • تجديدات: ${renewalsCount}` : ''}
+                                </span>
+                            </div>
+                        </label>
+                        <div class="flex items-center gap-2 mr-7 sm:mr-0 shrink-0">
+                            <label for="bulk-amount-${s.id}" class="text-[11px] font-bold text-slate-600">مبلغ التجديد:</label>
+                            <input type="number" id="bulk-amount-${s.id}" data-prev-fee="${prevFee}" min="0" step="any" value="${inputVal}" ${isChecked ? '' : 'disabled'} oninput="updateBulkSelectedCount()" class="w-28 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400 text-xs font-extrabold text-emerald-700 outline-none focus:ring-2 focus:ring-emerald-500">
+                            <span class="text-[11px] font-bold text-slate-500">ج.م</span>
+                            <button type="button" onclick="removeStudentFromRenewalList('${s.id}')" class="text-rose-500 hover:text-rose-700 hover:bg-rose-50 px-2 py-1.5 rounded-lg text-[11px] font-bold transition flex items-center gap-1" title="حذف الطالب لأنه لن يجدد">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>حذف</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            updateBulkSelectedCount();
+        }
+
+        function updateBulkSelectedCount() {
+            const checkedBoxes = Array.from(document.querySelectorAll('input[name="bulk-student-cb"]:checked'));
+            const count = checkedBoxes.length;
+            let totalAmount = 0;
+
+            checkedBoxes.forEach(cb => {
+                const amtEl = document.getElementById(`bulk-amount-${cb.value}`);
+                const val = amtEl && amtEl.value !== '' ? parseFloat(amtEl.value) : (parseFloat(amtEl?.dataset.prevFee) || 0);
+                if (!isNaN(val)) totalAmount += val;
+            });
+
+            const el = document.getElementById('bulk-selected-count');
+            if (el) el.textContent = count;
+            const totalEl = document.getElementById('bulk-total-amount');
+            if (totalEl) totalEl.textContent = `${totalAmount.toFixed(0)} ج.م`;
+        }
+
+        function handleApplyBulkReceipt(e) {
+            e.preventDefault();
+            const receiptNumber = document.getElementById('bulk-receipt-number').value.trim();
+            const renewalMonth = document.getElementById('bulk-renewal-month').value || selectedBillingMonth;
+            const receiptNotes = document.getElementById('bulk-receipt-notes').value.trim();
+            const checkedBoxes = Array.from(document.querySelectorAll('input[name="bulk-student-cb"]:checked'));
+
+            if (checkedBoxes.length === 0) {
+                showToast('يرجى تحديد طالب واحد على الأقل بعلامة (✓) لتجديد اشتراكه.', 'error');
+                return;
+            }
+
+            const renewalMap = {};
+            let totalRenewalAmount = 0;
+            checkedBoxes.forEach(cb => {
+                const sid = cb.value;
+                const amtEl = document.getElementById(`bulk-amount-${sid}`);
+                const rawVal = amtEl ? parseFloat(amtEl.value) : NaN;
+                const prevFee = amtEl ? (parseFloat(amtEl.dataset.prevFee) || 0) : 0;
+                const finalAmt = !isNaN(rawVal) && rawVal >= 0 ? rawVal : prevFee;
+                renewalMap[sid] = finalAmt;
+                totalRenewalAmount += finalAmt;
+            });
+
+            pendingRenewalPayload = {
+                receiptNumber,
+                renewalMonth,
+                receiptNotes,
+                count: checkedBoxes.length,
+                totalRenewalAmount,
+                renewalMap
+            };
+
+            document.getElementById('confirm-renewal-summary').innerHTML = `
+                <div class="flex justify-between"><span>شهر التجديد:</span><strong class="text-indigo-700">${renewalMonth}</strong></div>
+                <div class="flex justify-between"><span>عدد الطلاب المحددين:</span><strong class="text-slate-900">${checkedBoxes.length} طالب</strong></div>
+                <div class="flex justify-between"><span>إجمالي مبلغ التجديد:</span><strong class="text-emerald-700">${totalRenewalAmount.toFixed(0)} ج.م</strong></div>
+                <div class="flex justify-between"><span>رقم الإيصال:</span><strong class="font-mono text-amber-900">${receiptNumber}</strong></div>
+            `;
+            document.getElementById('confirm-renewal-modal').classList.remove('hidden');
+        }
+
+        let pendingRenewalPayload = null;
+
+        function confirmRenewalDecision(isConfirmed) {
+            const modal = document.getElementById('confirm-renewal-modal');
+            if (modal) modal.classList.add('hidden');
+
+            if (!isConfirmed || !pendingRenewalPayload) {
+                pendingRenewalPayload = null;
+                showToast('تم إلغاء عملية تجديد الاشتراك.', 'warning');
+                return;
+            }
+
+            const { receiptNumber, renewalMonth, receiptNotes, count, renewalMap } = pendingRenewalPayload;
+            pendingRenewalPayload = null;
+
+            // فحص إذا كان أي من الطلاب المحددين مسدداً بالفعل لنفس الشهر المختار
+            const alreadyPaidStudents = (db.students || []).filter(s =>
+                Object.prototype.hasOwnProperty.call(renewalMap, s.id) &&
+                isStudentPaidForMonth(s, renewalMonth)
+            );
+
+            if (alreadyPaidStudents.length > 0) {
+                const nextMonth = getNextMonthStr(renewalMonth);
+                pendingAlreadyPaidShift = {
+                    type: 'bulk_renewal_shift',
+                    alreadyPaidStudentIds: alreadyPaidStudents.map(s => s.id),
+                    currentMonth: renewalMonth,
+                    nextMonth,
+                    bulkData: { receiptNumber, renewalMonth, receiptNotes, count, renewalMap }
+                };
+                openAlreadyPaidShiftModal(
+                    alreadyPaidStudents.map(s => s.name),
+                    renewalMonth,
+                    nextMonth
+                );
+                return;
+            }
+
+            const modifierName = window.currentSession ? window.currentSession.name : 'محاسب الفرع';
+            const nowTime = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+
+            db.students = db.students.map(s => {
+                if (!Object.prototype.hasOwnProperty.call(renewalMap, s.id)) return s;
+                const renewalAmount = renewalMap[s.id];
+                const existingRenewals = Array.isArray(s.renewals) ? s.renewals : [];
+                return {
+                    ...s,
+                    fee: renewalAmount,
+                    receiptNumber,
+                    receiptNotes: `[تجديد ${renewalMonth}] ${receiptNotes}`,
+                    renewals: [
+                        ...existingRenewals,
+                        {
+                            id: 'RNW' + Date.now().toString().slice(-5) + '_' + s.id,
+                            month: renewalMonth,
+                            amount: renewalAmount,
+                            previousFee: Number(s.fee) || 0,
+                            previousReceiptNumber: s.receiptNumber || '',
+                            previousReceiptNotes: s.receiptNotes || '',
+                            receiptNumber,
+                            notes: receiptNotes,
+                            renewedBy: modifierName,
+                            renewedAt: nowTime
+                        }
+                    ],
+                    lastModifiedBy: modifierName,
+                    lastModifiedAt: nowTime
+                };
+            });
+
+            saveDB();
+            closeBulkReceiptModal();
+            verifyReceiptLiveLookup();
+            showToast(`تم تجديد الاشتراك لعدد (${count}) طالب عن شهر (${renewalMonth}) وربط الإيصال "${receiptNumber}" بنجاح!`);
+        }
+
+        function openUndoNextMonthRenewalModal(preselectStudentId = null) {
+            openUndoMonthRenewalModal('next', preselectStudentId);
+        }
+
+        function openUndoMonthRenewalModal(period = 'next', preselectStudentId = null) {
+            const targetMonthStr = period === 'current' ? selectedBillingMonth : getNextMonthStr(selectedBillingMonth);
+            const periodLabel = period === 'current' ? 'الشهر الحالي' : 'الشهر التالي';
+            activeUndoTargetMonth = targetMonthStr;
+
+            const renewedStudents = (db.students || []).filter(s => isStudentPaidForMonth(s, targetMonthStr));
+
+            if (renewedStudents.length === 0) {
+                showToast(`لا يوجد طلاب مسددون أو مجددون لـ${periodLabel} (${targetMonthStr}) لإلغاء تجديدهم.`, 'warning');
+                return;
+            }
+
+            const titleEl = document.getElementById('undo-renewal-modal-title');
+            if (titleEl) {
+                titleEl.innerHTML = `<i class="fa-solid fa-rotate-left"></i> إلغاء تجديد اشتراك ${periodLabel}`;
+            }
+
+            const subtitleEl = document.getElementById('undo-renewal-subtitle');
+            if (subtitleEl) {
+                subtitleEl.textContent = `الطلاب المسددون / المجددون لـ${periodLabel} (${targetMonthStr}) — حدد من تريد إلغاء تجديده`;
+            }
+
+            const listEl = document.getElementById('undo-renewal-students-list');
+            if (listEl) {
+                listEl.innerHTML = renewedStudents.map(s => {
+                    const grp = (db.groups || []).find(g => g.id === s.groupId);
+                    const tch = grp ? (db.teachers || []).find(t => t.id === grp.teacherId) : null;
+                    const rnw = Array.isArray(s.renewals) ? s.renewals.find(r => r.month === targetMonthStr) : null;
+                    const isInitialSameMonth = !rnw && s.startDate && s.startDate.slice(0, 7) === targetMonthStr;
+                    const isChecked = !preselectStudentId || preselectStudentId === s.id;
+                    return `
+                        <label class="flex items-center justify-between gap-3 p-3 hover:bg-rose-50/60 cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" name="undo-renewal-cb" value="${s.id}" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500">
+                                <div>
+                                    <span class="block text-xs font-extrabold text-slate-800">${s.name} ${isInitialSameMonth ? '<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded mr-1">اشتراك أول الشهر</span>' : ''}</span>
+                                    <span class="block text-[11px] text-slate-500">${tch ? tch.subject + ' (' + tch.name + ')' : '-'} | ${grp ? grp.name : '-'}</span>
+                                </div>
+                            </div>
+                            <div class="text-left text-xs">
+                                <span class="font-extrabold text-emerald-700 block">${rnw ? rnw.amount : s.fee} ج.م</span>
+                                <span class="text-[10px] font-mono text-slate-500">وصل: ${rnw ? rnw.receiptNumber : (s.receiptNumber || '-')}</span>
+                            </div>
+                        </label>
+                    `;
+                }).join('');
+            }
+
+            cancelUndoRenewalConfirm();
+            document.getElementById('undo-renewal-modal').classList.remove('hidden');
+        }
+
+        function closeUndoRenewalModal() {
+            document.getElementById('undo-renewal-modal').classList.add('hidden');
+            cancelUndoRenewalConfirm();
+        }
+
+        function toggleAllUndoRenewalBoxes(checked) {
+            document.querySelectorAll('input[name="undo-renewal-cb"]').forEach(cb => {
+                cb.checked = checked;
+            });
+        }
+
+        function promptUndoRenewalConfirm() {
+            const selectedBoxes = Array.from(document.querySelectorAll('input[name="undo-renewal-cb"]:checked'));
+            if (selectedBoxes.length === 0) {
+                showToast('يرجى تحديد طالب واحد على الأقل لإلغاء تجديده.', 'error');
+                return;
+            }
+            const targetMonthStr = activeUndoTargetMonth || getNextMonthStr(selectedBillingMonth);
+            const confirmTextEl = document.getElementById('undo-renewal-confirm-text');
+            if (confirmTextEl) {
+                confirmTextEl.textContent = `متأكد من إلغاء تجديد شهر (${targetMonthStr}) لعدد (${selectedBoxes.length}) طالب؟`;
+            }
+            document.getElementById('undo-renewal-confirm-box').classList.remove('hidden');
+        }
+
+        function cancelUndoRenewalConfirm() {
+            const box = document.getElementById('undo-renewal-confirm-box');
+            if (box) box.classList.add('hidden');
+        }
+
+        function executeUndoNextMonthRenewals() {
+            const selectedBoxes = Array.from(document.querySelectorAll('input[name="undo-renewal-cb"]:checked'));
+            if (selectedBoxes.length === 0) return;
+
+            const selectedIds = new Set(selectedBoxes.map(cb => cb.value));
+            const targetMonthStr = activeUndoTargetMonth || getNextMonthStr(selectedBillingMonth);
+            const modifierName = window.currentSession ? window.currentSession.name : 'محاسب الفرع';
+            const nowTime = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+            let revertedCount = 0;
+
+            db.students = db.students.map(s => {
+                if (!selectedIds.has(s.id)) return s;
+
+                const existingRenewals = Array.isArray(s.renewals) ? s.renewals : [];
+                const matchingRenewals = existingRenewals.filter(r => r.month === targetMonthStr);
+                const hasNoteTag = String(s.receiptNotes || '').includes(`[تجديد ${targetMonthStr}]`);
+                const isInitialSameMonth = s.startDate && s.startDate.slice(0, 7) === targetMonthStr && Number(s.fee) > 0;
+
+                if (matchingRenewals.length === 0 && !hasNoteTag && !isInitialSameMonth) return s;
+
+                revertedCount += 1;
+                const firstReverted = matchingRenewals[0] || {};
+                const remainingRenewals = existingRenewals.filter(r => r.month !== targetMonthStr);
+                const latestRemaining = remainingRenewals.length > 0 ? remainingRenewals[remainingRenewals.length - 1] : null;
+
+                let restoredFee = firstReverted.previousFee !== undefined
+                    ? Number(firstReverted.previousFee)
+                    : (latestRemaining ? Number(latestRemaining.amount) : Number(s.fee));
+
+                let restoredReceipt = firstReverted.previousReceiptNumber !== undefined
+                    ? firstReverted.previousReceiptNumber
+                    : (latestRemaining ? latestRemaining.receiptNumber : s.receiptNumber);
+
+                let restoredNotes = firstReverted.previousReceiptNotes !== undefined
+                    ? firstReverted.previousReceiptNotes
+                    : (latestRemaining ? `[تجديد ${latestRemaining.month}] ${latestRemaining.notes || ''}` : s.receiptNotes);
+
+                let updatedStartDate = s.startDate;
+                if (matchingRenewals.length === 0 && !hasNoteTag && isInitialSameMonth) {
+                    // إلغاء سداد طالب مسجل بتاريخ بداية في نفس الشهر الحالي مع الحفاظ على قيمة اشتراكه الشهري الكامل للتجديد لاحقاً
+                    updatedStartDate = '2000-01-01';
+                    restoredReceipt = '';
+                }
+
+                restoredNotes = String(restoredNotes || '')
+                    .replace(`[تجديد ${targetMonthStr}]`, '')
+                    .replace(`تجديد اشتراك شهر ${targetMonthStr}`, '')
+                    .trim();
+
+                return {
+                    ...s,
+                    startDate: updatedStartDate,
+                    fee: restoredFee,
+                    receiptNumber: restoredReceipt,
+                    receiptNotes: restoredNotes,
+                    renewals: remainingRenewals,
+                    lastModifiedBy: `${modifierName} (إلغاء تجديد ${targetMonthStr})`,
+                    lastModifiedAt: nowTime
+                };
+            });
+
+            saveDB();
+            closeUndoRenewalModal();
+            verifyReceiptLiveLookup();
+            showToast(`تم إلغاء تجديد شهر (${targetMonthStr}) لعدد (${revertedCount}) طالب بنجاح!`, 'warning');
         }
 
         function openEditStudentModal(studentId) {
@@ -2349,8 +3599,15 @@
             document.getElementById('edit-student-name').value = st.name;
             document.getElementById('edit-student-phone').value = st.phone === 'غير مسجل' ? '' : st.phone;
             document.getElementById('edit-student-start-date').value = st.startDate || '';
+            document.getElementById('edit-student-receipt').value = st.receiptNumber || '';
+            document.getElementById('edit-student-receipt-notes').value = st.receiptNotes || '';
             document.getElementById('edit-student-fee').value = st.fee;
             document.getElementById('edit-student-percent').value = st.academyPercent !== undefined ? st.academyPercent : 10;
+
+            const editAlert = document.getElementById('edit-receipt-duplicate-alert');
+            if (editAlert) editAlert.classList.add('hidden');
+            const editCheck = document.getElementById('edit-allow-duplicate-receipt');
+            if (editCheck) editCheck.checked = false;
 
             const teacherSelect = document.getElementById('edit-student-teacher');
             teacherSelect.innerHTML = '';
@@ -2408,8 +3665,20 @@
             const phone = document.getElementById('edit-student-phone').value.trim() || 'غير مسجل';
             const startDate = document.getElementById('edit-student-start-date').value;
             const groupId = document.getElementById('edit-student-group').value;
+            const receiptNumber = (document.getElementById('edit-student-receipt')?.value || '').trim();
+            const receiptNotes = (document.getElementById('edit-student-receipt-notes')?.value || '').trim();
             const fee = parseFloat(document.getElementById('edit-student-fee').value) || 0;
             const academyPercent = parseFloat(document.getElementById('edit-student-percent').value) || 0;
+
+            if (receiptNumber) {
+                const matches = findStudentsByReceipt(receiptNumber, id);
+                const allowDup = document.getElementById('edit-allow-duplicate-receipt')?.checked;
+                if (matches.length > 0 && !allowDup) {
+                    checkEditStudentReceiptDuplicate();
+                    showToast(`رقم الإيصال "${receiptNumber}" مسجل لطلاب آخرين! فعّل خيار السماح إذا كان يخص إخوة مشتركين.`, 'error');
+                    return;
+                }
+            }
 
             const idx = db.students.findIndex(s => s.id === id);
             if (idx === -1) return;
@@ -2423,6 +3692,8 @@
                 phone,
                 startDate,
                 groupId,
+                receiptNumber,
+                receiptNotes,
                 fee,
                 academyPercent,
                 lastModifiedBy: modifierName,
@@ -2504,15 +3775,19 @@
 
             if (filterAccSelect) {
                 const val = filterAccSelect.value;
-                const accNames = new Set();
-                (db.authorizedAccountants || []).forEach(a => accNames.add(a.name));
-                db.students.forEach(s => { if (s.createdBy) accNames.add(s.createdBy); });
+                const currentAccs = db.authorizedAccountants || [];
 
-                filterAccSelect.innerHTML = '<option value="all">جميع المحاسبين والفروع</option>';
-                accNames.forEach(name => {
-                    filterAccSelect.innerHTML += `<option value="${name}">${name}</option>`;
+                filterAccSelect.innerHTML = '<option value="all">جميع المحاسبين الحاليين</option>';
+                currentAccs.forEach(acc => {
+                    if (acc && acc.name) {
+                        filterAccSelect.innerHTML += `<option value="${acc.name}">${acc.name}</option>`;
+                    }
                 });
-                if (val) filterAccSelect.value = val;
+                if (val && currentAccs.some(a => a.name === val)) {
+                    filterAccSelect.value = val;
+                } else {
+                    filterAccSelect.value = 'all';
+                }
             }
         }
 
@@ -2535,16 +3810,88 @@
             const searchQuery = (document.getElementById('search-student-input')?.value || '').toLowerCase();
             const accFilterEl = document.getElementById('filter-accountant-select');
             const selectedAcc = accFilterEl ? accFilterEl.value : 'all';
+            const currentMonthStr = selectedBillingMonth;
+            const nextMonthStr = getNextMonthStr(selectedBillingMonth);
             tbody.innerHTML = '';
 
+            const currentMonthRenewedCount = (db.students || []).filter(s =>
+                isStudentPaidForMonth(s, currentMonthStr)
+            ).length;
+
+            const nextMonthRenewedCount = (db.students || []).filter(s =>
+                isStudentPaidForMonth(s, nextMonthStr)
+            ).length;
+
+            const unpaidCurrentCount = (db.students || []).filter(s =>
+                !isStudentPaidForMonth(s, currentMonthStr)
+            ).length;
+
+            const unpaidNextCount = (db.students || []).filter(s =>
+                !isStudentPaidForMonth(s, nextMonthStr)
+            ).length;
+
+            const summaryEl = document.getElementById('next-month-renewals-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML = `مسددون ومجددون: <span class="underline">${currentMonthRenewedCount}</span> للشهر الحالي (${currentMonthStr}) • <span class="underline">${nextMonthRenewedCount}</span> للشهر التالي (${nextMonthStr})`;
+            }
+
+            const unpaidSummaryEl = document.getElementById('unpaid-renewals-summary');
+            if (unpaidSummaryEl) {
+                unpaidSummaryEl.innerHTML = `متبقي لم يجددوا: <span class="underline">${unpaidCurrentCount}</span> للشهر الحالي (${currentMonthStr}) • <span class="underline">${unpaidNextCount}</span> للشهر الجديد (${nextMonthStr})`;
+            }
+
+            const labelPaidCurrBtn = document.getElementById('label-paid-current-month');
+            if (labelPaidCurrBtn) {
+                labelPaidCurrBtn.textContent = `مجددو الحالي (${currentMonthRenewedCount})`;
+            }
+            const labelPaidNextBtn = document.getElementById('label-paid-next-month');
+            if (labelPaidNextBtn) {
+                labelPaidNextBtn.textContent = `مجددو التالي (${nextMonthRenewedCount})`;
+            }
+            const labelCurrBtn = document.getElementById('label-unpaid-current-month');
+            if (labelCurrBtn) {
+                labelCurrBtn.textContent = `لم يجددوا الحالي (${unpaidCurrentCount})`;
+            }
+            const labelNextBtn = document.getElementById('label-unpaid-next-month');
+            if (labelNextBtn) {
+                labelNextBtn.textContent = `لم يجددوا الجديد (${unpaidNextCount})`;
+            }
+
             const filteredStudents = db.students.filter(s => {
-                const matchName = s.name.toLowerCase().includes(searchQuery);
+                const matchName = s.name.toLowerCase().includes(searchQuery) ||
+                                  (s.receiptNumber && s.receiptNumber.toLowerCase().includes(searchQuery)) ||
+                                  (s.receiptNotes && s.receiptNotes.toLowerCase().includes(searchQuery));
                 const matchAcc = selectedAcc === 'all' || s.createdBy === selectedAcc;
-                return matchName && matchAcc;
+
+                let matchPaid = true;
+                if (filterPaidPeriod === 'current') {
+                    matchPaid = isStudentPaidForMonth(s, currentMonthStr);
+                } else if (filterPaidPeriod === 'next') {
+                    matchPaid = isStudentPaidForMonth(s, nextMonthStr);
+                }
+
+                let matchUnpaid = true;
+                if (filterUnpaidPeriod === 'current') {
+                    matchUnpaid = !isStudentPaidForMonth(s, currentMonthStr);
+                } else if (filterUnpaidPeriod === 'next') {
+                    matchUnpaid = !isStudentPaidForMonth(s, nextMonthStr);
+                }
+
+                return matchName && matchAcc && matchPaid && matchUnpaid;
             });
 
             if (filteredStudents.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400">لا يوجد طلاب مطابقين للبحث.</td></tr>`;
+                let emptyMsg = 'لا يوجد طلاب مطابقين للبحث.';
+                if (filterPaidPeriod === 'current') {
+                    emptyMsg = `لا يوجد طلاب مجددون للشهر الحالي (${currentMonthStr}).`;
+                } else if (filterPaidPeriod === 'next') {
+                    emptyMsg = `لا يوجد طلاب تم تجديد اشتراكهم للشهر التالي (${nextMonthStr}).`;
+                } else if (filterUnpaidPeriod === 'current') {
+                    emptyMsg = `جميع الطلاب مسددون ومجددون للشهر الحالي (${currentMonthStr})!`;
+                } else if (filterUnpaidPeriod === 'next') {
+                    emptyMsg = `جميع الطلاب تم تجديد اشتراكهم للشهر الجديد (${nextMonthStr})!`;
+                }
+                tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400 font-bold">${emptyMsg}</td></tr>`;
                 return;
             }
 
@@ -2557,40 +3904,149 @@
                     ? `<span class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded text-[10px] font-bold">برايفت</span>`
                     : `<span class="bg-sky-100 text-sky-800 px-1.5 py-0.5 rounded text-[10px] font-bold">عادية</span>`;
 
+                const nextMonthRenewalObj = Array.isArray(s.renewals) ? s.renewals.find(r => r.month === nextMonthStr) : null;
+                const currentMonthRenewalObj = Array.isArray(s.renewals) ? s.renewals.find(r => r.month === currentMonthStr) : null;
+                const isPaidCurrentMonth = isStudentPaidForMonth(s, currentMonthStr);
+                const isPaidNextMonth = isStudentPaidForMonth(s, nextMonthStr);
+
+                const currentMonthBadge = isPaidCurrentMonth
+                    ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span class="inline-block bg-indigo-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">مجدد للشهر الحالي (${currentMonthStr}): ${currentMonthRenewalObj ? currentMonthRenewalObj.amount : billing.currentMonthDue} ج.م</span>
+                        <button type="button" onclick="openUndoMonthRenewalModal('current', '${s.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full transition" title="إلغاء تجديد الشهر الحالي لهذا الطالب">
+                            <i class="fa-solid fa-rotate-left ml-0.5"></i>إلغاء الحالي
+                        </button>
+                       </div>`
+                    : '';
+
+                const nextMonthBadge = isPaidNextMonth
+                    ? `<div class="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span class="inline-block bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">مجدد للشهر التالي (${nextMonthStr}): ${nextMonthRenewalObj ? nextMonthRenewalObj.amount : s.fee} ج.م</span>
+                        <button type="button" onclick="openUndoMonthRenewalModal('next', '${s.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full transition" title="إلغاء تجديد الشهر التالي لهذا الطالب">
+                            <i class="fa-solid fa-rotate-left ml-0.5"></i>إلغاء التالي
+                        </button>
+                       </div>`
+                    : '';
+
+                const sharedCount = s.receiptNumber ? findStudentsByReceipt(s.receiptNumber, s.id).length : 0;
+                const renewalsCount = Array.isArray(s.renewals) ? s.renewals.length : 0;
+                const receiptCell = s.receiptNumber
+                    ? `<div class="space-y-1">
+                        <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-900 border border-amber-300 px-2 py-0.5 rounded font-mono text-[11px] font-extrabold">
+                            <i class="fa-solid fa-receipt text-amber-600"></i> ${s.receiptNumber}
+                        </span>
+                        ${renewalsCount > 0 ? `<span class="block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded w-fit"><i class="fa-solid fa-rotate ml-0.5"></i>مجدد (${renewalsCount} مرة)</span>` : ''}
+                        ${sharedCount > 0 ? `<span class="block text-[10px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded w-fit"><i class="fa-solid fa-users ml-0.5"></i>مشترك مع ${sharedCount} طالب</span>` : ''}
+                        ${s.receiptNotes ? `<span class="block text-[10px] text-slate-600 max-w-[160px] leading-snug">${s.receiptNotes}</span>` : ''}
+                       </div>`
+                    : `<span class="text-[11px] text-slate-400">بدون إيصال</span>`;
+
                 const modifiedBadge = s.lastModifiedBy
                     ? `<span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded text-[10px] font-bold block mt-1"><i class="fa-solid fa-pen-clip ml-1"></i>آخر تعديل: ${s.lastModifiedBy}</span>`
                     : '';
 
                 tbody.innerHTML += `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="p-3 font-bold text-slate-800">${s.name}</td>
+                    <tr class="hover:bg-slate-50 transition ${nextMonthRenewalObj ? 'bg-emerald-50/30' : ''}">
+                        <td class="p-3 font-bold text-slate-800">
+                            <div>${s.name}</div>
+                            ${!isPaidCurrentMonth ? `<span class="inline-block bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full mt-1">لم يجدد الحالي (${currentMonthStr})</span>` : ''}
+                            ${!isPaidNextMonth ? `<span class="inline-block bg-rose-100 text-rose-800 border border-rose-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full mt-1">لم يجدد الجديد (${nextMonthStr})</span>` : ''}
+                            ${currentMonthBadge}
+                            ${nextMonthBadge}
+                        </td>
                         <td class="p-3 text-slate-600 text-xs font-mono">${s.startDate || '-'}</td>
                         <td class="p-3">
                             <div class="font-bold text-xs text-slate-700">${teacher ? teacher.name : 'غير محدد'}</div>
                             <div class="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">${group ? group.name : '-'} ${badge}</div>
                         </td>
+                        <td class="p-3">${receiptCell}</td>
                         <td class="p-3">
-                            <div class="font-extrabold text-amber-700">${billing.currentMonthDue.toFixed(0)} ج.م</div>
-                            <div class="text-[10px] text-slate-500">(${billing.remainingSessions}/${billing.totalSessions} حصص)</div>
+                            <div class="font-extrabold ${billing.currentMonthDue > 0 ? 'text-amber-700' : 'text-rose-600'}">${formatMoneyExact(billing.currentMonthDue)} ج.م</div>
+                            <div class="text-[10px] text-slate-400 font-bold">(${billing.remainingSessions}/${billing.totalSessions} حصص)</div>
                         </td>
-                        <td class="p-3 font-bold text-slate-700">${billing.fullMonthlyFee.toFixed(0)} ج.م</td>
-                        <td class="p-3 text-rose-600 text-xs font-bold">${billing.currentAcademyCut.toFixed(0)} ج.م <span class="text-slate-400 font-normal">(${billing.academyPercent}%)</span></td>
-                        <td class="p-3 text-emerald-600 font-extrabold">${billing.currentTeacherNet.toFixed(0)} ج.م</td>
-                        <td class="p-3 text-xs">
-                            <div class="bg-slate-100 text-slate-700 px-2 py-1 rounded border border-slate-200">
-                                <span class="font-bold block"><i class="fa-solid fa-user-plus text-indigo-500 ml-1"></i>سجّله: ${s.createdBy || 'غير مسجل'}</span>
-                            </div>
+                        <td class="p-3 font-extrabold text-slate-800">${formatMoneyExact(billing.fullMonthlyFee)} ج.م</td>
+                        <td class="p-3">
+                            <div class="font-bold text-rose-600">${formatMoneyExact(billing.currentAcademyCut)} ج.م</div>
+                            <div class="text-[10px] text-slate-400">(${billing.academyPercent}%)</div>
+                        </td>
+                        <td class="p-3 font-extrabold text-emerald-600">${formatMoneyExact(billing.currentTeacherNet)} ج.م</td>
+                        <td class="p-3">
+                            <div class="font-bold text-rose-600">${billing.currentAcademyCut.toFixed(0)} ج.م</div>
+                            <div class="text-[10px] text-slate-400">(${billing.academyPercent}%)</div>
+                        </td>
+                        <td class="p-3 font-extrabold text-emerald-600">${billing.currentTeacherNet.toFixed(0)} ج.م</td>
+                        <td class="p-3">
+                            <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-bold block"><i class="fa-solid fa-user-plus ml-1 text-indigo-500"></i>سجّله: ${s.createdBy || 'محاسب الفرع'}</span>
                             ${modifiedBadge}
                         </td>
                         <td class="p-3 text-center">
                             <div class="flex items-center justify-center gap-1">
-                                <button onclick="openEditStudentModal('${s.id}')" class="text-indigo-600 hover:bg-indigo-50 p-2 rounded-lg transition" title="تعديل"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button onclick="deleteStudent('${s.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg transition" title="حذف"><i class="fa-solid fa-user-minus"></i></button>
+                                <button onclick="openEditStudentModal('${s.id}')" class="text-indigo-600 hover:bg-indigo-50 p-2 rounded-lg transition" title="تعديل الطالب">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button onclick="deleteStudent('${s.id}')" class="text-rose-500 hover:bg-rose-50 p-2 rounded-lg transition" title="حذف الطالب">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
                             </div>
                         </td>
                     </tr>
                 `;
             });
+        }
+
+        function syncRenewalFilterButtonsUI() {
+            const currPaidBtn = document.getElementById('btn-filter-current-month-renewals');
+            const nextBtn = document.getElementById('btn-filter-next-month-renewals');
+            const currUnpaidBtn = document.getElementById('btn-filter-unpaid-current-month');
+            const nextUnpaidBtn = document.getElementById('btn-filter-unpaid-next-month');
+
+            if (currPaidBtn) {
+                currPaidBtn.className = filterPaidPeriod === 'current'
+                    ? 'bg-indigo-600 text-white border border-indigo-700 font-extrabold px-3 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5'
+                    : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5';
+            }
+            if (nextBtn) {
+                nextBtn.className = filterPaidPeriod === 'next'
+                    ? 'bg-emerald-600 text-white border border-emerald-700 font-extrabold px-3 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5'
+                    : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5';
+            }
+            if (currUnpaidBtn) {
+                currUnpaidBtn.className = filterUnpaidPeriod === 'current'
+                    ? 'bg-amber-600 text-white border border-amber-700 font-extrabold px-3 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5'
+                    : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5';
+            }
+            if (nextUnpaidBtn) {
+                nextUnpaidBtn.className = filterUnpaidPeriod === 'next'
+                    ? 'bg-rose-600 text-white border border-rose-700 font-extrabold px-3 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5'
+                    : 'bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-extrabold px-3 py-2 rounded-xl text-xs transition flex items-center gap-1.5';
+            }
+        }
+
+        function toggleCurrentMonthRenewalsFilter() {
+            filterPaidPeriod = filterPaidPeriod === 'current' ? null : 'current';
+            if (filterPaidPeriod) filterUnpaidPeriod = null;
+            syncRenewalFilterButtonsUI();
+            renderStudentsTable();
+        }
+
+        function toggleNextMonthRenewalsFilter() {
+            filterPaidPeriod = filterPaidPeriod === 'next' ? null : 'next';
+            if (filterPaidPeriod) filterUnpaidPeriod = null;
+            syncRenewalFilterButtonsUI();
+            renderStudentsTable();
+        }
+
+        function toggleUnpaidRenewalsFilter(period) {
+            filterUnpaidPeriod = filterUnpaidPeriod === period ? null : period;
+            if (filterUnpaidPeriod) filterPaidPeriod = null;
+            syncRenewalFilterButtonsUI();
+            renderStudentsTable();
+        }
+
+        function toggleUnpaidRenewalsFilter(period) {
+            filterUnpaidPeriod = filterUnpaidPeriod === period ? null : period;
+            if (filterUnpaidPeriod) filterNextMonthRenewalsOnly = false;
+            syncRenewalFilterButtonsUI();
+            renderStudentsTable();
         }
 
         function clearStudentProfileLookup() {
@@ -2652,14 +4108,24 @@
                             <td class="p-3 font-bold text-indigo-700">${tch ? tch.subject : '-'}</td>
                             <td class="p-3 font-bold text-slate-800">${tch ? tch.name : '-'}</td>
                             <td class="p-3 font-semibold text-slate-700">${grp ? grp.name : '-'}</td>
+                            <td class="p-3 font-mono text-amber-800 font-bold">
+                                ${st.receiptNumber || '-'}
+                                ${st.receiptNotes ? `<span class="block text-[10px] font-sans font-normal text-slate-500">${st.receiptNotes}</span>` : ''}
+                            </td>
+                            <td class="p-3 text-xs">
+                                <div class="font-bold text-slate-700">تاريخ التسجيل/الدفع: <span class="font-mono text-indigo-700">${st.createdAt || st.startDate || '-'}</span></div>
+                                <div class="text-[11px] font-bold text-emerald-700 mt-0.5">شهر الاشتراك الأول: <span class="font-mono">${st.startDate ? st.startDate.slice(0, 7) : '-'}</span></div>
+                                ${Array.isArray(st.renewals) && st.renewals.length > 0 ? `<div class="mt-1 space-y-0.5 border-t border-slate-100 pt-1">${st.renewals.map(r => `<span class="block text-[10px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">• تجديد شهر (${r.month}) | المبلغ: ${r.amount} ج.م | وصل: ${r.receiptNumber || '-'} | بتاريخ: ${r.renewedAt || '-'}</span>`).join('')}</div>` : ''}
+                            </td>
                             <td class="p-3 font-mono text-slate-500">${st.startDate || '-'}</td>
                             <td class="p-3 text-center font-bold text-indigo-600">${billing.remainingSessions} / ${billing.totalSessions}</td>
-                            <td class="p-3 font-extrabold text-amber-700">${billing.currentMonthDue.toFixed(0)} ج.م</td>
-                            <td class="p-3 font-extrabold text-slate-800">${billing.fullMonthlyFee.toFixed(0)} ج.م</td>
+                            <td class="p-3 font-extrabold text-amber-700">${formatMoneyExact(billing.currentMonthDue)} ج.م</td>
+                            <td class="p-3 font-extrabold text-slate-800">${formatMoneyExact(billing.fullMonthlyFee)} ج.م</td>
                         </tr>
                     `;
                 });
 
+                const safeProfileKey = encodeURIComponent(profile.studentName.trim().toLowerCase());
                 cardsHTML += `
                     <div class="bg-white rounded-2xl border-2 border-emerald-500/40 shadow-md overflow-hidden">
                         <div class="bg-gradient-to-l from-emerald-800 via-teal-800 to-slate-900 text-white p-5 flex flex-wrap justify-between items-center gap-4">
@@ -2668,14 +4134,18 @@
                                 <h3 class="text-xl font-extrabold mt-1">${profile.studentName}</h3>
                                 <p class="text-xs text-emerald-100 mt-0.5 font-mono">الهاتف: ${profile.phone || 'غير مسجل'}</p>
                             </div>
-                            <div class="flex gap-3">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="exportStudentStatementExcel('${safeProfileKey}')" class="bg-white text-emerald-900 hover:bg-emerald-50 font-extrabold px-4 py-2.5 rounded-xl text-xs shadow transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-file-excel text-emerald-600 text-sm"></i>
+                                    <span>تصدير كشف الطالب Excel</span>
+                                </button>
                                 <div class="bg-amber-500/20 px-4 py-2 rounded-xl border border-amber-400/30 text-center">
                                     <span class="block text-[10px] text-amber-200">المطلوب حالياً</span>
-                                    <span class="text-base font-black text-amber-300">${totalCurrentDue.toFixed(0)} ج.م</span>
+                                    <span class="text-base font-black text-amber-300">${formatMoneyExact(totalCurrentDue)} ج.م</span>
                                 </div>
                                 <div class="bg-sky-500/20 px-4 py-2 rounded-xl border border-sky-400/30 text-center">
                                     <span class="block text-[10px] text-sky-200">الاشتراك الكامل</span>
-                                    <span class="text-base font-black text-sky-300">${totalNextDue.toFixed(0)} ج.م</span>
+                                    <span class="text-base font-black text-sky-300">${formatMoneyExact(totalNextDue)} ج.م</span>
                                 </div>
                             </div>
                         </div>
@@ -2686,6 +4156,8 @@
                                         <th class="p-2.5">المادة</th>
                                         <th class="p-2.5">المدرس</th>
                                         <th class="p-2.5">المجموعة</th>
+                                        <th class="p-2.5">رقم الإيصال والملاحظات</th>
+                                        <th class="p-2.5">تاريخ الإيصال والأشهر المسددة</th>
                                         <th class="p-2.5">تاريخ البداية</th>
                                         <th class="p-2.5 text-center">الحصص</th>
                                         <th class="p-2.5">المطلوب حالياً</th>
@@ -2700,6 +4172,103 @@
             });
 
             container.innerHTML = cardsHTML;
+        }
+
+        function exportStudentStatementExcel(encodedStudentKey) {
+            const studentKey = decodeURIComponent(encodedStudentKey || '').trim().toLowerCase();
+            if (!studentKey) return;
+
+            const enrollments = (db.students || []).filter(s => s.name.trim().toLowerCase() === studentKey);
+            if (enrollments.length === 0) {
+                showToast('لم يتم العثور على بيانات لهذا الطالب.', 'error');
+                return;
+            }
+
+            const displayName = enrollments[0].name;
+            const phone = enrollments[0].phone || 'غير مسجل';
+            let rowsHTML = '';
+            let grandTotalPaid = 0;
+
+            enrollments.forEach(st => {
+                const grp = (db.groups || []).find(g => g.id === st.groupId);
+                const tch = grp ? (db.teachers || []).find(t => t.id === grp.teacherId) : null;
+                const startMonth = st.startDate ? st.startDate.slice(0, 7) : '-';
+                const billing = calculateStudentBilling(st, tch, startMonth !== '-' ? startMonth : selectedBillingMonth);
+                const initialPaid = Number(billing.currentMonthDue.toFixed(2));
+                grandTotalPaid += initialPaid;
+
+                rowsHTML += `
+                    <tr>
+                        <td>${tch ? tch.subject : '-'}</td>
+                        <td>${tch ? tch.name : '-'}</td>
+                        <td>${grp ? grp.name : '-'}</td>
+                        <td>اشتراك مبدئي (${startMonth})</td>
+                        <td>${st.createdAt || st.startDate || '-'}</td>
+                        <td>${st.receiptNumber || 'بدون إيصال'}</td>
+                        <td>${initialPaid} ج.م</td>
+                        <td>${st.receiptNotes || '-'}</td>
+                    </tr>
+                `;
+
+                if (Array.isArray(st.renewals) && st.renewals.length > 0) {
+                    st.renewals.forEach(rnw => {
+                        const rAmount = Number(rnw.amount) || 0;
+                        grandTotalPaid += rAmount;
+                        rowsHTML += `
+                            <tr>
+                                <td>${tch ? tch.subject : '-'}</td>
+                                <td>${tch ? tch.name : '-'}</td>
+                                <td>${grp ? grp.name : '-'}</td>
+                                <td>تجديد اشتراك شهر (${rnw.month})</td>
+                                <td>${rnw.renewedAt || '-'}</td>
+                                <td>${rnw.receiptNumber || '-'}</td>
+                                <td>${rAmount.toFixed(2)} ج.م</td>
+                                <td>${rnw.notes || '-'}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            });
+
+            const excelHTML = `
+                <html dir="rtl">
+                <head><meta charset="UTF-8"></head>
+                <body>
+                    <h2>كشف حساب الطالب - امتياز أكاديمي</h2>
+                    <p><strong>اسم الطالب:</strong> ${displayName} | <strong>الهاتف:</strong> ${phone} | <strong>تاريخ الاستخراج:</strong> ${todayStr}</p>
+                    <table border="1" cellpadding="6" cellspacing="0">
+                        <thead>
+                            <tr style="background-color:#e2e8f0;font-weight:bold;">
+                                <th>المادة</th>
+                                <th>المدرس</th>
+                                <th>المجموعة</th>
+                                <th>بيان الشهر / الاشتراك</th>
+                                <th>تاريخ الإيصال / الدفع</th>
+                                <th>رقم الإيصال</th>
+                                <th>المبلغ المدفوع</th>
+                                <th>ملاحظات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHTML}
+                            <tr style="background-color:#ecfdf5;font-weight:bold;">
+                                <td colspan="6">إجمالي المبالغ المسددة في كشف الحساب</td>
+                                <td colspan="2">${grandTotalPaid.toFixed(2)} ج.م</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\uFEFF' + excelHTML], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `كشف_حساب_الطالب_${displayName.replace(/\s+/g, '_')}_${todayStr}.xls`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(`تم تصدير كشف حساب الطالب "${displayName}" بصيغة Excel بنجاح!`);
         }
 
         function renderQueryResults() {
@@ -2763,9 +4332,9 @@
                                         <td class="p-2.5 font-bold text-slate-800">${st.name}</td>
                                         <td class="p-2.5 text-slate-500 font-mono">${st.startDate || '-'}</td>
                                         <td class="p-2.5 text-center font-bold text-indigo-700">${isCurrentMode ? billing.remainingSessions + '/' + billing.totalSessions : billing.totalSessions + '/' + billing.totalSessions}</td>
-                                        <td class="p-2.5 font-bold text-slate-800">${dueAmount.toFixed(0)} ج.م</td>
-                                        <td class="p-2.5 text-rose-600 font-semibold">${acShare.toFixed(0)} ج.م</td>
-                                        <td class="p-2.5 text-emerald-600 font-bold">${trShare.toFixed(0)} ج.م</td>
+                                        <td class="p-2.5 font-bold text-slate-800">${formatMoneyExact(dueAmount)} ج.م</td>
+                                        <td class="p-2.5 text-rose-600 font-semibold">${formatMoneyExact(acShare)} ج.م (${billing.academyPercent}%)</td>
+                                        <td class="p-2.5 text-emerald-600 font-bold">${formatMoneyExact(trShare)} ج.م</td>
                                         <td class="p-2.5 text-center">
                                             <button onclick="openEditStudentModal('${st.id}')" class="text-indigo-600 hover:bg-indigo-50 px-2 py-1 rounded text-[11px] font-bold"><i class="fa-solid fa-pen"></i> تعديل</button>
                                         </td>
@@ -2822,15 +4391,15 @@
                             <div class="grid grid-cols-3 gap-3 w-full lg:w-auto">
                                 <div class="bg-white/10 px-4 py-2.5 rounded-xl text-center">
                                     <span class="block text-[11px] text-slate-300">إجمالي التحصيل</span>
-                                    <span class="text-lg font-black text-white">${teacherGrossTotal.toFixed(0)} ج.م</span>
+                                    <span class="text-lg font-black text-white">${formatMoneyExact(teacherGrossTotal)} ج.م</span>
                                 </div>
                                 <div class="bg-rose-500/20 px-4 py-2.5 rounded-xl text-center">
                                     <span class="block text-[11px] text-rose-200">للأكاديمية</span>
-                                    <span class="text-lg font-black text-rose-300">${teacherAcademyTotal.toFixed(0)} ج.م</span>
+                                    <span class="text-lg font-black text-rose-300">${formatMoneyExact(teacherAcademyTotal)} ج.م</span>
                                 </div>
                                 <div class="bg-emerald-500/20 px-4 py-2.5 rounded-xl text-center">
                                     <span class="block text-[11px] text-emerald-200">صافي للمعلم</span>
-                                    <span class="text-lg font-black text-emerald-300">${teacherNetTotal.toFixed(0)} ج.م</span>
+                                    <span class="text-lg font-black text-emerald-300">${formatMoneyExact(teacherNetTotal)} ج.م</span>
                                 </div>
                             </div>
                         </div>
