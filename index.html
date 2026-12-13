@@ -285,6 +285,50 @@
                             </div>
                         </div>
 
+                        <!-- تسجيل حضور وغياب طلاب المجموعة -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-check text-indigo-600"></i>
+                                    <span>حضور وغياب طلاب المجموعة</span>
+                                    <span id="my-attendance-counter" class="bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full text-[11px]">0 / 0 حاضر</span>
+                                </label>
+                                <div class="flex items-center gap-2 text-[11px] font-bold">
+                                    <button type="button" onclick="setAllMyAttendance(true)" class="text-emerald-700 hover:underline">تحديد الكل حاضر</button>
+                                    <span class="text-slate-300">|</span>
+                                    <button type="button" onclick="setAllMyAttendance(false)" class="text-rose-600 hover:underline">إلغاء الكل</button>
+                                </div>
+                            </div>
+                            <div id="my-group-attendance-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto">
+                                <p class="text-xs text-slate-400 col-span-full text-center py-2">اختر المجموعة لعرض قائمة الطلاب.</p>
+                            </div>
+                        </div>
+
+                        <!-- إرفاق أو لصق سكرين شوت الحصة (مضغوط تلقائياً) -->
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="text-xs font-extrabold text-amber-950 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-camera text-amber-600"></i>
+                                    <span>سكرين شوت توثيق الحصة (اختياري / يُضغط تلقائياً)</span>
+                                </label>
+                                <span id="my-screenshot-size-badge" class="text-[10px] font-mono font-bold bg-white text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full hidden"></span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="cursor-pointer bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>رفع صورة السكرين</span>
+                                    <input type="file" id="my-session-screenshot-file" accept="image/*" onchange="handleSessionScreenshotFile(event)" class="hidden">
+                                </label>
+                                <button type="button" id="clear-my-screenshot-btn" onclick="clearSessionScreenshot()" class="hidden bg-rose-100 hover:bg-rose-200 text-rose-800 px-3 py-2 rounded-xl text-xs font-extrabold transition">
+                                    <i class="fa-solid fa-trash-can ml-1"></i> إزالة الصورة
+                                </button>
+                                <span class="text-[11px] text-slate-500">يمكنك أيضاً نسخ صورة ولصقها مباشرة داخل الصفحة (<kbd class="bg-white border px-1 rounded">Ctrl+V</kbd>)</span>
+                            </div>
+                            <div id="my-screenshot-preview-box" class="hidden pt-1">
+                                <img id="my-screenshot-preview-img" src="" alt="معاينة السكرين شوت" class="max-h-40 rounded-xl border border-amber-300 shadow-sm object-contain bg-white">
+                            </div>
+                        </div>
+
                         <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-base">
                             <i class="fa-solid fa-circle-check text-xl"></i>
                             <span>تأكيد وتسجيل الحصة أنها تمت</span>
@@ -413,6 +457,10 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 justify-end">
+                        <button onclick="handleResetMonthArchive('all')" class="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm" title="تصدير أرشيف Excel ثم تنظيف صور وتفاصيل الغياب للشهر المحدد">
+                            <i class="fa-solid fa-broom"></i>
+                            <span>ريسيت وتنظيف الشهر</span>
+                        </button>
                         <button onclick="exportSessionsExcel()" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
                             <i class="fa-solid fa-file-excel"></i>
                             <span>تصدير كشف الحصص Excel</span>
@@ -422,6 +470,16 @@
                             <span>طباعة</span>
                         </button>
                     </div>
+                </div>
+
+                <!-- مؤشر مساحة السحابة التقديرية -->
+                <div class="bg-slate-900 text-white rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs no-print">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-cloud-arrow-up text-sky-400 text-base"></i>
+                        <span class="font-bold text-slate-200">استهلاك بيانات الحصص والصور في السحابة (خطة مجانية 1024 ميجا):</span>
+                        <strong id="cloud-sessions-storage-usage" class="font-mono text-amber-300">0 KB / 1024 MB</strong>
+                    </div>
+                    <span class="text-[11px] text-slate-400">مفتاح الريسيت يحفظ أرشيف Excel ثم يمسح الصور وتفاصيل الغياب ويُبقي إجمالي الحصص.</span>
                 </div>
 
                 <div id="printable-sessions-area" class="space-y-6">
@@ -459,7 +517,7 @@
                                         <th class="py-3.5 px-4 text-center">الحصص المنفذة</th>
                                         <th class="py-3.5 px-4 text-center">المستهدف الشهري</th>
                                         <th class="py-3.5 px-4">حالة الإنجاز</th>
-                                        <th class="py-3.5 px-4 text-center no-print">تفاصيل وتعديل</th>
+                                        <th class="py-3.5 px-4 text-center no-print">تفاصيل وريسيت</th>
                                     </tr>
                                 </thead>
                                 <tbody id="sessions-report-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -1409,7 +1467,15 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-teal-50 border border-teal-200 rounded-xl px-4 py-2.5 text-xs">
                         <span id="bulk-unpaid-count-badge" class="font-extrabold text-teal-950">0 طالب غير مسدد</span>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="startSequentialWhatsAppWizard()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-xs shadow transition flex items-center gap-1">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>إرسال متتابع للجميع (واحداً تلو الآخر)</span>
+                            </button>
+                            <button type="button" onclick="exportBulkWhatsAppCSV()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-xs shadow transition flex items-center gap-1">
+                                <i class="fa-solid fa-file-csv"></i>
+                                <span>تصدير Excel للإرسال التلقائي</span>
+                            </button>
                             <button type="button" onclick="copyAllBulkUnpaidMessages()" class="bg-teal-600 hover:bg-teal-700 text-white font-extrabold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1">
                                 <i class="fa-solid fa-copy"></i>
                                 <span>نسخ جميع الرسائل</span>
@@ -1417,6 +1483,23 @@
                             <button type="button" onclick="copyAllBulkUnpaidPhones()" class="bg-white hover:bg-teal-100 text-teal-800 border border-teal-300 font-extrabold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1">
                                 <i class="fa-solid fa-phone"></i>
                                 <span>نسخ الأرقام</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- شريط الإرسال المتتابع السريع -->
+                    <div id="sequential-wa-wizard-bar" class="hidden bg-emerald-900 text-white rounded-xl p-3.5 border border-emerald-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="text-xs">
+                            <span class="text-emerald-300 font-bold block">وضع الإرسال المتتابع السريع:</span>
+                            <strong id="sequential-wa-current-info" class="text-sm font-extrabold">الطالب 1 من 10</strong>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openCurrentSequentialWhatsAppAndAdvance()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span id="sequential-wa-btn-label">فتح واتساب للطالب الحالي ثم التالي</span>
+                            </button>
+                            <button type="button" onclick="stopSequentialWhatsAppWizard()" class="bg-white/15 hover:bg-white/25 text-white px-3 py-2 rounded-xl text-xs font-bold">
+                                إنهاء
                             </button>
                         </div>
                     </div>
@@ -1581,6 +1664,21 @@
                 return true;
             } catch (e) {
                 console.error("Error adding session:", e);
+                return false;
+            }
+        };
+
+        window.updateTeacherSessionInCloud = async function(sessionId, patchObj) {
+            if (!isCloudReady || !sessionId) return false;
+            try {
+                await setDoc(
+                    doc(cloudDb, 'artifacts', appId, 'public', 'data', 'teacher_sessions_log', sessionId),
+                    patchObj,
+                    { merge: true }
+                );
+                return true;
+            } catch (e) {
+                console.error("Error updating session:", e);
                 return false;
             }
         };
@@ -1872,119 +1970,241 @@
             window.currentSession = null;
             sessionStorage.removeItem('academy_unified_session');
             applySessionUI();
+            showToast('تم تسجيل الخروج بنجاح.');
         }
-
-        function applySessionUI() {
-            db = window.db;
-            const loginScreen = document.getElementById('login-screen');
-            const userBanner = document.getElementById('current-user-banner');
-            const teacherSection = document.getElementById('section-my-teacher-portal');
-            const adminWrapper = document.getElementById('admin-workspace-wrapper');
-            const adminNavTabs = document.getElementById('admin-nav-tabs');
-            const settingsTab = document.getElementById('tab-settings');
-            const auditorBar = document.getElementById('admin-auditor-bar');
-
-            populateLoginDropdowns();
-
-            if (!window.currentSession) {
-                loginScreen.classList.remove('hidden');
-                teacherSection.classList.add('hidden');
-                adminWrapper.classList.add('hidden');
-                adminNavTabs.classList.add('hidden');
-                return;
-            }
-
-            if (window.currentSession.role === 'teacher') {
-                const stillExists = (db.teachers || []).find(t => t.id === window.currentSession.teacherId);
-                if (!stillExists) {
-                    handleLogout();
-                    showToast('تم حذف حسابك من قاعدة بيانات الأكاديمية.', 'error');
-                    return;
-                }
-                loginScreen.classList.add('hidden');
-                adminWrapper.classList.add('hidden');
-                adminNavTabs.classList.add('hidden');
-                teacherSection.classList.remove('hidden');
-
-                userBanner.innerHTML = `<i class="fa-solid fa-circle-user ml-1 text-amber-300"></i> ${stillExists.name} — <span class="text-indigo-200">بوابة تسجيل حصصك الخاصة</span>`;
-                renderMyTeacherPortal(stillExists);
-                return;
-            }
-
-            if (window.currentSession.role !== 'owner' && db.systemLocked) {
-                handleLogout();
-                showToast('تم تجميد الحسابات بقرار من المدير العام للأكاديمية!', 'error');
-                return;
-            }
-
-            loginScreen.classList.add('hidden');
-            teacherSection.classList.add('hidden');
-            adminWrapper.classList.remove('hidden');
-            adminNavTabs.classList.remove('hidden');
-            adminNavTabs.classList.add('flex');
-
-            const roleLabels = {
-                owner: 'المدير العام (صلاحية كاملة)',
-                admin: 'المحاسب العام (مراجعة وتدقيق)',
-                accountant: 'محاسب فرعي (إدخال ومتابعة)'
-            };
-            userBanner.innerHTML = `<i class="fa-solid fa-user-shield ml-1 text-amber-300"></i> ${window.currentSession.name} — <span class="text-indigo-200">${roleLabels[window.currentSession.role]}</span>`;
-
-            if (settingsTab) {
-                settingsTab.classList.toggle('hidden', window.currentSession.role !== 'owner');
-            }
-            if (auditorBar) {
-                auditorBar.classList.toggle('hidden', window.currentSession.role === 'accountant');
-            }
-
-            populateOwnerSettingsForm();
-            refreshAllUI();
-        }
-        window.applySessionUI = applySessionUI;
 
         function switchTab(tabName) {
             document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            const targetSec = document.getElementById(`section-${tabName}`);
+            if (targetSec) targetSec.classList.remove('hidden');
+
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-white', 'text-indigo-700', 'shadow');
-                btn.classList.add('text-white', 'hover:bg-white/10');
+                btn.className = 'tab-btn px-3 py-2 rounded-lg text-xs font-bold transition-all text-white hover:bg-white/10';
+                if (btn.id === 'tab-settings') {
+                    btn.className = 'tab-btn px-3 py-2 rounded-lg text-xs font-bold transition-all text-rose-300 hover:bg-white/10';
+                }
             });
 
-            const targetSection = document.getElementById(`section-${tabName}`);
-            const targetBtn = document.getElementById(`tab-${tabName}`);
-            if (targetSection) targetSection.classList.remove('hidden');
-            if (targetBtn) {
-                targetBtn.classList.remove('text-white', 'hover:bg-white/10');
-                targetBtn.classList.add('bg-white', 'text-indigo-700', 'shadow');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white text-indigo-700 shadow';
             }
         }
 
-        // ==========================================
-        // 3. منطق بوابة المعلم الشخصية المعزولة
-        // ==========================================
-        function renderMyTeacherPortal(teacher) {
-            document.querySelector('#my-locked-teacher-name span').textContent = teacher.name;
-            const monthlyQuota = teacher.monthlySessions || 8;
-            document.getElementById('my-locked-teacher-subject').textContent = `${teacher.subject} (النصاب: ${monthlyQuota} حصص/شهر)`;
+        window.applySessionUI = function() {
+            db = window.db || db;
+            populateLoginDropdowns();
+            toggleLoginFields();
 
-            const myGroups = (db.groups || []).filter(g => g.teacherId === teacher.id);
-            const groupSelect = document.getElementById('my-group-select');
-            const prevG = groupSelect.value;
+            const loginScreen = document.getElementById('login-screen');
+            const teacherPortal = document.getElementById('section-my-teacher-portal');
+            const adminWrapper = document.getElementById('admin-workspace-wrapper');
+            const adminNavTabs = document.getElementById('admin-nav-tabs');
+            const settingsTabBtn = document.getElementById('tab-settings');
+            const auditorBar = document.getElementById('admin-auditor-bar');
+            const banner = document.getElementById('current-user-banner');
 
-            groupSelect.innerHTML = '<option value="">-- اختر المجموعة --</option>';
-            myGroups.forEach(g => {
-                const typeText = g.type === 'private' ? 'برايفيت' : 'مجموعة عادية';
-                groupSelect.innerHTML += `<option value="${g.id}">${g.name} (${typeText})</option>`;
-            });
-
-            if (prevG && myGroups.some(g => g.id === prevG)) {
-                groupSelect.value = prevG;
-            } else if (myGroups.length === 1) {
-                groupSelect.value = myGroups[0].id;
+            if (!window.currentSession) {
+                if (loginScreen) {
+                    loginScreen.classList.remove('hidden');
+                    loginScreen.classList.add('flex');
+                }
+                if (teacherPortal) teacherPortal.classList.add('hidden');
+                if (adminWrapper) adminWrapper.classList.add('hidden');
+                if (banner) banner.textContent = 'يرجى تسجيل الدخول للمتابعة';
+                return;
             }
 
-            onMyGroupChange();
-            renderMySummaryCard(teacher, myGroups);
-            renderMySessionsList(teacher.id);
+            if (loginScreen) {
+                loginScreen.classList.add('hidden');
+                loginScreen.classList.remove('flex');
+            }
+
+            if (banner) {
+                const roleLabels = {
+                    teacher: 'بوابة المعلم',
+                    accountant: 'محاسب فرعي',
+                    admin: 'المحاسب العام',
+                    owner: 'المدير العام'
+                };
+                banner.textContent = `${window.currentSession.name} • (${roleLabels[window.currentSession.role] || window.currentSession.role})`;
+            }
+
+            if (window.currentSession.role === 'teacher') {
+                if (teacherPortal) teacherPortal.classList.remove('hidden');
+                if (adminWrapper) adminWrapper.classList.add('hidden');
+                if (adminNavTabs) {
+                    adminNavTabs.classList.add('hidden');
+                    adminNavTabs.classList.remove('flex');
+                }
+
+                const teacher = (db.teachers || []).find(t => t.id === window.currentSession.teacherId);
+                const nameEl = document.getElementById('my-locked-teacher-name');
+                const subjEl = document.getElementById('my-locked-teacher-subject');
+                if (nameEl) nameEl.innerHTML = `<i class="fa-solid fa-circle-user text-indigo-600 text-lg"></i><span>${teacher ? teacher.name : window.currentSession.name}</span>`;
+                if (subjEl) subjEl.textContent = teacher ? `${teacher.subject} (${teacher.monthlySessions || 8} حصص/شهر)` : '-';
+
+                const myGroupSelect = document.getElementById('my-group-select');
+                if (myGroupSelect && teacher) {
+                    const prevVal = myGroupSelect.value;
+                    const myGroups = (db.groups || []).filter(g => g.teacherId === teacher.id);
+                    myGroupSelect.innerHTML = '<option value="">-- اختر المجموعة --</option>';
+                    myGroups.forEach(g => {
+                        myGroupSelect.innerHTML += `<option value="${g.id}">${g.name} (${g.type === 'private' ? 'برايفت' : 'عادية'})</option>`;
+                    });
+                    if (prevVal && myGroups.some(g => g.id === prevVal)) myGroupSelect.value = prevVal;
+                    onMyGroupChange();
+                    renderMySummaryCard(teacher, myGroups);
+                }
+                if (teacher) renderMySessionsList(teacher.id);
+                return;
+            }
+
+            if (teacherPortal) teacherPortal.classList.add('hidden');
+            if (adminWrapper) adminWrapper.classList.remove('hidden');
+            if (adminNavTabs) {
+                adminNavTabs.classList.remove('hidden');
+                adminNavTabs.classList.add('flex');
+            }
+
+            const isOwner = window.currentSession.role === 'owner';
+            const isAdminOrOwner = isOwner || window.currentSession.role === 'admin';
+
+            if (settingsTabBtn) {
+                settingsTabBtn.classList.toggle('hidden', !isOwner);
+            }
+            if (auditorBar) {
+                auditorBar.classList.toggle('hidden', !isAdminOrOwner);
+            }
+            if (isOwner) {
+                populateOwnerSettingsForm();
+            }
+
+            const currentActiveSec = Array.from(document.querySelectorAll('.tab-section')).find(s => !s.classList.contains('hidden'));
+            if (!currentActiveSec) {
+                switchTab('sessions-report');
+            }
+
+            refreshAllUI();
+        };
+
+        let currentCompressedScreenshot = '';
+        let currentScreenshotSizeKB = 0;
+
+        function compressImageDataUrl(dataUrl, maxWidth = 800, quality = 0.55) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+                    canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressed = canvas.toDataURL('image/jpeg', quality);
+                    const kb = Math.max(1, Math.round((compressed.length * 3) / 4 / 1024));
+                    resolve({ compressed, kb });
+                };
+                img.onerror = () => resolve({ compressed: dataUrl, kb: Math.round((dataUrl.length * 3) / 4 / 1024) });
+                img.src = dataUrl;
+            });
+        }
+
+        async function applyCompressedScreenshot(rawDataUrl) {
+            const { compressed, kb } = await compressImageDataUrl(rawDataUrl, 760, 0.5);
+            currentCompressedScreenshot = compressed;
+            currentScreenshotSizeKB = kb;
+            const previewBox = document.getElementById('my-screenshot-preview-box');
+            const previewImg = document.getElementById('my-screenshot-preview-img');
+            const sizeBadge = document.getElementById('my-screenshot-size-badge');
+            const clearBtn = document.getElementById('clear-my-screenshot-btn');
+            if (previewImg) previewImg.src = compressed;
+            if (previewBox) previewBox.classList.remove('hidden');
+            if (clearBtn) clearBtn.classList.remove('hidden');
+            if (sizeBadge) {
+                sizeBadge.textContent = `مضغوط: ~${kb} KB`;
+                sizeBadge.classList.remove('hidden');
+            }
+        }
+
+        function handleSessionScreenshotFile(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                if (ev.target && ev.target.result) {
+                    await applyCompressedScreenshot(ev.target.result);
+                    showToast(`تم إرفاق وضغط السكرين شوت (~${currentScreenshotSizeKB} KB).`);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearSessionScreenshot() {
+            currentCompressedScreenshot = '';
+            currentScreenshotSizeKB = 0;
+            const fileInput = document.getElementById('my-session-screenshot-file');
+            if (fileInput) fileInput.value = '';
+            const previewBox = document.getElementById('my-screenshot-preview-box');
+            const sizeBadge = document.getElementById('my-screenshot-size-badge');
+            const clearBtn = document.getElementById('clear-my-screenshot-btn');
+            if (previewBox) previewBox.classList.add('hidden');
+            if (sizeBadge) sizeBadge.classList.add('hidden');
+            if (clearBtn) clearBtn.classList.add('hidden');
+        }
+
+        document.addEventListener('paste', async (e) => {
+            if (!window.currentSession || window.currentSession.role !== 'teacher') return;
+            const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+            const imgItem = items.find(it => it.type && it.type.startsWith('image/'));
+            if (!imgItem) return;
+            const blob = imgItem.getAsFile();
+            if (!blob) return;
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                if (ev.target && ev.target.result) {
+                    await applyCompressedScreenshot(ev.target.result);
+                    showToast(`تم لصق وضغط السكرين شوت (~${currentScreenshotSizeKB} KB)!`);
+                }
+            };
+            reader.readAsDataURL(blob);
+        });
+
+        function renderMyGroupAttendanceList(groupId) {
+            const box = document.getElementById('my-group-attendance-list');
+            if (!box) return;
+            if (!groupId) {
+                box.innerHTML = `<p class="text-xs text-slate-400 col-span-full text-center py-2">اختر المجموعة لعرض قائمة الطلاب.</p>`;
+                updateMyAttendanceCounter();
+                return;
+            }
+            const groupStudents = (db.students || []).filter(s => s.groupId === groupId);
+            if (groupStudents.length === 0) {
+                box.innerHTML = `<p class="text-xs text-slate-400 col-span-full text-center py-2">لا يوجد طلاب مسجلون في هذه المجموعة.</p>`;
+                updateMyAttendanceCounter();
+                return;
+            }
+            box.innerHTML = groupStudents.map(st => `
+                <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 cursor-pointer hover:border-indigo-300 transition">
+                    <input type="checkbox" name="my-session-present-cb" value="${st.id}" data-student-name="${st.name}" checked onchange="updateMyAttendanceCounter()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                    <span class="truncate">${st.name}</span>
+                </label>
+            `).join('');
+            updateMyAttendanceCounter();
+        }
+
+        function setAllMyAttendance(present) {
+            document.querySelectorAll('input[name="my-session-present-cb"]').forEach(cb => {
+                cb.checked = Boolean(present);
+            });
+            updateMyAttendanceCounter();
+        }
+
+        function updateMyAttendanceCounter() {
+            const all = document.querySelectorAll('input[name="my-session-present-cb"]');
+            const present = document.querySelectorAll('input[name="my-session-present-cb"]:checked');
+            const badge = document.getElementById('my-attendance-counter');
+            if (badge) badge.textContent = `${present.length} / ${all.length} حاضر`;
         }
 
         function onMyGroupChange() {
@@ -1994,6 +2214,8 @@
             const month = document.getElementById('my-session-date').value.slice(0, 7) || selectedBillingMonth;
             const badge = document.getElementById('my-suggested-badge');
             const hint = document.getElementById('my-group-hint');
+
+            renderMyGroupAttendanceList(groupId);
 
             if (!groupId) {
                 badge.classList.add('hidden');
@@ -2116,6 +2338,15 @@
             const sessionNumber = parseInt(document.getElementById('my-session-number').value, 10);
             const date = document.getElementById('my-session-date').value;
             const notes = document.getElementById('my-session-notes').value.trim();
+            const presentIds = new Set(
+                Array.from(document.querySelectorAll('input[name="my-session-present-cb"]:checked')).map(cb => cb.value)
+            );
+            const groupStudents = (db.students || []).filter(s => s.groupId === groupId);
+            const attendance = groupStudents.map(st => ({
+                studentId: st.id,
+                studentName: st.name,
+                present: presentIds.has(st.id)
+            }));
 
             if (!teacher || !grp || !sessionNumber || !date) {
                 showToast('يرجى اختيار المجموعة ورقم الحصة والتاريخ.', 'error');
@@ -2146,11 +2377,16 @@
                 targetSessions: teacher.monthlySessions || 8,
                 date,
                 notes,
+                attendance,
+                screenshotData: currentCompressedScreenshot || '',
+                screenshotSizeKB: currentScreenshotSizeKB || 0,
+                verifiedByAccountant: false,
                 createdAt: Date.now()
             });
 
             if (ok) {
                 document.getElementById('my-session-notes').value = '';
+                clearSessionScreenshot();
                 showToast(`تم تسجيل الحصة رقم (${sessionNumber}) بنجاح وترحيلها للإدارة!`);
             }
         }
@@ -2188,6 +2424,12 @@
             }
 
             const monthSessions = (window.teacherSessionsLog || []).filter(s => s.date.startsWith(selectedMonth));
+            const totalLogBytes = (window.teacherSessionsLog || []).reduce((sum, s) => sum + JSON.stringify(s).length, 0);
+            const storageEl = document.getElementById('cloud-sessions-storage-usage');
+            if (storageEl) {
+                const kbTotal = Math.round(totalLogBytes / 1024);
+                storageEl.textContent = kbTotal >= 1024 ? `${(kbTotal / 1024).toFixed(2)} MB / 1024 MB` : `${kbTotal} KB / 1024 MB`;
+            }
             const rows = [];
 
             (db.teachers || []).forEach(teacher => {
@@ -2252,16 +2494,87 @@
                         <td class="py-3.5 px-4 text-center font-bold text-slate-600">${target} حصص</td>
                         <td class="py-3.5 px-4">${statusBadge}</td>
                         <td class="py-3.5 px-4 text-center no-print">
-                            <button onclick="openSessionsDetailModal('${row.teacherId}', '${row.groupId}', '${selectedMonth}')" class="text-indigo-600 hover:bg-indigo-50 px-3 py-1.5 rounded-lg transition font-bold text-xs inline-flex items-center gap-1">
-                                <i class="fa-solid fa-eye"></i> تفاصيل وحذف
-                            </button>
+                            <div class="inline-flex items-center gap-1.5">
+                                <button onclick="openSessionsDetailModal('${row.teacherId}', '${row.groupId}', '${selectedMonth}')" class="text-indigo-600 hover:bg-indigo-50 px-2.5 py-1.5 rounded-lg transition font-bold text-xs inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-eye"></i> تفاصيل
+                                </button>
+                                <button onclick="handleResetMonthArchive('${row.teacherId}', '${selectedMonth}')" class="text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition font-bold text-xs inline-flex items-center gap-1" title="أرشفة Excel وتنظيف الصور والغياب لهذا المعلم">
+                                    <i class="fa-solid fa-broom"></i> ريسيت
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
             }).join('');
         }
 
+        async function handleResetMonthArchive(targetTeacherId = 'all', targetMonth = null) {
+            const monthStr = targetMonth || (document.getElementById('sessions-report-month')?.value || selectedBillingMonth);
+            const targetSessions = (window.teacherSessionsLog || []).filter(s =>
+                s.date && s.date.startsWith(monthStr) &&
+                (targetTeacherId === 'all' || s.teacherId === targetTeacherId)
+            );
+
+            if (targetSessions.length === 0) {
+                showToast(`لا توجد حصص مسجلة في شهر (${monthStr}) لتنظيفها.`, 'warning');
+                return;
+            }
+
+            const teacherLabel = targetTeacherId === 'all'
+                ? 'جميع المعلمين'
+                : ((db.teachers || []).find(t => t.id === targetTeacherId)?.name || 'المعلم');
+
+            // 1. تحميل ملف أرشيف Excel قبل التصفير
+            let csvContent = "\uFEFF";
+            csvContent += "المعلم,المادة,المجموعة,رقم الحصة,التاريخ,ملاحظات,الحضور والغياب,اعتماد المحاسب\n";
+            targetSessions.forEach(s => {
+                const attSummary = Array.isArray(s.attendance) && s.attendance.length > 0
+                    ? s.attendance.map(a => `${a.studentName}:${a.present ? 'حاضر' : 'غائب'}`).join(' | ')
+                    : '-';
+                const verifiedTxt = s.verifiedByAccountant ? 'معتمد' : 'غير معتمد';
+                csvContent += `"${s.teacherName || ''}","${s.subject || ''}","${s.groupName || ''}","${s.sessionNumber || ''}","${s.date || ''}","${(s.notes || '').replace(/"/g, '""')}","${attSummary.replace(/"/g, '""')}","${verifiedTxt}"\n`;
+            });
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `أرشيف_حصص_${teacherLabel.replace(/\s+/g, '_')}_${monthStr}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // 2. حذف سجلات الحصص وتفاصيل الغياب والصور للشهر المحدد ليبدأ الشهر الجديد من (0) لكل المعلمين
+            const idsToDelete = targetSessions.map(s => s.id);
+            let deletedCount = 0;
+            for (const sess of targetSessions) {
+                const ok = await window.deleteTeacherSessionFromCloud(sess.id);
+                if (ok) deletedCount += 1;
+            }
+
+            window.teacherSessionsLog = (window.teacherSessionsLog || []).filter(s => !idsToDelete.includes(s.id));
+            if (typeof window.applySessionUI === 'function') {
+                window.applySessionUI();
+            } else if (typeof renderSessionsReportTable === 'function') {
+                renderSessionsReportTable();
+            }
+
+            showToast(`تم حفظ الأرشيف وتصفير حصص (${teacherLabel}) في شهر ${monthStr} (${deletedCount} حصة أصبحت 0 ليبدأ الشهر الجديد من جديد).`);
+        }
+
+        async function toggleSessionAccountantVerification(sessionId, currentState) {
+            const ok = await window.updateTeacherSessionInCloud(sessionId, {
+                verifiedByAccountant: !currentState,
+                verifiedByName: !currentState && window.currentSession ? window.currentSession.name : ''
+            });
+            if (ok) {
+                openSessionsDetailModal(lastOpenedDetail.teacherId, lastOpenedDetail.groupId, lastOpenedDetail.month);
+                showToast(!currentState ? 'تم اعتماد الحصة محاسبياً ✓' : 'تم إلغاء اعتماد الحصة.');
+            }
+        }
+
+        let lastOpenedDetail = { teacherId: '', groupId: '', month: '' };
+
         function openSessionsDetailModal(teacherId, groupId, month) {
+            lastOpenedDetail = { teacherId, groupId, month };
             const teacher = (db.teachers || []).find(t => t.id === teacherId);
             const grp = (db.groups || []).find(g => g.id === groupId);
             const list = (window.teacherSessionsLog || [])
@@ -2275,18 +2588,50 @@
             if (list.length === 0) {
                 container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">لا توجد حصص مسجلة لهذه المجموعة في هذا الشهر.</p>`;
             } else {
-                container.innerHTML = list.map(s => `
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                        <div>
-                            <span class="font-extrabold text-sm text-indigo-700">الحصة رقم #${s.sessionNumber}</span>
-                            <span class="text-xs text-slate-500 mr-2 font-mono">(${s.date})</span>
-                            ${s.notes ? `<p class="text-xs text-slate-600 mt-1">${s.notes}</p>` : ''}
+                container.innerHTML = list.map(s => {
+                    const attList = Array.isArray(s.attendance) ? s.attendance : [];
+                    const presentCount = attList.filter(a => a.present).length;
+                    const attendanceHTML = attList.length > 0
+                        ? `<div class="mt-2 bg-white border border-slate-200 rounded-lg p-2 text-[11px]">
+                               <div class="font-extrabold text-slate-700 mb-1">الحضور والغياب (${presentCount} حاضر من ${attList.length}):</div>
+                               <div class="flex flex-wrap gap-1">
+                                   ${attList.map(a => `<span class="px-2 py-0.5 rounded font-bold ${a.present ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${a.studentName}: ${a.present ? '✓ حاضر' : '✗ غائب'}</span>`).join('')}
+                               </div>
+                           </div>`
+                        : `<p class="text-[10px] text-slate-400 mt-1.5">تم تنظيف تفاصيل الغياب والصور أو لم تُرفق.</p>`;
+
+                    const screenHTML = s.screenshotData
+                        ? `<div class="mt-2">
+                               <span class="text-[10px] font-bold text-amber-800 block mb-1">سكرين شوت الحصة (${s.screenshotSizeKB || '~45'} KB):</span>
+                               <img src="${s.screenshotData}" alt="سكرين شوت الحصة" class="max-h-44 rounded-lg border border-slate-300 object-contain bg-white">
+                           </div>`
+                        : '';
+
+                    const isVerified = Boolean(s.verifiedByAccountant);
+
+                    return `
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <span class="font-extrabold text-sm text-indigo-700">الحصة رقم #${s.sessionNumber}</span>
+                                    <span class="text-xs text-slate-500 mr-2 font-mono">(${s.date})</span>
+                                    ${isVerified ? `<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full mr-1.5">✓ معتمد محاسبياً</span>` : ''}
+                                    ${s.notes ? `<p class="text-xs text-slate-600 mt-1">${s.notes}</p>` : ''}
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" onclick="toggleSessionAccountantVerification('${s.id}', ${isVerified})" class="${isVerified ? 'bg-amber-100 text-amber-900' : 'bg-emerald-600 text-white'} px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition">
+                                        ${isVerified ? 'إلغاء الاعتماد' : 'اعتماد ✓'}
+                                    </button>
+                                    <button onclick="handleAdminDeleteSession('${s.id}')" class="text-rose-500 hover:text-rose-700 hover:bg-rose-50 p-1.5 rounded-lg transition" title="حذف الحصة">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            ${attendanceHTML}
+                            ${screenHTML}
                         </div>
-                        <button onclick="handleAdminDeleteSession('${s.id}')" class="text-rose-500 hover:text-rose-700 hover:bg-rose-50 p-2 rounded-lg transition" title="حذف الحصة">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             }
 
             const modal = document.getElementById('modal-group-sessions-detail');
@@ -3269,6 +3614,9 @@
         }
 
         let activeBulkMessageMonth = null;
+        let sentWhatsAppStudentIds = new Set();
+        let sequentialWaQueue = [];
+        let sequentialWaIndex = 0;
 
         function buildPersonalizedUnpaidMessage(template, student, targetMonth, teacher) {
             const billing = calculateStudentBilling(student, teacher, targetMonth);
@@ -3294,6 +3642,8 @@
         function openBulkUnpaidMessageModal(period = 'current') {
             const targetMonth = period === 'next' ? getNextMonthStr(selectedBillingMonth) : selectedBillingMonth;
             activeBulkMessageMonth = targetMonth;
+            sentWhatsAppStudentIds = new Set();
+            stopSequentialWhatsAppWizard();
             const unpaidList = getUnpaidStudentsForMonth(targetMonth);
 
             if (unpaidList.length === 0) {
@@ -3350,9 +3700,13 @@
                 const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(personalMsg)}` : '';
 
                 return `
-                    <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                    <div class="p-3 ${sentWhatsAppStudentIds.has(st.id) ? 'bg-emerald-50/70' : 'bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
                         <div class="min-w-0">
-                            <div class="font-extrabold text-slate-800">${st.name} <span class="font-mono text-[11px] text-slate-500">(${st.phone || 'بدون هاتف'})</span></div>
+                            <div class="font-extrabold text-slate-800 flex items-center gap-1.5 flex-wrap">
+                                <span>${st.name}</span>
+                                <span class="font-mono text-[11px] text-slate-500">(${st.phone || 'بدون هاتف'})</span>
+                                ${sentWhatsAppStudentIds.has(st.id) ? '<span class="bg-emerald-600 text-white text-[10px] px-2 py-0.5 rounded-full font-extrabold">تم فتح المحادثة ✓</span>' : ''}
+                            </div>
                             <div class="text-[11px] text-slate-500">${tch ? tch.subject + ' - ' + tch.name : '-'} | ${grp ? grp.name : '-'}</div>
                             <p class="text-[11px] text-teal-800 bg-teal-50/70 rounded-lg p-1.5 mt-1 border border-teal-100">${personalMsg}</p>
                         </div>
@@ -3360,13 +3714,109 @@
                             <button type="button" onclick="copySingleStudentMessage('${st.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition">
                                 <i class="fa-solid fa-copy ml-0.5"></i> نسخ
                             </button>
-                            ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-2.5 py-1.5 rounded-lg text-[11px] transition inline-flex items-center gap-1">
+                            ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" onclick="markStudentWhatsAppSent('${st.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-2.5 py-1.5 rounded-lg text-[11px] transition inline-flex items-center gap-1">
                                 <i class="fa-brands fa-whatsapp"></i> واتساب
                             </a>` : `<span class="text-[10px] text-rose-500 font-bold">لا يوجد رقم</span>`}
                         </div>
                     </div>
                 `;
             }).join('');
+        }
+
+        function markStudentWhatsAppSent(studentId) {
+            sentWhatsAppStudentIds.add(studentId);
+            setTimeout(() => renderBulkUnpaidRecipientsList(), 200);
+        }
+
+        function startSequentialWhatsAppWizard() {
+            const targetMonth = activeBulkMessageMonth || selectedBillingMonth;
+            const unpaidList = getUnpaidStudentsForMonth(targetMonth).filter(st => {
+                const cleanPhone = normalizeDigits(st.phone || '').replace(/[^0-9]/g, '');
+                return cleanPhone.length >= 10;
+            });
+
+            if (unpaidList.length === 0) {
+                showToast('لا يوجد طلاب غير مسددين لديهم أرقام هواتف صالحة!', 'warning');
+                return;
+            }
+
+            sequentialWaQueue = unpaidList;
+            sequentialWaIndex = 0;
+            updateSequentialWizardUI();
+            document.getElementById('sequential-wa-wizard-bar').classList.remove('hidden');
+        }
+
+        function stopSequentialWhatsAppWizard() {
+            sequentialWaQueue = [];
+            sequentialWaIndex = 0;
+            const bar = document.getElementById('sequential-wa-wizard-bar');
+            if (bar) bar.classList.add('hidden');
+        }
+
+        function updateSequentialWizardUI() {
+            if (sequentialWaIndex >= sequentialWaQueue.length) {
+                stopSequentialWhatsAppWizard();
+                showToast('تم المرور على جميع الطلاب غير المسددين بنجاح!');
+                return;
+            }
+            const currentSt = sequentialWaQueue[sequentialWaIndex];
+            const infoEl = document.getElementById('sequential-wa-current-info');
+            const btnLabel = document.getElementById('sequential-wa-btn-label');
+            if (infoEl) {
+                infoEl.textContent = `(${sequentialWaIndex + 1} من ${sequentialWaQueue.length}) — ${currentSt.name} (${currentSt.phone})`;
+            }
+            if (btnLabel) {
+                btnLabel.textContent = sequentialWaIndex + 1 < sequentialWaQueue.length
+                    ? `إرسال لـ ${currentSt.name} ثم الانتقال للتالي`
+                    : `إرسال لـ ${currentSt.name} (الأخير)`;
+            }
+        }
+
+        function openCurrentSequentialWhatsAppAndAdvance() {
+            if (sequentialWaIndex >= sequentialWaQueue.length) return;
+            const st = sequentialWaQueue[sequentialWaIndex];
+            const targetMonth = activeBulkMessageMonth || selectedBillingMonth;
+            const grp = (db.groups || []).find(g => g.id === st.groupId);
+            const tch = grp ? (db.teachers || []).find(t => t.id === grp.teacherId) : null;
+            const tpl = document.getElementById('bulk-unpaid-message-template')?.value || '';
+            const personalMsg = buildPersonalizedUnpaidMessage(tpl, st, targetMonth, tch);
+            const cleanPhone = normalizeDigits(st.phone || '').replace(/[^0-9]/g, '');
+            const waPhone = cleanPhone.startsWith('01') && cleanPhone.length === 11 ? `2${cleanPhone}` : cleanPhone;
+
+            if (waPhone) {
+                window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(personalMsg)}`, '_blank', 'noopener');
+                sentWhatsAppStudentIds.add(st.id);
+                renderBulkUnpaidRecipientsList();
+            }
+
+            sequentialWaIndex += 1;
+            updateSequentialWizardUI();
+        }
+
+        function exportBulkWhatsAppCSV() {
+            const targetMonth = activeBulkMessageMonth || selectedBillingMonth;
+            const unpaidList = getUnpaidStudentsForMonth(targetMonth);
+            const tpl = document.getElementById('bulk-unpaid-message-template')?.value || '';
+
+            let csv = "\uFEFFPhone,Name,Message\n";
+            unpaidList.forEach(st => {
+                const cleanPhone = normalizeDigits(st.phone || '').replace(/[^0-9]/g, '');
+                if (cleanPhone.length < 10) return;
+                const waPhone = cleanPhone.startsWith('01') && cleanPhone.length === 11 ? `2${cleanPhone}` : cleanPhone;
+                const grp = (db.groups || []).find(g => g.id === st.groupId);
+                const tch = grp ? (db.teachers || []).find(t => t.id === grp.teacherId) : null;
+                const msg = buildPersonalizedUnpaidMessage(tpl, st, targetMonth, tch).replace(/"/g, '""');
+                csv += `"${waPhone}","${st.name}","${msg}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `رسائل_واتساب_غير_المسددين_${targetMonth}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('تم تصدير ملف CSV الجاهز لأدوات الإرسال الجماعي على واتساب!');
         }
 
         function copySingleStudentMessage(studentId) {
